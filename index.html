@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#14101f">
+<title>الشلة 🎲 ألعاب سهرة مصرية</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/g_mumathil.js"></script>
+<script src="js/g_bara.js"></script>
+<script src="js/g_bomb.js"></script>
+<script src="js/g_ghamza.js"></script>
+<script src="js/g_mafia.js"></script>
+<script>
+// ألعاب جاية في التحديث الجاي
+[["gabein","على جبينك","🤦","٢-١٦","الموبايل على جبينك والكل بيوصف","linear-gradient(150deg,#ea580c,#7c2d12)"],
+ ["hakem","حاكم جلاد","⚖️","٤-١٠","مين اللص؟ المفتش يسمّي والجلاد ينفّذ","linear-gradient(150deg,#ca8a04,#713f12)"],
+ ["rassam","الرسّام الدخيل","🎨","٤-١٠","كلكم بترسموا… إلا واحد مش عارف بيرسم إيه","linear-gradient(150deg,#db2777,#831843)"],
+ ["dice","كذّاب الزهر","🎲","٢-٨","ارفع الادعاء أو قول كذّاب","linear-gradient(150deg,#16a34a,#14532d)"],
+ ["quiz","سؤال وجواب","🧠","فريقين","لوحة فئات ونقاط — فريق ضد فريق","linear-gradient(150deg,#2563eb,#1e3a8a)"],
+ ["akbar","أكبر من","🌍","فردي","تحدي النهاردة: أنهي دولة أكبر؟","linear-gradient(150deg,#0891b2,#164e63)"]]
+.forEach(([id,name,emoji,players,tag,bg]) => Shalla.register({id,name,emoji,players,tag,bg,soon:true}));
+Shalla.boot();
+</script>
+</body>
+</html>
