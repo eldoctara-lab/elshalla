@@ -408,7 +408,7 @@ window.Shalla = (() => {
     el.querySelector("[data-same]").onclick = () => { tap(); el.remove(); onSame(); };
     el.querySelector("[data-room]").onclick = () => {
       tap();
-      if (window.ShallaNative) { window.ShallaRoomPreset = id === "mafia" ? null : id; goHome(); location.hash = "ghorfa"; return; }
+      if (window.ShallaNative) { window.ShallaRoomPreset = id; goHome(); location.hash = "ghorfa"; return; }
       el.remove();
       const el2 = h(`<div class="scr">${backbar(title)}
         <div class="logo">🛜</div><h2>اللعب المحلي في التطبيق بس</h2>
