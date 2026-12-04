@@ -71,7 +71,6 @@ Shalla.register({
       U.show(root, scr);
     }
     function outScreen() {
-      scores[cur] = Math.max(0, scores[cur] - 1);
       const scr = U.h(`<div class="scr">
         ${U.backbar("تحدي الأسئلة")}
         <div class="logo">😵</div>
