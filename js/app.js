@@ -432,24 +432,46 @@ window.Shalla = (() => {
     app().innerHTML = "";
     const stats = store.get("stats", { plays: 0, last: "" });
     const cats = ["الكل", ...Array.from(new Set(games.map(g => g.cat)))];
-    const home = h(`<div>
-      <div class="homehead">
-        <div class="logo">🎲</div>
+    const home = h(`<div class="home2">
+      <nav class="topbar">
+        <div class="brand"><span class="dice">🎲</span> كركبة</div>
+        <button class="icbtn" data-share title="ابعت اللينك">📤</button>
+      </nav>
+      <header class="hero">
+        <div class="hero-logo">🎲</div>
         <h1>كركبة</h1>
-        <p class="tagline">ألعاب سهرة مصرية على موبايل واحد</p>
-        <div class="homebar">
+        <p class="hero-tag">ألعاب سهرة مصرية… موبايل واحد ونس ما يتنساش</p>
+        <p class="hero-stats">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل ولا نت`}</p>
+        <div class="hero-ctas">
+          <button class="cta-main" data-play>🎲 ابدأوا اللعب</button>
+          <a class="cta-apk" href="apk.html">📲 حمّل نسخة أندرويد</a>
+        </div>
+        <div class="hero-sub">
           <button class="mini" data-random>🎯 لعبة عشوائية</button>
           <button class="mini" data-sound>${settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول"}</button>
-          <button class="mini" data-share>📤 ابعت اللينك</button>
           <a class="mini" href="#ghorfa" style="text-decoration:none;border-color:#f59e0b">🛜 غرفة (واي فاي / هوتسبوت)</a>
-          <a class="mini" href="apk.html" style="text-decoration:none">📲 نسخة أندرويد</a>
         </div>
-        <p class="statline">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل`}</p>
-      </div>
-      <div class="cats"></div>
-      <div class="games-grid"></div>
+      </header>
+      <section class="how">
+        <h2>إزاي تلعب؟</h2>
+        <div class="steps">
+          <div class="step"><span class="num">١</span><b>اختاروا لعبة</b><p>${games.length} لعبة سهرة: ألغاز وتمثيل وسرعة بديهة وكلام</p></div>
+          <div class="step"><span class="num">٢</span><b>اكتبوا الأسماء</b><p>حددوا عدد اللاعبين… والموبايل يلف عليكم واحد واحد</p></div>
+          <div class="step"><span class="num">٣</span><b>العبوا واضحكوا</b><p>نقط وجولات وتحديات… والفايز يتتوّج 👑</p></div>
+        </div>
+      </section>
+      <section class="games-sec">
+        <h2>الألعاب <span class="cnt">${games.length} لعبة</span></h2>
+        <div class="cats"></div>
+        <div class="games-grid"></div>
+      </section>
       <button class="btn ghost" data-install style="display:none">حمّل التطبيق على الموبايل ⬇️</button>
-      <p class="footer">اختاروا لعبة وابدأوا · من غير تسجيل ولا حساب<br>من تطوير Dr Mohamed Hamada</p>
+      <footer class="foot">
+        <div class="foot-brand">🎲 كركبة</div>
+        <p>ألعاب سهرة مصرية · من غير تسجيل ولا حساب</p>
+        <div class="foot-links"><button data-share2>📤 ابعت اللينك</button><a href="apk.html">📲 نسخة أندرويد</a></div>
+        <p class="credit">من تطوير Dr Mohamed Hamada</p>
+      </footer>
     </div>`);
     const catsBox = home.querySelector(".cats");
     cats.forEach(c => {
@@ -486,6 +508,8 @@ window.Shalla = (() => {
         else { await navigator.clipboard.writeText(url); toast("اللينك اتنسخ ✅"); }
       } catch (e) {}
     };
+    home.querySelector("[data-play]").onclick = () => { tap(); home.querySelector(".games-sec").scrollIntoView({ behavior: "smooth" }); };
+    home.querySelector("[data-share2]").onclick = home.querySelector("[data-share]").onclick;
     const inst = home.querySelector("[data-install]");
     if (installEvt) inst.style.display = "block";
     inst.onclick = async () => {
