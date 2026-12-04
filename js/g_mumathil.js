@@ -9,15 +9,17 @@ Shalla.register({
   bg: "linear-gradient(150deg,#7c3aed,#4c1d95)",
   start(root, U) {
     const D = ShallaData.MUMATHIL;
-    const ROUNDS = 3;
+    let ROUNDS = 3;
     let players = 4, round = 0, scores = [], actorIdx = 0, actorOrder = [], pool = [], mission = "", votes = [], caught = false;
 
     U.playerCountScreen(root, {
       title: "مين الممثل؟", emoji: "🎭", min: 4, max: 8, def: 4,
       cta: "يلا نبدأ 🚀",
+      options: { rounds: [3, 5, 7], level: true },
       note: "كل واحد هياخد نفس المهمة السرية إلا واحد «الممثل» — وفي العدّ الكل يعمل الحركة في نفس اللحظة، والممثل يحاول يمثّل إنه عارف زيكم. ٣ جولات.",
       onStart(n) {
         players = n;
+        ROUNDS = U.settings.rounds || 3;
         scores = Array(players).fill(0);
         pool = U.shuffle(D.slice());
         actorOrder = [];
@@ -77,7 +79,7 @@ Shalla.register({
       const lines = votes.map((v, i) => v > 0 ? `${U.pname(i)}: ${v} صوت` : null).filter(Boolean);
       let html = "", cta = "";
       if (step === 0) {
-        html = `<div class="logo">🥁</div><h2>التصويت خلص…</h2><p class="sub">${lines.join("<br>")}</p>`;
+        html = `<div class="logo">🥁</div><h2>الأصوات اتحسبت…</h2><p class="sub">${lines.join("<br>")}</p>`;
         cta = "مين الممثل؟ 👀";
       } else if (step === 1) {
         html = `<div class="logo">🎭</div><h2>الممثل كان…</h2>
