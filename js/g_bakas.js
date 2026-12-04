@@ -11,7 +11,7 @@ Shalla.register({
     const BANK = {"أكلات مصرية 🍲": ["كشري", "فول", "طعمية", "ملوخية", "محشي", "كوارع", "حواوشي", "فتة", "مسقعة", "بامية", "كفتة", "فطير مشلتت", "أم علي", "كنافة", "بسبوسة", "رز بلبن", "قلقاس", "ممبار", "كبدة إسكندراني", "سجق", "بطاطس محمرة", "مكرونة بشاميل", "رقاق", "شاورما", "سمك مشوي", "جمبري", "عيش بلدي", "جبنة قديمة", "بصارة", "عدس"], "أماكن 📍": ["المطار", "المستشفى", "السينما", "الجامعة", "السوق", "المول", "المطعم", "الجيم", "البنك", "محطة المترو", "النادي", "المسجد", "الكنيسة", "الشاطئ", "الحديقة", "المكتبة", "الفندق", "محطة البنزين", "السوبر ماركت", "المحكمة", "قسم الشرطة", "المسرح", "الملعب", "المزرعة", "الكافيه", "المصنع", "المدرسة", "الصيدلية", "الحلاق", "مدينة الملاهي"], "أفلام ومسلسلات 🎬": ["الفيل الأزرق", "الكبير أوي", "رأفت الهجان", "اللمبي", "أرض الخوف", "إسماعيلية رايح جاي", "صعيدي في الجامعة الأمريكية", "الإرهاب والكباب", "يوميات ونيس", "ليالي الحلمية", "تيتانيك", "الأسد الملك", "سبايدر مان", "باتمان", "هاري بوتر", "شيرك", "توم وجيري", "فروزن", "حرب النجوم", "الجوكر", "المصارع", "عمارة يعقوبيان", "الأرض", "باب الحديد", "الجزيرة", "هيبتا", "البريء", "زوجتي والكلب", "عسكر في المعسكر", "بوشكاش"], "حيوانات 🐾": ["أسد", "فيل", "زرافة", "قرد", "جمل", "حصان", "حمار", "قطة", "كلب", "أرنب", "ثعبان", "تمساح", "دلفين", "حوت", "قرش", "بطريق", "نسر", "عصفور", "ببغاء", "بومة", "خروف", "بقرة", "جاموسة", "ديك", "بطة", "فأر", "دب", "ذئب", "نمر", "كنغر"], "مهن 👷": ["دكتور", "مهندس", "مدرس", "نجار", "سباك", "كهربائي", "طيار", "شرطي", "طباخ", "محامي", "قاضي", "صحفي", "مصور", "ممثل", "سواق ميكروباص", "جزار", "خباز", "حلاق", "ميكانيكي", "مبرمج", "صيدلي", "محاسب", "مزارع", "صياد", "رسام", "مغني", "لاعب كورة", "ضابط", "مضيفة طيران", "عامل نضافة"], "رياضة ⚽": ["كورة قدم", "كورة سلة", "كورة طايرة", "تنس", "سباحة", "جري", "ملاكمة", "مصارعة", "جودو", "كاراتيه", "رفع أثقال", "إسكواش", "تنس طاولة", "جمباز", "ركوب خيل", "ركوب دراجات", "رماية", "غطس", "تزلج", "شطرنج", "بلياردو", "كريكيت", "هوكي", "ريجبي", "بولينج", "جولف", "باركور", "رمي الرمح", "سباق سيارات", "يوجا"], "حاجات في البيت 🏠": ["تلاجة", "غسالة", "بوتجاز", "تلفزيون", "مروحة", "تكييف", "سرير", "دولاب", "كنبة", "سجادة", "ستارة", "مرايا", "مكنسة", "كوباية", "طبق", "معلقة", "شوكة", "سكينة", "حلة", "طاسة", "مفتاح", "باب", "شباك", "سلم", "أسانسير", "فرن", "مكواة", "سخان", "تليفون", "ساعة حيط"], "بلاد وأماكن مشهورة 🌍": ["الأهرامات", "برج إيفل", "تمثال الحرية", "سور الصين", "برج خليفة", "الكعبة", "الكولوسيوم", "نهر النيل", "شرم الشيخ", "الإسكندرية", "الأقصر", "أسوان", "باريس", "لندن", "نيويورك", "دبي", "إسطنبول", "روما", "طوكيو", "القاهرة", "المغرب", "السعودية", "تركيا", "إيطاليا", "اليابان", "البرازيل", "ألمانيا", "أمريكا", "الهند", "سويسرا"], "مواصلات 🚌": ["ميكروباص", "مترو", "توك توك", "تاكسي", "أتوبيس", "قطر", "طيارة", "سفينة", "مركب", "دراجة", "موتوسيكل", "عربية نقل", "إسعاف", "عربية مطافي", "كارو", "حنطور", "ترام", "أوبر", "عبّارة", "هليكوبتر", "سكوتر", "عربية شرطة", "لودر", "جرار", "قطر سريع", "قارب صيد", "صاروخ", "بالون طيار", "عجلة", "أتوبيس مدرسة"], "منوعات 🎲": ["موبايل", "لابتوب", "سماعة", "شاحن", "كورة", "مفتاح", "كتاب", "قلم", "شنطة", "نضارة", "ساعة", "خاتم", "عطر", "فرشة أسنان", "صابون", "منشفة", "مظلة", "شمعة", "كشاف", "بالون", "تورتة", "هدية", "حفلة", "فرح", "عزومة", "رحلة", "شاطئ", "خيمة", "نار", "قهوة"]};
     const CATS = Object.keys(BANK);
     const { h, esc } = U;
-    let n = 3, cat = CATS[0], mix = false, timerMin = 3;
+    let n = 3, cat = CATS[0], mix = false, timerMin = 3, nB = 1, bset = [];
     let totals = [], round = 0;
     let word = "", wcat = "", bakas = 0, order = [], votes = [];
 
@@ -29,12 +29,18 @@ Shalla.register({
     function pickCat() {
       const el = scr(`<div class="logo">🗂️</div><h2>اختاروا الفئة</h2>
         <div data-cats style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+        <p class="sub" style="margin-top:10px">عدد البكس</p>
+        <div data-b style="display:flex;gap:8px"></div>
         <p class="sub" style="margin-top:10px">مدة الأسئلة</p>
         <div data-t style="display:flex;gap:8px"></div>`);
       const g = el.querySelector("[data-cats]");
       const mk = (label, fn) => { const b = h(`<button class="opt" style="padding:14px 6px">${label}</button>`); b.onclick = fn; return b; };
       g.appendChild(mk("🎲 كله ع بعضه", () => { mix = true; cat = null; el.remove(); begin(); }));
       CATS.forEach(c => g.appendChild(mk(c, () => { mix = false; cat = c; el.remove(); begin(); })));
+      const maxB = Math.max(1, Math.floor(n / 3));
+      if (nB > maxB) nB = maxB;
+      const bb = el.querySelector("[data-b]");
+      for (let k = 1; k <= maxB; k++) { const b = h(`<button class="opt" style="flex:1;${k === nB ? "outline:2px solid #22d3ee" : ""}">${k} ${k === 1 ? "بكس" : "بكس"}</button>`); b.onclick = () => { nB = k; bb.querySelectorAll("button").forEach(x => x.style.outline = "none"); b.style.outline = "2px solid #22d3ee"; }; bb.appendChild(b); }
       const t = el.querySelector("[data-t]");
       [2, 3, 5].forEach(m => { const b = h(`<button class="opt" style="flex:1;${m === timerMin ? "outline:2px solid #22d3ee" : ""}">${m} دقايق</button>`); b.onclick = () => { timerMin = m; t.querySelectorAll("button").forEach(x => x.style.outline = "none"); b.style.outline = "2px solid #22d3ee"; }; t.appendChild(b); });
     }
@@ -46,16 +52,16 @@ Shalla.register({
     }
     function deal() {
       word = pickWord();
-      bakas = Math.floor(Math.random() * n);
+      bset = U.shuffle([...Array(n).keys()]).slice(0, nB);
       order = [...Array(n).keys()];
       showTurn(0);
     }
     function showTurn(k) {
       if (k >= n) { talk(); return; }
       const p = order[k];
-      const isB = p === bakas;
+      const isB = bset.includes(p);
       const inner = isB
-        ? `<div class="logo">🕵️</div><h2 style="margin:4px 0">إنت برّة!</h2><p class="sub" style="margin:0">إنت البكس. الفئة: ${esc(wcat)}</p>`
+        ? `<div class="logo">🕵️</div><h2 style="margin:4px 0">إنت برّة!</h2><p class="sub" style="margin:0">إنت البكس${nB > 1 ? " (فيه " + nB + " بكس)" : ""}. الفئة: ${esc(wcat)}</p>`
         : `<div class="logo">🔒</div><p class="sub" style="margin:0">الكلمة السرية</p><h2 style="margin:4px 0;font-size:34px">${esc(word)}</h2><p class="sub" style="margin:0">الفئة: ${esc(wcat)}</p>`;
       const el = scr(`<h2>ادّي الموبايل لـ ${esc(nm(p))} 📱</h2><p class="sub">الجولة ${round} · ${esc(nm(p))} يخربش بإصبعه عشان يشوف دوره، والباقي ميبصّش</p>
         <div data-box style="position:relative;height:210px;margin:10px 0;border-radius:18px;overflow:hidden;border:1.5px solid rgba(0,229,255,.35);background:#0b0b1f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">${inner}
@@ -111,28 +117,33 @@ Shalla.register({
       }
     }
     function tally() {
-      const max = Math.max(...votes);
-      const tops = votes.map((v, i) => v === max ? i : -1).filter(i => i >= 0);
-      const caught = tops.length === 1 && tops[0] === bakas;
-      const rows = votes.map((v, i) => `<div class="score-row${i === bakas ? " winner" : ""}"><span>${esc(nm(i))}</span><span>${v} صوت</span></div>`).join("");
-      const el = scr(`<div class="logo">${caught ? "🎯" : "😈"}</div><h2>${caught ? "اتكشف البكس!" : "البكس عدّاها!"}</h2>${rows}<p class="sub">${caught ? "" : "الأصوات مجمعتش عليه."} البكس كان ${esc(nm(bakas))}</p><button class="btn">كمّل</button>`);
-      el.querySelector(".btn").onclick = () => { el.remove(); if (caught) guess(); else finish("escaped"); };
+      const order2 = votes.map((v, i) => [i, v]).sort((x, y) => y[1] - x[1]);
+      const cut = order2[nB] ? order2[nB][1] : -1;
+      const caught = bset.filter(i => votes[i] > cut && order2.slice(0, nB).some(x => x[0] === i));
+      const rows = votes.map((v, i) => `<div class="score-row${bset.includes(i) ? " winner" : ""}"><span>${esc(nm(i))}</span><span>${v} صوت</span></div>`).join("");
+      const names = bset.map(i => nm(i)).join(" و ");
+      const el = scr(`<div class="logo">${caught.length ? "🎯" : "😈"}</div><h2>${caught.length === bset.length ? "اتكشفوا كلهم!" : caught.length ? "اتكشف " + caught.length + " من " + bset.length : "البكس عدّاها!"}</h2>${rows}<p class="sub">${bset.length > 1 ? "البكس كانوا: " : "البكس كان "}${esc(names)}</p><button class="btn">كمّل</button>`);
+      el.querySelector(".btn").onclick = () => { el.remove(); results = { caught, msgs: [] }; bset.filter(i => !caught.includes(i)).forEach(i => { totals[i] += 3; results.msgs.push(nm(i) + " اتخفى وكسب ٣ نقط."); }); guessNext(0); };
     }
-    function guess() {
-      const el = scr(`<div class="logo">🕵️</div><h2>ادّي الموبايل لـ ${esc(nm(bakas))} (البكس)</h2><p class="sub">لو خمّنت الكلمة صح تكسب برضه</p><button class="btn">أنا البكس، وريني الاختيارات</button>`);
+    let results = null;
+    function guessNext(k) {
+      if (k >= results.caught.length) { finish(); return; }
+      const who = results.caught[k];
+      const el = scr(`<div class="logo">🕵️</div><h2>ادّي الموبايل لـ ${esc(nm(who))} (بكس)</h2><p class="sub">لو خمّنت الكلمة صح تكسب برضه</p><button class="btn">أنا ${esc(nm(who))}، وريني الاختيارات</button>`);
       el.querySelector(".btn").onclick = () => {
         el.remove();
         const pool = U.shuffle(BANK[wcat].filter(x => x !== word)).slice(0, 11);
         const opts = U.shuffle([word, ...pool]);
         const e2 = scr(`<h2>الكلمة كانت إيه؟</h2><div data-o style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>`);
-        opts.forEach(o => { const b = h(`<button class="opt" style="padding:14px 6px">${esc(o)}</button>`); b.onclick = () => { e2.remove(); finish(o === word ? "guessed" : "wrong", o); }; e2.querySelector("[data-o]").appendChild(b); });
+        opts.forEach(o => { const b = h(`<button class="opt" style="padding:14px 6px">${esc(o)}</button>`); b.onclick = () => {
+          e2.remove();
+          if (o === word) { totals[who] += 2; results.msgs.push(nm(who) + " اتكشف بس خمّن الكلمة صح وكسب ٢ نقطة!"); }
+          else { for (let i = 0; i < n; i++) if (!bset.includes(i)) totals[i] += 1; results.msgs.push(nm(who) + " خمّن «" + o + "» وغلط. الباقي كسبوا نقطة."); }
+          guessNext(k + 1); }; e2.querySelector("[data-o]").appendChild(b); });
       };
     }
-    function finish(kind, picked) {
-      let msg;
-      if (kind === "escaped") { totals[bakas] += 3; msg = `${nm(bakas)} (البكس) كسب ٣ نقط لأنه اتخفى.`; }
-      else if (kind === "guessed") { totals[bakas] += 2; msg = `${nm(bakas)} خمّن الكلمة صح وكسب ٢ نقطة!`; }
-      else { for (let i = 0; i < n; i++) if (i !== bakas) totals[i] += 1; msg = `البكس خمّن «${picked}» وغلط. الباقي كسبوا نقطة نقطة.`; }
+    function finish() {
+      const msg = results.msgs.join(" ");
       const rows = totals.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).map(([i, v]) => `<div class="score-row"><span>${esc(nm(i))}</span><span>${v} نقطة</span></div>`).join("");
       const el = scr(`<div class="logo">🏁</div><h2>نتيجة الجولة ${round}</h2><div class="card"><div class="word" style="font-size:26px">الكلمة: ${esc(word)}</div></div><p class="sub">${esc(msg)}</p>${rows}
         <button class="btn" data-again>جولة تانية 🔁</button><button class="btn ghost" data-end>خلصنا، مين الفايز؟ 🏆</button>`);
