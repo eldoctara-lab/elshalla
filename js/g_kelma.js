@@ -93,7 +93,7 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("كلمة وكلمة")}
         <div class="logo">🏆</div>
-        <h2>آخر لسان سليس!</h2>
+        <h2>آخر واحد فضل!</h2>
         <h1 class="title">👑 ${U.pname(winner)}</h1>
         <div>${U.scoreRows(lives, { winnerIdx: winner, out: lives.map((l, i) => l <= 0 ? i : -1).filter(i => i >= 0) })}</div>
         <button class="btn">العبوا تاني 🔁</button>
