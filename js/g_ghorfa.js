@@ -2,7 +2,7 @@
 "use strict";
 Shalla.register({
   id: "ghorfa",
-  name: "غرفة الشلة",
+  name: "غرفة كركبة",
   emoji: "🛜",
   players: "٢-١٢ موبايل",
   tag: "كل واحد على موبايله… واي فاي أو هوتسبوت",
@@ -33,7 +33,7 @@ Shalla.register({
 
     function screen(inner, opts) {
       if (screenEl) screenEl.remove();
-      const el = U.h(`<div class="scr">${U.backbar("غرفة الشلة")}${inner}</div>`);
+      const el = U.h(`<div class="scr">${U.backbar("غرفة كركبة")}${inner}</div>`);
       root.appendChild(el); U.wireHome(el);
       el.querySelectorAll("[data-home]").forEach(b => b.addEventListener("click", leave));
       U.show(root, el); screenEl = el; return el;
@@ -48,7 +48,7 @@ Shalla.register({
 
     // ---------- الشاشة الأولى ----------
     function first() {
-      const el = screen(`<div class="logo">🛜</div><h2>غرفة الشلة</h2>
+      const el = screen(`<div class="logo">🛜</div><h2>غرفة كركبة</h2>
         <p class="sub">كل واحد يلعب من موبايله. من غير إنترنت: واي فاي واحد، أو واحد يفتح هوتسبوت والباقي يتوصلوا بيه.</p>
         <input class="name-input" data-name placeholder="اسمك" maxlength="14" style="width:100%;margin:8px 0">
         <button class="btn" data-host>🏠 أنا هفتح غرفة</button>
@@ -75,7 +75,7 @@ Shalla.register({
       const n = Object.keys(players).length;
       const el = screen(`<div class="logo">🛜</div><h2>كود الغرفة</h2>
         <div class="card"><div class="word" style="font-size:44px;letter-spacing:8px">${code}</div></div>
-        <p class="sub">قولوا للباقي يفتحوا «غرفة الشلة» ← «عندي كود» ويكتبوا الكود. لازم يكونوا على نفس الواي فاي أو متوصلين على هوتسبوتك.</p>
+        <p class="sub">قولوا للباقي يفتحوا «غرفة كركبة» ← «عندي كود» ويكتبوا الكود. لازم يكونوا على نفس الواي فاي أو متوصلين على هوتسبوتك.</p>
         ${ips.length ? `<p class="sub" style="font-size:13px">عنوان جهازك: ${ips.map(esc).join(" · ")}</p>` : `<p class="sub" style="color:#fca5a5">مفيش شبكة واي فاي أو هوتسبوت شغالة على الموبايل ده.</p>`}
         <h3>اللي دخلوا (${n})</h3>${list}
         <h3>اختاروا اللعبة</h3>
