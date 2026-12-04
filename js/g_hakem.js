@@ -39,7 +39,7 @@ Shalla.register({
     function inspector(msg) {
       const scr = U.h(`<div class="scr">
         ${U.backbar("حاكم جلاد")}
-        <div class="center"><span class="pill">فاضل للمفتش ${tries} ${tries === 1 ? "محاولة" : "محاولات"}</span></div>
+        <div class="center"><span class="pill">${tries === 1 ? "فاضل للمفتش محاولة واحدة" : tries === 2 ? "فاضل للمفتش محاولتين" : "فاضل للمفتش ٣ محاولات"}</span></div>
         <div class="logo">🕵️</div>
         <h2>المفتش يعلن نفسه!</h2>
         <p class="sub">${msg || "المفتش يقول بصوت عالي «أنا المفتش»… والحرامي يحافظ على وشه 😶<br>كل واحد تاني يخبي دوره."}</p>
