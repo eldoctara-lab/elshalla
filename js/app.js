@@ -92,7 +92,7 @@ window.Shalla = (() => {
   }
   function backbar(title) {
     return `<div class="backbar">
-      <button class="backbtn" data-home>🏠 الشلة</button>
+      <button class="backbtn" data-home>🏠 كركبة</button>
       <div class="gametitle">${esc(title)}</div>
     </div>`;
   }
@@ -435,7 +435,7 @@ window.Shalla = (() => {
     const home = h(`<div>
       <div class="homehead">
         <div class="logo">🎲</div>
-        <h1>الشلة</h1>
+        <h1>كركبة</h1>
         <p class="tagline">ألعاب سهرة مصرية على موبايل واحد</p>
         <div class="homebar">
           <button class="mini" data-random>🎯 لعبة عشوائية</button>
@@ -449,7 +449,7 @@ window.Shalla = (() => {
       <div class="cats"></div>
       <div class="games-grid"></div>
       <button class="btn ghost" data-install style="display:none">حمّل التطبيق على الموبايل ⬇️</button>
-      <p class="footer">اختاروا لعبة وابدأوا · من غير تسجيل ولا حساب<br>من تطوير محمد حمادة</p>
+      <p class="footer">اختاروا لعبة وابدأوا · من غير تسجيل ولا حساب<br>من تطوير Dr Mohamed Hamada</p>
     </div>`);
     const catsBox = home.querySelector(".cats");
     cats.forEach(c => {
@@ -480,7 +480,7 @@ window.Shalla = (() => {
     };
     home.querySelector("[data-share]").onclick = async () => {
       const url = "https://eldoctara-lab.github.io/elshalla/";
-      const data = { title: "الشلة 🎲", text: "ألعاب سهرة مصرية بموبايل واحد", url };
+      const data = { title: "كركبة 🎲", text: "ألعاب سهرة مصرية بموبايل واحد", url };
       try {
         if (navigator.share) await navigator.share(data);
         else { await navigator.clipboard.writeText(url); toast("اللينك اتنسخ ✅"); }
@@ -512,7 +512,7 @@ window.Shalla = (() => {
     if (!how) { startNow(); return; }
     const goals = how.map(x => `<li style="margin:8px 0">${x}</li>`).join("");
     const intro = h(`<div class="scr on">
-      <div class="backbar"><button class="backbtn" data-home>🏠 الشلة</button><span class="gametitle">${g.name}</span></div>
+      <div class="backbar"><button class="backbtn" data-home>🏠 كركبة</button><span class="gametitle">${g.name}</span></div>
       <div class="logo">${g.emoji}</div>
       <h2>إزاي تلعب؟</h2>
       <p class="sub" style="margin-bottom:6px">👥 ${g.players} لاعبين</p>
@@ -548,11 +548,11 @@ window.Shalla = (() => {
     const items = ShallaIntro.general.map(x => `<li style="margin:10px 0">${x}</li>`).join("");
     const ov = h(`<div style="position:fixed;inset:0;z-index:200;background:#14101f;overflow:auto;padding:22px;display:flex;flex-direction:column;justify-content:center">
       <div class="logo">🎉</div>
-      <h2 style="text-align:center">أهلاً بيك في الشلة</h2>
+      <h2 style="text-align:center">أهلاً بيك في كركبة</h2>
       <p class="sub" style="text-align:center">إزاي الدنيا بتمشي؟</p>
       <div class="card"><ul style="list-style:none;padding:0;line-height:1.9;font-size:17px;color:#fff">${items}</ul></div>
       <button class="btn">يلا نبدأ 🚀</button>
-      <p class="sub" style="text-align:center;margin-top:14px;font-size:13px;opacity:.7">من تطوير محمد حمادة</p>
+      <p class="sub" style="text-align:center;margin-top:14px;font-size:13px;opacity:.7">من تطوير Dr Mohamed Hamada</p>
     </div>`);
     document.body.appendChild(ov);
     ov.querySelector(".btn").onclick = () => { store.set("introSeen", true); ov.remove(); };
