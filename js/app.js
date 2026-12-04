@@ -41,7 +41,7 @@ window.Shalla = (() => {
     const scr = h(`<div class="scr on">
       ${backbar(title)}
       <div class="logo">${emoji}</div>
-      <h2>عدد اللاعبين</h2>
+      <h2>كام واحد هيلعب؟</h2>
       <div class="stepper">
         <button data-minus>−</button>
         <div class="num">${n}</div>
@@ -117,7 +117,7 @@ window.Shalla = (() => {
     const passScr = h(`<div class="scr">
       ${backbar(title)}
       <div class="logo">🗳️</div>
-      <h2>التصويت — مرّي الموبايل لـ</h2>
+      <h2>يلا نصوّت — مرّي الموبايل لـ</h2>
       <h1 class="title" data-who></h1>
       <button class="btn"></button>
     </div>`);
@@ -126,14 +126,14 @@ window.Shalla = (() => {
       <h2 data-q></h2>
       <p class="sub">اختار في سرية… محدش يتفرج!</p>
       <div data-list></div>
-      <button class="btn" style="display:none">أكّد التصويت ✅</button>
+      <button class="btn" style="display:none">خلاص، ده صوتي ✅</button>
     </div>`);
     root.appendChild(passScr); root.appendChild(pickScr);
     wireHome(passScr); wireHome(pickScr);
 
     function renderPass() {
       passScr.querySelector("[data-who]").textContent = pname(voterList[voterIdx]);
-      passScr.querySelector(".btn").textContent = `أنا ${pname(voterList[voterIdx])} — همسّت صوتي`;
+      passScr.querySelector(".btn").textContent = `أنا ${pname(voterList[voterIdx])} — هصوّت 🗳️`;
       show(root, passScr);
     }
     passScr.querySelector(".btn").onclick = () => {
