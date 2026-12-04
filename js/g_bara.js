@@ -21,7 +21,7 @@ Shalla.register({
         players = n;
         ROUNDS = U.settings.rounds || 3;
         scores = Array(players).fill(0);
-        pool = U.packPool(D, "bara", w => ({ w, c: "حزمة" }));
+        pool = U.packPool(D, "bara", w => ({ w, c: (ShallaData.PACKS[U.settings.pack] || {}).label || "حزمة" }));
         spyOrder = [];
         while (spyOrder.length < ROUNDS) spyOrder = spyOrder.concat(U.shuffle([...Array(players).keys()]));
         spyOrder = spyOrder.slice(0, ROUNDS);
