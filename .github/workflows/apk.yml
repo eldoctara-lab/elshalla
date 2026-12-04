@@ -1,6 +1,8 @@
 name: host-apk
 on:
   workflow_dispatch:
+  release:
+    types: [published]
   push:
     paths:
       - '.github/workflows/apk.yml'
