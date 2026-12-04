@@ -54,7 +54,7 @@ window.Shalla = (() => {
     return a;
   }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function pname(i) { return playerNames[i] || ("لاعب " + (i + 1)); }
+  function pname(i) { return playerNames[i] || ("لاعب " + ar(i + 1)); }
   function names(n) { return Array.from({ length: n }, (_, i) => pname(i)); }
   function packPool(base, key, map) {
     const p = settings.pack && window.ShallaData && ShallaData.PACKS ? ShallaData.PACKS[settings.pack] : null;
@@ -145,7 +145,7 @@ window.Shalla = (() => {
       box.appendChild(inp);
     }
     scr.querySelector(".btn").onclick = () => {
-      playerNames = [...box.querySelectorAll("input")].map((inp, i) => inp.value.trim() || ("لاعب " + (i + 1)));
+      playerNames = [...box.querySelectorAll("input")].map((inp, i) => inp.value.trim() || ("لاعب " + ar(i + 1)));
       store.set("names", playerNames);
       scr.remove();
       onStart(n);
