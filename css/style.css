@@ -148,3 +148,11 @@ p.sub { color:var(--muted); font-size:16px; line-height:1.8; margin-bottom:18px;
 .country-btn.right { border-color:var(--green); background:rgba(74,222,128,.25); }
 .country-btn.wrong { border-color:var(--red); background:rgba(251,113,133,.25); }
 .vs { text-align:center; font-weight:900; color:var(--gold); font-size:18px; }
+
+/* أسماء اللاعبين وخيارات اللعب */
+.names{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.name-input{background:#1f1830;border:1.5px solid #ffffff22;border-radius:12px;padding:12px 14px;color:#fff;font-size:17px;font-family:inherit;text-align:center}
+.name-input:focus{outline:none;border-color:#a78bfa}
+.optrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0;flex-wrap:wrap;color:#c7c2d9;font-size:15px}
+.opt{background:#1f1830;border:1.5px solid #ffffff22;color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;font-family:inherit;cursor:pointer}
+.opt.sel{background:#7c3aed;border-color:#a78bfa}
