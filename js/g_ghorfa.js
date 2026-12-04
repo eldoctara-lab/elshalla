@@ -16,6 +16,9 @@ Shalla.register({
     let players = {};          // للمضيف: id -> اسم
     let votes = {}, voteOpts = null, gameCtx = null;
     let screenEl = null;
+    // المايك: مكالمة صوت جماعية بين اللي في الغرفة (WebRTC على الشبكة المحلية، من غير نت)
+    let micOn = false, localStream = null, micBtn = null;
+    const peers = {}, micPeers = new Set();
 
     const post = (path, obj) => fetch(base + path, { method: "POST", body: JSON.stringify(obj), headers: { "Content-Type": "text/plain" } }).then(r => r.json());
     const send = (to, data) => post("/send", { from: myId, to, data }).catch(() => {});
@@ -29,7 +32,7 @@ Shalla.register({
       }, 700);
     }
     function stopPoll() { if (timer) clearInterval(timer); timer = null; }
-    function leave() { stopPoll(); if (isHost && NAT) { try { NAT.stopServer(); } catch (e) {} } }
+    function leave() { stopPoll(); micStop(); if (micBtn) { micBtn.remove(); micBtn = null; } if (isHost && NAT) { try { NAT.stopServer(); } catch (e) {} } }
     const origHome = U.goHome;
 
     function screen(inner, opts) {
@@ -86,6 +89,7 @@ Shalla.register({
         ${!presetGame || presetGame === "fina" ? `<button class="btn" data-g="fina" ${n < 2 ? "disabled" : ""}>👉 مين فينا؟ (٢+)</button>` : ""}
         ${presetGame ? "" : `<button class="btn" data-g="khayrouk" ${n < 2 ? "disabled" : ""}>🤔 لو خيروك (٢+)</button>`}`);
       el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
+      addMicBtn();
     }
 
     // ---------- الانضمام ----------
@@ -135,17 +139,23 @@ Shalla.register({
     }
     function waiting() {
       screen(`<div class="logo">⏳</div><h2>دخلت الغرفة ${esc(code)}</h2><p class="sub">استنى المضيف يبدأ اللعبة…</p>`);
+      addMicBtn();
     }
 
     // ---------- عرض الرسائل ----------
     function onMsg(from, d) {
       if (!d || !d.t) return;
+      if (d.t === "mic-on") { micPeers.add(from); if (micOn && myId < from) rtcOffer(from); return; }
+      if (d.t === "mic-off") { micPeers.delete(from); rtcClose(from); return; }
+      if (d.t === "rtc-offer") { rtcAnswer(from, d.sdp); return; }
+      if (d.t === "rtc-answer") { const pc = peers[from]; if (pc) pc.setRemoteDescription(d.sdp).catch(() => {}); return; }
+      if (d.t === "rtc-ice") { const pc = peers[from]; if (pc && d.cand) pc.addIceCandidate(d.cand).catch(() => {}); return; }
       if (isHost) hostOnMsg(from, d);
       if (d.t === "players") { /* للضيوف */ if (!isHost) screen(`<div class="logo">⏳</div><h2>الغرفة ${esc(code)}</h2><p class="sub">${d.list.map(esc).join(" · ")}</p><p class="sub">استنى المضيف يبدأ اللعبة…</p>`); }
       else if (d.t === "card") card(d);
       else if (d.t === "vote") voteScreen(d);
       else if (d.t === "result") resultScreen(d);
-      else if (d.t === "bye") { stopPoll(); screen(`<h2>المضيف قفل الغرفة</h2><button class="btn" data-back>رجوع</button>`).querySelector("[data-back]").onclick = () => U.goHome(); }
+      else if (d.t === "bye") { stopPoll(); micStop(); if (micBtn) { micBtn.remove(); micBtn = null; } screen(`<h2>المضيف قفل الغرفة</h2><button class="btn" data-back>رجوع</button>`).querySelector("[data-back]").onclick = () => U.goHome(); }
     }
     function card(d) {
       const secret = d.scratch && !isHost ? "" : (d.html || esc(d.text || ""));
@@ -346,6 +356,78 @@ Shalla.register({
       }
       send("all", res);
     }
+
+    // ---------- المايك في الغرفة ----------
+    function addMicBtn() {
+      if (micBtn) return;
+      micBtn = U.h(`<button style="position:fixed;bottom:16px;left:16px;z-index:120;width:58px;height:58px;border-radius:50%;font-size:24px;border:2px solid rgba(196,181,253,.5);background:rgba(20,16,31,.92);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)">🔇</button>`);
+      micBtn.onclick = toggleMic;
+      document.body.appendChild(micBtn);
+    }
+    function updMicBtn() {
+      if (!micBtn) return;
+      micBtn.textContent = micOn ? "🎙️" : "🔇";
+      micBtn.style.borderColor = micOn ? "#4ade80" : "rgba(196,181,253,.5)";
+      micBtn.style.boxShadow = micOn ? "0 0 0 4px rgba(74,222,128,.25), 0 6px 18px rgba(0,0,0,.4)" : "0 6px 18px rgba(0,0,0,.4)";
+    }
+    async function toggleMic() {
+      if (micOn) { micStop(); send("all", { t: "mic-off" }); updMicBtn(); return; }
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === "undefined") throw new Error("no");
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micOn = true; updMicBtn();
+        send("all", { t: "mic-on" });
+      } catch (e) {
+        micOn = false;
+        if (micBtn) {
+          micBtn.textContent = "❌";
+          micBtn.classList.add("shake");
+          setTimeout(() => { micBtn && micBtn.classList.remove("shake"); updMicBtn(); }, 1600);
+        }
+      }
+    }
+    function micStop() {
+      Object.keys(peers).forEach(rtcClose);
+      micPeers.clear();
+      if (localStream) { localStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); localStream = null; }
+      micOn = false;
+    }
+    function rtcPeer(id) {
+      if (peers[id]) return peers[id];
+      const pc = new RTCPeerConnection({ iceServers: [] });
+      peers[id] = pc;
+      if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+      pc.onicecandidate = e => { if (e.candidate) send(id, { t: "rtc-ice", cand: e.candidate.toJSON() }); };
+      pc.ontrack = e => {
+        try {
+          const a = new Audio();
+          a.srcObject = e.streams[0];
+          a.autoplay = true;
+          a.play().catch(() => {});
+        } catch (x) {}
+      };
+      pc.onconnectionstatechange = () => { if (pc.connectionState === "failed" || pc.connectionState === "closed") rtcClose(id); };
+      return pc;
+    }
+    async function rtcOffer(id) {
+      try {
+        const pc = rtcPeer(id);
+        const off = await pc.createOffer({ offerToReceiveAudio: true });
+        await pc.setLocalDescription(off);
+        send(id, { t: "rtc-offer", sdp: pc.localDescription.toJSON() });
+      } catch (e) {}
+    }
+    async function rtcAnswer(from, sdp) {
+      if (!micOn) return;
+      try {
+        const pc = rtcPeer(from);
+        await pc.setRemoteDescription(sdp);
+        const ans = await pc.createAnswer();
+        await pc.setLocalDescription(ans);
+        send(from, { t: "rtc-answer", sdp: pc.localDescription.toJSON() });
+      } catch (e) {}
+    }
+    function rtcClose(id) { const pc = peers[id]; if (pc) { try { pc.close(); } catch (e) {} delete peers[id]; } }
 
     // ---------- المافيا في الغرفة ----------
     function targetedVote(q, opts, votersArr, cb) {
