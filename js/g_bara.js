@@ -1,8 +1,8 @@
-/* ============ برا السالفة ============ */
+/* ============ برا الموضوع ============ */
 "use strict";
 Shalla.register({
   id: "bara",
-  name: "برا السالفة",
+  name: "مين برا الموضوع؟",
   emoji: "🤐",
   players: "٤-١٢",
   tag: "كلمة سرية للكل… إلا واحد مش فاهم حاجة",
@@ -13,10 +13,10 @@ Shalla.register({
     let players = 4, round = 0, scores = [], spyIdx = 0, spyOrder = [], pool = [], topic = null, caught = false;
 
     U.playerCountScreen(root, {
-      title: "برا السالفة", emoji: "🤐", min: 4, max: 12, def: 4,
+      title: "مين برا الموضوع؟", emoji: "🤐", min: 4, max: 12, def: 4,
       cta: "يلا نبدأ 🚀",
       options: { rounds: [3, 5, 7], level: true, packs: true },
-      note: "الكل بيشوف نفس الكلمة السرية إلا واحد «برا السالفة». اسألوا بعض عنها بالدور من غير ما تقولوها… واكشفوا مين مش فاهم حاجة. ٣ جولات.",
+      note: "الكل بيشوف نفس الكلمة السرية إلا واحد «برا الموضوع». اسألوا بعض عنها بالدور من غير ما تقولوها… واكشفوا مين مش فاهم حاجة. ٣ جولات.",
       onStart(n) {
         players = n;
         ROUNDS = U.settings.rounds || 3;
@@ -35,12 +35,12 @@ Shalla.register({
       spyIdx = spyOrder[round - 1];
       caught = false;
       U.dealFlow(root, {
-        title: "برا السالفة", players,
+        title: "مين برا الموضوع؟", players,
         roundLabel: `الجولة ${round} من ${ROUNDS}`,
         makeCard(i) {
           if (i === spyIdx) return {
             secret: true,
-            html: `<div class="big" style="color:#fda4af">🤐 إنت برا السالفة!</div>
+            html: `<div class="big" style="color:#fda4af">🤐 إنت برا الموضوع!</div>
                    <div class="hint" style="font-size:17px;line-height:1.9">مفيش كلمة عندك.<br>اسمع الأسئلة والإجابات ومثّل إنك فاهم… ولو عرفت الكلمة، احزرها من غير ما تبان 😈</div>`
           };
           return { secret: false, html: `<div class="hint">الموضوع: ${topic.c} · الكلمة السرية 🤫</div><div class="word">${topic.w}</div><div class="hint">متقولهاش صريحة!</div>` };
@@ -51,8 +51,8 @@ Shalla.register({
 
     function discuss() {
       U.discussScreen(root, {
-        title: "برا السالفة", emoji: "💬", heading: "اسألوا بعض!",
-        tip: `بالدور: كل واحد يسأل حد سؤال عن «${topic.c}» من غير ما يقول الكلمة. اللي إجابته غريبة أو سطحية… ده غالبًا برا السالفة 😏`,
+        title: "مين برا الموضوع؟", emoji: "💬", heading: "اسألوا بعض!",
+        tip: `بالدور: كل واحد يسأل حد سؤال عن «${topic.c}» من غير ما يقول الكلمة. اللي إجابته غريبة أو سطحية… ده غالبًا برا الموضوع 😏`,
         seconds: 90, cta: "خلصنا — صوّتوا 🗳️",
         onDone: vote
       });
@@ -60,8 +60,8 @@ Shalla.register({
 
     function vote() {
       U.voteFlow(root, {
-        title: "برا السالفة", players,
-        prompt: "مين برا السالفة برأيك؟",
+        title: "مين برا الموضوع؟", players,
+        prompt: "مين برا الموضوع برأيك؟",
         onDone(votes) { reveal(votes, 0); }
       });
     }
@@ -73,9 +73,9 @@ Shalla.register({
       let html = "", cta = "";
       if (step === 0) {
         html = `<div class="logo">🥁</div><h2>الأصوات اتحسبت…</h2><p class="sub">${lines.join("<br>")}</p>`;
-        cta = "مين برا السالفة؟ 👀";
+        cta = "مين برا الموضوع؟ 👀";
       } else if (step === 1) {
-        html = `<div class="logo">🤐</div><h2>اللي برا السالفة كان…</h2>
+        html = `<div class="logo">🤐</div><h2>اللي برا الموضوع كان…</h2>
                 <h1 class="title" style="color:#fda4af">${U.pname(spyIdx)}</h1>
                 <p class="sub">الكلمة كانت: <b style="color:var(--gold)">${topic.w}</b> (${topic.c})</p>`;
         cta = "شوفوا النتيجة";
@@ -85,12 +85,12 @@ Shalla.register({
           for (let i = 0; i < players; i++) if (i !== spyIdx) scores[i] += 2;
           cta = "فرصته الأخيرة 🎯";
         } else {
-          html = `<div class="logo">😈</div><h2>أفلت!</h2><p class="sub">${U.pname(spyIdx)} فضل برا السالفة ومحدش كشفه.<br>ياخد <b>+3</b> نقاط.</p>`;
+          html = `<div class="logo">😈</div><h2>أفلت!</h2><p class="sub">${U.pname(spyIdx)} فضل برا الموضوع ومحدش كشفه.<br>ياخد <b>+3</b> نقاط.</p>`;
           scores[spyIdx] += 3;
           cta = "النتايج 📊";
         }
       }
-      const scr = U.h(`<div class="scr">${U.backbar("برا السالفة")}${html}<button class="btn">${cta}</button></div>`);
+      const scr = U.h(`<div class="scr">${U.backbar("مين برا الموضوع؟")}${html}<button class="btn">${cta}</button></div>`);
       root.appendChild(scr); U.wireHome(scr);
       scr.querySelector(".btn").onclick = () => {
         scr.remove();
@@ -105,10 +105,10 @@ Shalla.register({
       const others = U.shuffle(D.filter(t => t.w !== topic.w)).slice(0, 3);
       const opts = U.shuffle([topic, ...others]);
       const scr = U.h(`<div class="scr">
-        ${U.backbar("برا السالفة")}
+        ${U.backbar("مين برا الموضوع؟")}
         <div class="logo">🎯</div>
         <h2>فرصة أخيرة!</h2>
-        <p class="sub">لو «برا السالفة» عرف الكلمة ياخد نقطتين. الموضوع كان: <b>${topic.c}</b></p>
+        <p class="sub">لو «برا الموضوع» عرف الكلمة ياخد نقطتين. الموضوع كان: <b>${topic.c}</b></p>
         <div data-list></div>
       </div>`);
       const list = scr.querySelector("[data-list]");
@@ -137,7 +137,7 @@ Shalla.register({
     function showScore() {
       const last = round >= ROUNDS;
       const scr = U.h(`<div class="scr">
-        ${U.backbar("برا السالفة")}
+        ${U.backbar("مين برا الموضوع؟")}
         <div class="center"><span class="pill">بعد الجولة ${round} من ${ROUNDS}</span></div>
         <h2>النتايج 📊</h2>
         <div>${U.scoreRows(scores)}</div>
@@ -156,7 +156,7 @@ Shalla.register({
       const max = Math.max(...scores);
       const winners = scores.map((s, i) => s === max ? i : -1).filter(i => i >= 0);
       const scr = U.h(`<div class="scr">
-        ${U.backbar("برا السالفة")}
+        ${U.backbar("مين برا الموضوع؟")}
         <div class="logo">🏆</div>
         <h2>اللعبة خلصت!</h2>
         ${winners.length === 1
