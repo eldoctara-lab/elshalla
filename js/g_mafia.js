@@ -11,6 +11,7 @@ Shalla.register({
     const ROLES = ShallaData.MAFIA_ROLES;
     let players = 5, roles = [], alive = [], night = 0;
 
+    U.modeChoice(root, { id: "mafia", title: "المافيا", emoji: "🔪", onSame() {
     U.playerCountScreen(root, {
       title: "المافيا", emoji: "🔪", min: 5, max: 15, def: 7,
       cta: "وزّع الأدوار 🤫",
@@ -21,6 +22,7 @@ Shalla.register({
         deal();
       }
     });
+    } });
 
     function assignRoles() {
       const mafiaCount = players <= 7 ? 1 : players <= 11 ? 2 : 3;
