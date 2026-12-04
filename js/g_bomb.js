@@ -14,7 +14,7 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "القنبلة", emoji: "💣", min: 3, max: 12, def: 4,
       cta: "ولّع الفتيل 🔥",
-      note: "القنبلة بتدق ومعاها طلب. قول إجابة صح ومرّر الموبايل فورًا! اللي تنفجر في إيده يخسر روح 💔 — عندك ٣ أرواح. آخر واحد عايش يكسب.",
+      note: "القنبلة بتدق ومعاها طلب. قول إجابة صح ومرّر الموبايل على طول! اللي تنفجر في إيده يخسر روح 💔 — عندك ٣ أرواح. آخر واحد عايش يكسب.",
       onStart(n) {
         players = n;
         lives = Array(players).fill(3);
@@ -103,7 +103,7 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("القنبلة")}
         <div class="logo">🏆</div>
-        <h2>النجاة لـ</h2>
+        <h2>اللي نجا في الآخر…</h2>
         <h1 class="title">👑 ${U.pname(winner)}</h1>
         <p class="sub">آخر واحد القنبلة مفجرتش في إيده!</p>
         <div>${U.scoreRows(lives, { winnerIdx: winner, out: lives.map((l, i) => l <= 0 ? i : -1).filter(i => i >= 0) })}</div>
