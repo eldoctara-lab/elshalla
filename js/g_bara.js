@@ -9,15 +9,17 @@ Shalla.register({
   bg: "linear-gradient(150deg,#0d9488,#134e4a)",
   start(root, U) {
     const D = ShallaData.BARA;
-    const ROUNDS = 3;
+    let ROUNDS = 3;
     let players = 4, round = 0, scores = [], spyIdx = 0, spyOrder = [], pool = [], topic = null, caught = false;
 
     U.playerCountScreen(root, {
       title: "برا السالفة", emoji: "🤐", min: 4, max: 12, def: 4,
       cta: "يلا نبدأ 🚀",
+      options: { rounds: [3, 5, 7], level: true },
       note: "الكل بيشوف نفس الكلمة السرية إلا واحد «برا السالفة». اسألوا بعض عنها بالدور من غير ما تقولوها… واكشفوا مين مش فاهم حاجة. ٣ جولات.",
       onStart(n) {
         players = n;
+        ROUNDS = U.settings.rounds || 3;
         scores = Array(players).fill(0);
         pool = U.shuffle(D.slice());
         spyOrder = [];
@@ -70,7 +72,7 @@ Shalla.register({
       const lines = votes.map((v, i) => v > 0 ? `${U.pname(i)}: ${v} صوت` : null).filter(Boolean);
       let html = "", cta = "";
       if (step === 0) {
-        html = `<div class="logo">🥁</div><h2>التصويت خلص…</h2><p class="sub">${lines.join("<br>")}</p>`;
+        html = `<div class="logo">🥁</div><h2>الأصوات اتحسبت…</h2><p class="sub">${lines.join("<br>")}</p>`;
         cta = "مين برا السالفة؟ 👀";
       } else if (step === 1) {
         html = `<div class="logo">🤐</div><h2>اللي برا السالفة كان…</h2>
