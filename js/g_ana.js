@@ -13,9 +13,9 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "أنا مين", emoji: "❓", min: 3, max: 8, def: 4,
       cta: "يلا نبدأ 🚀",
-      options: { level: true },
+      options: { level: true, packs: true },
       note: "كل واحد بالدور هيبقى «الحزّور»: الشلة كلها تعرف شخصيته إلا هو. يسأل أسئلة إجابتها أيوه أو لأ، وعنده دقيقتين يعرف هو مين. أسرع واحد يعرف ياخد أكتر نقاط.",
-      onStart(n) { players = n; scores = Array(players).fill(0); pool = U.shuffle(D.slice()); turn(0); }
+      onStart(n) { players = n; scores = Array(players).fill(0); pool = U.packPool(D, "gabein"); turn(0); }
     });
     function nextChar() { if (!pool.length) pool = U.shuffle(D.slice()); return pool.pop(); }
     function turn(p) {
