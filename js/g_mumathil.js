@@ -15,13 +15,13 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "مين الممثل؟", emoji: "🎭", min: 4, max: 8, def: 4,
       cta: "يلا نبدأ 🚀",
-      options: { rounds: [3, 5, 7], level: true },
+      options: { rounds: [3, 5, 7], level: true, packs: true },
       note: "كل واحد هياخد نفس المهمة السرية إلا واحد «الممثل» — وفي العدّ الكل يعمل الحركة في نفس اللحظة، والممثل يحاول يمثّل إنه عارف زيكم. ٣ جولات.",
       onStart(n) {
         players = n;
         ROUNDS = U.settings.rounds || 3;
         scores = Array(players).fill(0);
-        pool = U.shuffle(D.slice());
+        pool = U.packPool(D, "mumathil");
         actorOrder = [];
         while (actorOrder.length < ROUNDS) actorOrder = actorOrder.concat(U.shuffle([...Array(players).keys()]));
         actorOrder = actorOrder.slice(0, ROUNDS);
