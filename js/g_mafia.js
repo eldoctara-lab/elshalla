@@ -14,7 +14,7 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "المافيا", emoji: "🔪", min: 5, max: 15, def: 7,
       cta: "وزّع الأدوار 🤫",
-      note: "أدوار سرية: مافيا ومحقق وطبيب وأهل قرية. في الليل الكل يغمض والحكم (الموبايل) يوقظ كل دور. في النهار مناقشة وتصويت. القرية تكسب لو كشفت كل المافيا، والمافيا تكسب لو ساوت الأهل.",
+      note: "أدوار سرية: مافيا ومحقق وطبيب وأهل قرية. بالليل الكل يغمض والحكم (الموبايل) يصحّي كل دور بالترتيب. بالنهار كلام وتصويت. القرية تكسب لو كشفت المافيا كلها، والمافيا تكسب لو بقت قد الأهل.",
       onStart(n) {
         players = n;
         assignRoles();
@@ -96,7 +96,7 @@ Shalla.register({
           const isMafia = roles[q] === "mafia";
           const scr = U.h(`<div class="scr">
             ${U.backbar("المافيا")}
-            <div class="card"><div class="big">${isMafia ? "نعم — ده مافيا 🔪" : "لأ — ده بريء 🙂"}</div></div>
+            <div class="card"><div class="big">${isMafia ? "أيوه — ده مافيا 🔪" : "لأ — ده بريء 🙂"}</div></div>
             <button class="btn">تمام، اقفل عينيك</button>
           </div>`);
           root.appendChild(scr); U.wireHome(scr);
@@ -114,7 +114,7 @@ Shalla.register({
         ${U.backbar("المافيا")}
         <div class="logo">☀️</div>
         <h2>الصبح جاه…</h2>
-        <div class="card"><div class="big">${died >= 0 ? `💀 ${U.pname(died)} مات الليلة اللي فاتت` : "🙌 محدش مات — الطبيب أنقذ الموقف!"}</div></div>
+        <div class="card"><div class="big">${died >= 0 ? `💀 ${U.pname(died)} مات الليلة اللي فاتت` : "🙌 محدش مات — الطبيب جابها في آخر لحظة!"}</div></div>
         ${died >= 0 && roles[died] === "mafia" ? `<p class="sub" style="color:var(--green)">وكان من المافيا! 🔪</p>` : ""}
         ${win ? "" : `<button class="btn">اتناقشوا وصوّتوا 🗳️</button>`}
       </div>`);
@@ -124,7 +124,7 @@ Shalla.register({
         scr.remove();
         U.discussScreen(root, {
           title: "المافيا", emoji: "💬", heading: "اتناقشوا!",
-          tip: "مين تصرفاته مشبوهة؟ مين بيدافع عن مين؟ بعد المناقشة تصويت: مين يخرج من القرية؟",
+          tip: "مين شكله مريب؟ مين بيدافع عن مين؟ وبعد الكلام تصويت: مين يخرج من القرية؟",
           seconds: 90, cta: "صوّتوا 🗳️",
           onDone: dayVote
         });
@@ -194,7 +194,7 @@ Shalla.register({
         ${U.backbar("المافيا")}
         ${win === "village"
           ? `<div class="logo">🎉</div><h2>القرية كسبت!</h2><p class="sub">كل المافيا اتكشفت. عاشت القرية 🏘️</p>`
-          : `<div class="logo">🔪</div><h2>المافيا كسبت!</h2><p class="sub">المافيا بقت قد الأهل… اللعبة ليهم 😈</p>`}
+          : `<div class="logo">🔪</div><h2>المافيا كسبت!</h2><p class="sub">المافيا بقت قد الأهل… اللعبة بقت ليهم 😈</p>`}
         <h2>الأدوار كانت:</h2>
         <div>${roles.map((r, i) => `<div class="score-row"><span>${U.pname(i)}</span><span>${ROLES[r].name}</span></div>`).join("")}</div>
         <button class="btn">العبوا تاني 🔁</button>
