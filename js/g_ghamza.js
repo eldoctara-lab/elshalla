@@ -13,7 +13,7 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "غمزة", emoji: "😉", min: 4, max: 16, def: 6,
       cta: "وزّع الأدوار 🤫",
-      note: "واحد فيكم «القاتل» ومحدش يعرفه غير نفسه. بيغمز للي يختاره، والمغموز يستنى شوية وبعدين يعلن خروجه. الكشف: لاعبين يتفقوا على اتهام واحد — أصابوا: انكشف القاتل. غلطوا: يخرجوا الاتنين.",
+      note: "واحد فيكم «القاتل» ومحدش يعرف مين هو. بيغمز لضحيته، واللي اتغمزله يستنى شوية وبعدين يعلن إنه خرج. لو اتنين اتفقوا على اتهام واحد وصابوا → القاتل انكشف. غلطوا → يخرجوا هما الاتنين.",
       onStart(n) {
         players = n;
         killer = Math.floor(Math.random() * players);
@@ -31,7 +31,7 @@ Shalla.register({
             html: `<div class="big" style="color:#fda4af">🔪 إنت القاتل!</div>
                    <div class="hint" style="font-size:17px;line-height:1.9">اغمز لضحاياك واحد واحد… من غير ما حد يشوفك.<br>لو اتنين اتهموك مع بعض وصابوا، خلاص انكشفت 😈</div>`
           };
-          return { secret: false, html: `<div class="big">🙂 إنت مش القاتل</div><div class="hint">عينك على القعدة… مين بيغمز لمين؟<br>لو اتغمزتلك، استنى لحظات وبعدين أعلن خروجك.</div>` };
+          return { secret: false, html: `<div class="big">🙂 إنت مش القاتل</div><div class="hint">عينك على القعدة… مين بيغمز لمين؟<br>لو اتغمزتلك، استنى شوية وبعدين أعلن خروجك.</div>` };
         },
         onDone: mainScreen
       });
@@ -82,7 +82,7 @@ Shalla.register({
     }
 
     function accuseFlow() {
-      pickOne("الاتهام: مين أول واحد بيتهم؟ ⚖️", alive, a1 => {
+      pickOne("مين أول واحد هيتهم؟ ⚖️", alive, a1 => {
         pickOne("ومين التاني المتفق معاه؟ (لازم واحد تاني)", alive.filter(a => a !== a1), a2 => {
           pickOne(`متفقين على مين؟ ${U.pname(a1)} و ${U.pname(a2)} بيتهموا…`, alive.filter(a => a !== a1 && a !== a2), suspect => {
             if (suspect === killer) endGame(true, [a1, a2]);
