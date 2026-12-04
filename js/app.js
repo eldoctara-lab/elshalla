@@ -89,7 +89,7 @@ window.Shalla = (() => {
       settings.pack = "";
     }
     if (options && options.level) {
-      optHtml += `<div class="optrow"><span>الإيقاع:</span><button class="opt sel" data-l="هادي">هادي 😌</button><button class="opt" data-l="مجنون">مجنون 🤪</button></div>`;
+      optHtml += `<div class="optrow"><span>السرعة:</span><button class="opt sel" data-l="هادي">هادي 😌</button><button class="opt" data-l="مجنون">مجنون 🤪</button></div>`;
     }
     const scr = h(`<div class="scr on">
       ${backbar(title)}
@@ -316,8 +316,40 @@ window.Shalla = (() => {
   }
 
   // ---------- confetti burst ----------
+  // ---------- إعلانات Monetag (بعد جولة، مش في نص اللعب) ----------
+  const AD_VIG_ZONE = "12411038";
+  let vigLoaded = false;
+  function isOwner() {
+    try {
+      if (location.search.indexOf("owner=1") >= 0) store.set("owner", true);
+      return store.get("owner", false) === true;
+    } catch (e) { return false; }
+  }
+  function maybeAd() {
+    if (isOwner()) return;
+    const now = Date.now();
+    const st = store.get("ads", { plays: 0, last: 0, hour: 0, hourStart: 0 });
+    st.plays = (st.plays || 0) + 1;
+    if (!st.hourStart || now - st.hourStart > 3600000) { st.hourStart = now; st.hour = 0; }
+    const due = st.plays % 2 === 0 && (now - (st.last || 0) > 120000) && (st.hour || 0) < 12;
+    store.set("ads", st);
+    if (!due) return;
+    st.last = now; st.hour = (st.hour || 0) + 1;
+    store.set("ads", st);
+    try {
+      const v = document.createElement("script");
+      v.id = "shallaVig";
+      v.dataset.zone = AD_VIG_ZONE;
+      v.src = "https://n6wxm.com/vignette.min.js";
+      v.async = true;
+      document.body.appendChild(v);
+      vigLoaded = true;
+    } catch (e) {}
+  }
+
   function celebrate(root) {
     winSound();
+    maybeAd();
     const burst = h(`<div style="position:fixed;inset:0;pointer-events:none;font-size:40px;display:flex;align-items:center;justify-content:center;z-index:99">
       <div class="pop">🎉🎊🏆🎊🎉</div>
     </div>`);
@@ -326,8 +358,35 @@ window.Shalla = (() => {
   }
 
   // ---------- routing ----------
+
+  // وصف بسيط لكل لعبة: إزاي تلعب في سطر واحد
+  const TAGS = {
+    mumathil: "كلنا نعمل نفس الحركة… واحد بس بيمثل",
+    bara: "كلنا نعرف الكلمة السرية… واحد مش عارفها",
+    bomb: "جاوب بسرعة ومرّر الموبايل… قبل ما تفجر",
+    ghamza: "واحد بيغمز لواحد… والشلة تكشفه",
+    mafia: "القرية ضد المافيا… مين هيكشف مين",
+    gabein: "حط الموبايل على جبينك… والشلة توصفلك",
+    hakem: "المفتش يدور على الحرامي… والجلاد يعاقب",
+    fina: "سؤال عن الشلة… كل واحد يصوّت على مين",
+    ana: "كلنا عارفين شخصيتك… وإنت تسأل وتكتشفها",
+    kelma: "كلمة تبدأ بآخر حرف… قبل ما الوقت يخلص",
+    trivia: "أسئلة باختيارات… كل غلطة تنقص روح",
+    hokaya: "مثّل من غير كلام… وفريقك يحزر",
+    akbar: "أي دولة أكبر؟ صح تكمل… غلط تخرج",
+    quiz: "لوحة أسئلة… كل فريق يختار ويجاوب",
+    dice: "الزهر يقول رقم… اللي بعده يزوّد أو يقول كذاب",
+    rassam: "كلنا نرسم نفس الكلمة… إلا واحد مش عارفها",
+    tlatla: "قول ٣ حاجات… واحدة كدبة… والشلة تحزر",
+    fawazir: "فزورة… مين يحلها الأول؟",
+    mamnooa: "اوصف الكلمة… من غير ٣ كلمات ممنوعة",
+    aqrab: "خمّن الرقم… اللي أقرب ياخد النقطة",
+    roulette: "لف العجلة… واللي توقف عليه ينفّذ"
+  };
+
   function register(game) {
     if (!game.cat) game.cat = CATS[game.id] || "كلام";
+    if (TAGS[game.id]) game.tag = TAGS[game.id];
     games.push(game);
   }
   let activeCat = "";
@@ -349,18 +408,19 @@ window.Shalla = (() => {
       <div class="homehead">
         <div class="logo">🎲</div>
         <h1>الشلة</h1>
-        <p class="tagline">ألعاب سهرة مصرية — موبايل واحد يكفي 🇪🇬</p>
+        <p class="tagline">ألعاب سهرة مصرية على موبايل واحد</p>
         <div class="homebar">
           <button class="mini" data-random>🎯 لعبة عشوائية</button>
           <button class="mini" data-sound>${settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول"}</button>
-          <button class="mini" data-share>📤 شارك اللينك</button>
+          <button class="mini" data-share>📤 ابعت اللينك</button>
+          <a class="mini" href="apk.html" style="text-decoration:none">📲 نسخة أندرويد</a>
         </div>
         <p class="statline">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل`}</p>
       </div>
       <div class="cats"></div>
       <div class="games-grid"></div>
       <button class="btn ghost" data-install style="display:none">حمّل التطبيق على الموبايل ⬇️</button>
-      <p class="footer">اختاروا لعبة وابدأوا · شغالة أوفلاين بعد أول فتح</p>
+      <p class="footer">اختاروا لعبة وابدأوا · بتشتغل من غير نت بعد أول فتح</p>
     </div>`);
     const catsBox = home.querySelector(".cats");
     cats.forEach(c => {
