@@ -56,7 +56,7 @@ window.Shalla = (() => {
     gabein: "كلام", hakem: "أحكام", fina: "تصويت", ana: "تخمين", kelma: "كلام",
     trivia: "أسئلة", hokaya: "تمثيل", akbar: "أسئلة", quiz: "أسئلة", dice: "حركة",
     rassam: "رسم", tlatla: "كلام", fawazir: "أسئلة", mamnooa: "كلام", aqrab: "تخمين",
-    roulette: "حركة", lawha: "أسئلة"
+    roulette: "حركة", lawha: "أسئلة", ghorfa: "غرفة"
   };
 
   function h(html) {
@@ -399,6 +399,7 @@ window.Shalla = (() => {
     akbar: "أي دولة أكبر؟ صح تكمل… غلط تخرج",
     quiz: "لوحة أسئلة… كل فريق يختار ويجاوب",
     lawha: "اختاروا ٦ فئات… ٣٦ سؤال وفريقين",
+    ghorfa: "كل واحد على موبايله… واي فاي أو هوتسبوت",
     dice: "الزهر يقول رقم… اللي بعده يزوّد أو يقول كذاب",
     rassam: "كلنا نرسم نفس الكلمة… إلا واحد مش عارفها",
     tlatla: "قول ٣ حاجات… واحدة كدبة… والشلة تحزر",
@@ -437,6 +438,7 @@ window.Shalla = (() => {
           <button class="mini" data-random>🎯 لعبة عشوائية</button>
           <button class="mini" data-sound>${settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول"}</button>
           <button class="mini" data-share>📤 ابعت اللينك</button>
+          <a class="mini" href="#ghorfa" style="text-decoration:none;border-color:#f59e0b">🛜 غرفة (واي فاي / هوتسبوت)</a>
           <a class="mini" href="apk.html" style="text-decoration:none">📲 نسخة أندرويد</a>
         </div>
         <p class="statline">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل`}</p>
