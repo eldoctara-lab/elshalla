@@ -346,7 +346,30 @@ window.Shalla = (() => {
       return store.get("owner", false) === true;
     } catch (e) { return false; }
   }
-  function maybeAd() { /* الإعلانات متوقفة */ }
+  const AD_VIG_ZONE = "12411038";
+  let vigLoaded = false;
+  function maybeAd() {
+    if (isOwner()) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    const now = Date.now();
+    const st = store.get("ads", { plays: 0, last: 0, hour: 0, hourStart: 0 });
+    st.plays = (st.plays || 0) + 1;
+    if (!st.hourStart || now - st.hourStart > 3600000) { st.hourStart = now; st.hour = 0; }
+    const due = st.plays % 2 === 0 && (now - (st.last || 0) > 120000) && (st.hour || 0) < 12;
+    store.set("ads", st);
+    if (!due) return;
+    st.last = now; st.hour = (st.hour || 0) + 1;
+    store.set("ads", st);
+    try {
+      const v = document.createElement("script");
+      v.id = "shallaVig";
+      v.dataset.zone = AD_VIG_ZONE;
+      v.src = "https://n6wxm.com/vignette.min.js";
+      v.async = true;
+      document.body.appendChild(v);
+      vigLoaded = true;
+    } catch (e) {}
+  }
 
   function celebrate(root) {
     winSound();
