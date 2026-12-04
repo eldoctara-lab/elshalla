@@ -14,6 +14,7 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "القنبلة", emoji: "💣", min: 3, max: 12, def: 4,
       cta: "ولّع الفتيل 🔥",
+      options: { level: true },
       note: "القنبلة بتدق ومعاها طلب. قول إجابة صح ومرّر الموبايل على طول! اللي تنفجر في إيده يخسر روح 💔 — عندك ٣ أرواح. آخر واحد عايش يكسب.",
       onStart(n) {
         players = n;
@@ -34,7 +35,7 @@ Shalla.register({
       if (alive.length === 1) return final();
       exploded = false;
       // random fuse 18-40s, hidden
-      fuseTotal = 18000 + Math.random() * 22000;
+      fuseTotal = (18000 + Math.random() * 22000) * (U.settings.level === "مجنون" ? 0.6 : 1);
       fuseLeft = fuseTotal;
       const prompt = nextPrompt();
       const scr = U.h(`<div class="scr">
