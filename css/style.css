@@ -181,3 +181,95 @@ p.sub { color:var(--muted); font-size:16px; line-height:1.8; margin-bottom:18px;
   transition:all .25s ease; pointer-events:none;
 }
 .toast.in { transform:translate(-50%,0); opacity:1; }
+
+/* ============ v11 — هوية نيون جيمنج ============ */
+:root{
+  --bg1:#05060f; --bg2:#0a0a18;
+  --ink:#eaf6ff; --muted:#9db4c9;
+  --accent:#00e5ff; --accent2:#7ff4ff;
+  --neon:#ff2bd6; --violet:#7b2bff;
+  --gold:#ffd166; --red:#ff4d6d; --green:#4ade80;
+}
+body{
+  font-family:'Cairo',"Segoe UI",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 85% -6%, rgba(0,229,255,.16), transparent 62%),
+    radial-gradient(820px 560px at 6% 104%, rgba(255,43,214,.15), transparent 62%),
+    linear-gradient(160deg,#05060f,#08081a 62%,#05060f);
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+#app{ position:relative; z-index:1; }
+
+/* لوجو الشلة النيون */
+.homehead .logo{ font-size:44px; margin-bottom:-6px; filter:drop-shadow(0 0 18px rgba(0,229,255,.55)); }
+.homehead h1{
+  font-family:'Cairo',sans-serif; font-size:58px; font-weight:900; letter-spacing:-1px; line-height:1.15;
+  background:linear-gradient(180deg,#c8fbff,#00e5ff 42%,#ff2bd6);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 22px rgba(0,229,255,.5));
+}
+.tagline{ color:#8fb6c9; font-weight:600; }
+h1.title{ color:#fff; text-shadow:0 0 18px rgba(0,229,255,.55),0 0 40px rgba(255,43,214,.3); font-weight:900; }
+h2{ color:#8be9ff; font-weight:800; }
+p.sub{ color:#a9bfd2; }
+
+.btn{
+  background:linear-gradient(100deg,#00e5ff,#7b2bff 55%,#ff2bd6); color:#05060f; font-weight:900;
+  box-shadow:0 6px 22px rgba(0,229,255,.3),0 0 44px rgba(255,43,214,.18);
+}
+.btn.ghost{ background:rgba(0,229,255,.07); color:#8be9ff; border:1px solid rgba(0,229,255,.38); box-shadow:0 0 22px rgba(0,229,255,.12); }
+.btn.danger{ background:linear-gradient(135deg,#ff8fa3,var(--red)); color:#2a0309; }
+.btn.good{ background:linear-gradient(135deg,#86efac,var(--green)); color:#052e12; }
+
+.card{ background:linear-gradient(160deg,#12122a,#0c0c1a); border:1px solid rgba(0,229,255,.26); box-shadow:0 0 34px rgba(0,229,255,.1),0 12px 30px rgba(0,0,0,.5); }
+.card .big{ color:#fff; }
+.card .word{ color:#7ff4ff; text-shadow:0 0 18px rgba(0,229,255,.5); }
+.card .hint{ color:#9db4c9; }
+.card.secret-actor{ background:linear-gradient(160deg,#2a0f24,#1a0a18); border-color:rgba(255,43,214,.45); }
+.pill{ background:rgba(255,43,214,.16); border:1px solid rgba(255,43,214,.45); color:#ff8ae6; }
+.timer-big{ color:#7ff4ff; text-shadow:0 0 40px rgba(0,229,255,.6); }
+.timer-pill{ color:#ffd166; }
+.stepper button{ background:rgba(0,229,255,.08); color:#8be9ff; border:1px solid rgba(0,229,255,.35); }
+.score-row{ background:rgba(0,229,255,.06); }
+.score-row.winner{ background:rgba(255,209,102,.14); border:1px solid rgba(255,209,102,.5); }
+.badge{ background:#00e5ff; color:#05060f; }
+.vote-btn{ background:rgba(0,229,255,.06); border:2px solid rgba(0,229,255,.24); }
+.vote-btn.sel{ background:rgba(0,229,255,.18); border-color:var(--accent); }
+.backbtn{ background:rgba(0,229,255,.08); border:1px solid rgba(0,229,255,.3); color:#8be9ff; }
+.gametitle{ color:#8be9ff; }
+.footer{ color:#5f7c93; }
+
+/* كروت الألعاب */
+.gcard{
+  background:linear-gradient(160deg,#12122a,#0d0d1c)!important;
+  border:1px solid rgba(0,229,255,.22);
+  box-shadow:0 0 24px rgba(0,229,255,.09),0 10px 24px rgba(0,0,0,.45);
+  min-height:142px;
+}
+.gcard .nm{ color:#fff; font-weight:900; }
+.gcard .pl{ display:inline-block; background:rgba(255,43,214,.16); color:#ff8ae6; border-radius:999px; padding:2px 9px; font-size:12px; }
+.gcard .tg{ color:#9fb4c9; font-size:12px; }
+.gcard .em{ filter:drop-shadow(0 0 10px rgba(0,229,255,.35)); }
+.soon-tag{ background:rgba(0,0,0,.55); border:1px solid rgba(0,229,255,.3); }
+
+.mini{ background:rgba(0,229,255,.07); border:1px solid rgba(0,229,255,.32); color:#8be9ff; font-weight:800; }
+.mini:active{ transform:scale(.96); }
+.statline{ color:#7f9bb0; }
+.chip{ background:rgba(0,229,255,.05); border:1px solid rgba(0,229,255,.2); color:#9db4c9; }
+.chip.sel{ background:linear-gradient(100deg,#00e5ff,#ff2bd6); color:#05060f; border-color:transparent; font-weight:900; }
+.toast{ background:rgba(8,8,22,.96); border:1px solid rgba(0,229,255,.4); color:#eaf6ff; }
+
+.qcat{ background:rgba(0,229,255,.16); border:1px solid rgba(0,229,255,.45); }
+.qcell{ background:linear-gradient(160deg,#12122a,#0d0d1c); border:1px solid rgba(0,229,255,.3); }
+.country-btn{ background:linear-gradient(160deg,#12122a,#0d0d1c); border:2px solid rgba(0,229,255,.28); }
+.name-input,.opt{ background:#101026; border:1.5px solid rgba(0,229,255,.25); color:#fff; }
+.name-input:focus{ border-color:#00e5ff; }
+.opt.sel{ background:linear-gradient(100deg,#00e5ff,#ff2bd6); border-color:transparent; color:#05060f; font-weight:900; }
+.optrow{ color:#9db4c9; }
+.teambox.turn{ box-shadow:0 0 0 3px #00e5ff,0 0 26px rgba(0,229,255,.4); }
+.inkbar>div{ background:#00e5ff; }
+.fuse>div{ background:linear-gradient(90deg,#ffd166,#ff4d6d); }
