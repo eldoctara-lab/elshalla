@@ -82,6 +82,7 @@ Shalla.register({
         <h3>اختاروا اللعبة</h3>
         ${presetGame ? "" : `<button class="btn" data-g="bara" ${n < 3 ? "disabled" : ""}>🤐 مين برا الموضوع؟ (٣+)</button>`}
         ${!presetGame || presetGame === "bakas" ? `<button class="btn" data-g="bakas" ${n < 3 ? "disabled" : ""}>🕵️ مين الجاسوس؟ (٣+)</button>` : ""}
+        ${!presetGame || presetGame === "mafia" ? `<button class="btn" data-g="mafia" ${n < 5 ? "disabled" : ""}>🔪 المافيا (٥+)</button>` : ""}
         ${!presetGame || presetGame === "fina" ? `<button class="btn" data-g="fina" ${n < 2 ? "disabled" : ""}>👉 مين فينا؟ (٢+)</button>` : ""}
         ${presetGame ? "" : `<button class="btn" data-g="khayrouk" ${n < 2 ? "disabled" : ""}>🤔 لو خيروك (٢+)</button>`}`);
       el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
@@ -199,8 +200,17 @@ Shalla.register({
     function hostOnMsg(from, d) {
       if (d.t === "hello") { players[from] = d.name; if (screenEl && screenEl.querySelector("[data-g]")) lobby(); broadcastPlayers(); }
       else if (d.t === "ballot" && voteOpts) {
+        if (voteOpts.voters && !voteOpts.voters.has(from)) return;
         votes[from] = d.v;
-        if (Object.keys(votes).length >= Object.keys(players).length) finishVote();
+        const need = voteOpts.voters ? voteOpts.voters.size : Object.keys(players).length;
+        if (Object.keys(votes).length >= need) {
+          if (voteOpts.kind === "mafiaNight") {
+            const o = voteOpts; voteOpts = null;
+            const cnt = {}; Object.values(votes).forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+            const top = o.opts.slice().sort((x, y) => (cnt[y.id] || 0) - (cnt[x.id] || 0))[0];
+            o.cb(top ? top.id : null);
+          } else finishVote();
+        }
       }
       else if (d.t === "ack" && gameCtx && gameCtx.onAck) gameCtx.onAck(from);
     }
@@ -232,6 +242,29 @@ Shalla.register({
         ids().forEach(id => send(id, bset.includes(id)
           ? { t: "card", title: "احك وشوف دورك 🤫", text: "إنت برّة! إنت الجاسوس" + (nB > 1 ? " (فيه " + nB + " جواسيس)" : "") + ". الفئة: " + t.c, btn: "فهمت", small: true, scratch: true }
           : { t: "card", title: "احك وشوف الكلمة 🤫", text: t.w, btn: "حفظتها", scratch: true }));
+      } else if (g === "mafia") {
+        const ROLES = D.MAFIA_ROLES;
+        const all = ids(), n = all.length;
+        const mafiaCount = n <= 7 ? 1 : n <= 11 ? 2 : 3;
+        const list = [];
+        for (let i = 0; i < mafiaCount; i++) list.push("mafia");
+        list.push("detective", "doctor");
+        if (n >= 7) list.push("seer");
+        if (n >= 9) list.push("sniper");
+        while (list.length < n) list.push("villager");
+        const rset = U.shuffle(list);
+        const roles = {}; all.forEach((id, i) => roles[id] = rset[i]);
+        const mafias = all.filter(id => roles[id] === "mafia");
+        gameCtx = { kind: "mafia", roles, alive: all.slice(), night: 1, sniperUsed: false, acked: false, acks: new Set(), onAck(from) {
+          if (this.acked) return;
+          this.acks.add(from);
+          if (this.acks.size >= ids().length) { this.acked = true; mafiaNightStart(); }
+        } };
+        all.forEach(id => {
+          const r = ROLES[roles[id]];
+          const mates = roles[id] === "mafia" && mafias.length > 1 ? " المافيا اللي معاك: " + mafias.filter(m => m !== id).map(m => players[m]).join(" و ") + "." : "";
+          send(id, { t: "card", title: "دورك في اللعبة 🤫", text: r.name + " — " + r.desc + mates, btn: "فهمت", small: true, scratch: true });
+        });
       } else if (g === "fina") {
         const q = U.pick(D.FINA);
         gameCtx = { kind: "fina", q };
@@ -252,6 +285,14 @@ Shalla.register({
       else if (act === "bakasVote" && gameCtx) openVote("مين الجاسوس؟", ids().map(id => ({ id, label: players[id] })), "bakas");
       else if (act === "bakasGuessed" && gameCtx) endBakas(true);
       else if (act === "bakasMissed" && gameCtx) endBakas(false);
+      else if (act === "mafiaDayVote" && gameCtx && gameCtx.kind === "mafia") {
+        const c = gameCtx;
+        const opts = c.alive.map(id => ({ id, label: players[id] }));
+        votes = {}; voteOpts = { q: "مين يخرج من القرية؟", opts, kind: "mafiaDay", voters: new Set(c.alive) };
+        c.alive.forEach(id => send(id, { t: "vote", q: "مين يخرج من القرية؟", opts }));
+        ids().forEach(id => { if (!c.alive.includes(id)) send(id, { t: "card", title: "☠️", text: "إنت خرجت من اللعبة — تابع بهدوء ومتحرقش الأدوار!", small: true }); });
+      }
+      else if (act === "mafiaNight" && gameCtx && gameCtx.kind === "mafia") { gameCtx.night++; mafiaNightStart(); }
     }
     function endBakas(guessed) {
       const c = gameCtx; if (!c || c.kind !== "bakas") return;
@@ -284,12 +325,95 @@ Shalla.register({
           res.hostNext = true;
           setTimeout(() => { if (isHost) send("all", { t: "card", title: "تخمين الجاسوس 🕵️", text: players[caught[0]] + " (جاسوس) يقول بصوت عالي الكلمة كانت إيه. لو صح يكسب نقطتين، لو غلط الباقي يكسبوا نقطة.", small: true, hostBtn: { label: "قالها صح ✅", act: "bakasGuessed" }, hostBtn2: { label: "قالها غلط ❌", act: "bakasMissed" } }); }, 2500);
         }
+      } else if (o.kind === "mafiaDay") {
+        const c = gameCtx;
+        const sorted = o.opts.slice().sort((x, y) => (cnt[y.id] || 0) - (cnt[x.id] || 0));
+        const top = sorted[0], second = sorted[1];
+        const tie = second && (cnt[top.id] || 0) === (cnt[second.id] || 0);
+        if (!top || (cnt[top.id] || 0) === 0 || tie) {
+          res = { t: "card", title: "🤷 مفيش أغلبية", text: "محدش خرج من القرية.", small: true, hostBtn: { label: "الليلة الجاية 🌙", act: "mafiaNight" } };
+        } else {
+          c.alive = c.alive.filter(id => id !== top.id);
+          const wasMafia = c.roles[top.id] === "mafia";
+          const win = mafiaWin();
+          if (win) { mafiaEnd(win); return; }
+          res = { t: "card", title: "⚖️ القرية قررت", text: players[top.id] + " خرج من اللعبة — " + (wasMafia ? "وكان مافيا! 🔪🎉" : "وكان بريء… 😬"), small: true, hostBtn: { label: "الليلة الجاية 🌙", act: "mafiaNight" } };
+        }
       } else if (o.kind === "fina") {
         res = { t: "result", emoji: "👉", title: gameCtx.q, lines };
       } else {
         res = { t: "result", emoji: "🤔", title: "لو خيروك", lines, note: "أ) " + gameCtx.a + "  ·  ب) " + gameCtx.b };
       }
       send("all", res);
+    }
+
+    // ---------- المافيا في الغرفة ----------
+    function targetedVote(q, opts, votersArr, cb) {
+      votes = {}; voteOpts = { q, opts, kind: "mafiaNight", voters: new Set(votersArr), cb };
+      votersArr.forEach(id => send(id, { t: "vote", q, opts }));
+    }
+    function mafiaNightStart() {
+      const c = gameCtx; if (!c || c.kind !== "mafia") return;
+      c.victim = null; c.saved = null; c.shot = null;
+      send("all", { t: "card", title: "الليلة " + c.night + " 🌙", text: "الكل يغمض عينيه… اللي ليه دور الليلة هيظهرله على موبايله. محدش يبص!", small: true });
+      const mafias = c.alive.filter(id => c.roles[id] === "mafia");
+      targetedVote("🔪 المافيا: اختاروا ضحية الليلة", c.alive.map(id => ({ id, label: players[id] })), mafias, top => { c.victim = top; mafiaDoctor(); });
+    }
+    function mafiaDoctor() {
+      const c = gameCtx;
+      const doc = c.alive.find(id => c.roles[id] === "doctor");
+      if (!doc) return mafiaDetective();
+      targetedVote("💉 الطبيب: مين تحمي الليلة؟", c.alive.map(id => ({ id, label: players[id] })), [doc], top => { c.saved = top; mafiaDetective(); });
+    }
+    function mafiaDetective() {
+      const c = gameCtx;
+      const det = c.alive.find(id => c.roles[id] === "detective");
+      if (!det) return mafiaSniper();
+      targetedVote("🕵️ المحقق: يسأل عن مين؟", c.alive.map(id => ({ id, label: players[id] })), [det], top => {
+        send(det, { t: "card", title: "🕵️ المحقق", text: c.roles[top] === "mafia" ? "أيوه — " + players[top] + " مافيا 🔪" : "لأ — " + players[top] + " بريء 🙂", btn: "تمام", small: true });
+        mafiaSniper();
+      });
+    }
+    function mafiaSniper() {
+      const c = gameCtx;
+      const sn = c.alive.find(id => c.roles[id] === "sniper");
+      if (!sn || c.sniperUsed) return mafiaSeer();
+      targetedVote("🎯 القناص: تضرب حد الليلة؟ (معاك رصاصة واحدة بس)", [...c.alive.map(id => ({ id, label: players[id] })), { id: "none", label: "مش هيضرب الليلة" }], [sn], top => {
+        if (top && top !== "none") { c.shot = top; c.sniperUsed = true; }
+        mafiaSeer();
+      });
+    }
+    function mafiaSeer() {
+      const c = gameCtx;
+      const seer = c.alive.find(id => c.roles[id] === "seer");
+      if (!seer) return mafiaDay();
+      targetedVote("🔮 العرّاف: يشوف دور مين؟", c.alive.map(id => ({ id, label: players[id] })), [seer], top => {
+        send(seer, { t: "card", title: "🔮 العرّاف", text: "دور " + players[top] + " هو: " + ShallaData.MAFIA_ROLES[c.roles[top]].name, btn: "تمام", small: true });
+        mafiaDay();
+      });
+    }
+    function mafiaDay() {
+      const c = gameCtx;
+      const died = c.victim && c.victim !== c.saved ? c.victim : null;
+      const shot = c.shot && c.shot !== c.saved ? c.shot : null;
+      const deaths = [...new Set([died, shot].filter(Boolean))];
+      c.alive = c.alive.filter(id => !deaths.includes(id));
+      const win = mafiaWin();
+      if (win) return mafiaEnd(win);
+      send("all", { t: "card", title: "☀️ الصبح جاه…", text: deaths.length ? deaths.map(d => "💀 " + players[d] + " مات الليلة اللي فاتت").join(" · ") : "🙌 محدش مات — الطبيب جابها في آخر لحظة!", small: true, hostBtn: { label: "اتناقشوا وصوّتوا 🗳️", act: "mafiaDayVote" } });
+    }
+    function mafiaWin() {
+      const c = gameCtx;
+      const mafias = c.alive.filter(id => c.roles[id] === "mafia").length;
+      const others = c.alive.length - mafias;
+      if (mafias === 0) return "village";
+      if (mafias >= others) return "mafia";
+      return null;
+    }
+    function mafiaEnd(win) {
+      const c = gameCtx;
+      const lines = ids().map(id => [players[id] + (c.alive.includes(id) ? "" : " ☠️"), ShallaData.MAFIA_ROLES[c.roles[id]].name]);
+      send("all", { t: "result", emoji: win === "village" ? "🎉" : "🔪", title: win === "village" ? "القرية كسبت! كل المافيا اتكشفت 🏘️" : "المافيا كسبت! اللعبة بقت ليهم 😈", lines });
     }
 
     first();
