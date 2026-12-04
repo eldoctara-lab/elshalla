@@ -9,16 +9,18 @@ Shalla.register({
   bg: "linear-gradient(150deg,#db2777,#831843)",
   start(root, U) {
     const D = ShallaData.RASSAM;
-    let players = 4, impostor = 0, word = "", strokeCount = 0, totalStrokes = 0;
+    let players = 4, impostor = 0, word = "", strokeCount = 0, totalStrokes = 0, pool = [];
     let canvas, ctx;
     U.playerCountScreen(root, {
       title: "الرسّام الدخيل", emoji: "🎨", min: 4, max: 10, def: 5,
       cta: "وزّع الكروت 🎨",
+      options: { packs: true },
       note: "الكل بيعرف الكلمة اللي هتترسم… إلا واحد «الدخيل» مش عارفها. كل واحد بالدور يرسم خط واحد بس على نفس اللوحة (مرتين لكل واحد). بعدين تصويت: مين الدخيل؟ لو اتكشف يفضله فرصة يحزر الكلمة ويسرق الفوز.",
       onStart(n) {
         players = n;
         impostor = Math.floor(Math.random() * players);
-        word = U.pick(D);
+        pool = U.packPool(D, "rassam");
+        word = pool.pop();
         totalStrokes = players * 2;
         deal();
       }
