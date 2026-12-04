@@ -27,6 +27,8 @@ Shalla.register({
       const list = [];
       for (let i = 0; i < mafiaCount; i++) list.push("mafia");
       list.push("detective", "doctor");
+      if (players >= 7) list.push("seer");
+      if (players >= 9) list.push("sniper");
       while (list.length < players) list.push("villager");
       roles = U.shuffle(list);
       alive = Array.from({ length: players }, (_, i) => i);
@@ -43,8 +45,24 @@ Shalla.register({
             html: `<div class="big">${r.name}</div><div class="hint" style="font-size:17px;line-height:1.9">${r.desc}</div>`
           };
         },
-        onDone: nightStart
+        onDone: scenarioScreen
       });
+    }
+
+    let scenario = null;
+    function scenarioScreen() {
+      scenario = U.pick(ShallaData.MAFIA_SCENARIOS);
+      const scr = U.h(`<div class="scr">
+        ${U.backbar("المافيا")}
+        <div class="center"><span class="pill">السيناريو</span></div>
+        <h1 class="title" style="font-size:30px">${scenario.name}</h1>
+        <div class="card"><div class="word" style="font-size:19px">${scenario.text}</div></div>
+        <p class="sub">الأدوار زي ما هي — السيناريو بس بيغير حكاية الليلة 😄</p>
+        <button class="btn">ابدأوا الليلة الأولى 🌙</button>
+      </div>`);
+      root.appendChild(scr); U.wireHome(scr);
+      scr.querySelector(".btn").onclick = () => { scr.remove(); nightStart(); };
+      U.show(root, scr);
     }
 
     function nightStart() {
@@ -100,22 +118,64 @@ Shalla.register({
             <button class="btn">تمام، اقفل عينيك</button>
           </div>`);
           root.appendChild(scr); U.wireHome(scr);
-          scr.querySelector(".btn").onclick = () => { scr.remove(); dayStart(); };
+          scr.querySelector(".btn").onclick = () => { scr.remove(); sniperStep(); };
           U.show(root, scr);
         });
-      } else dayStart();
+      } else sniperStep();
+    }
+
+    let sniperShot = -1, sniperUsed = false;
+    function sniperStep() {
+      sniperShot = -1;
+      const hasSniper = roles.some((r, i) => r === "sniper" && alive.includes(i));
+      if (!hasSniper || sniperUsed) return seerStep();
+      const scr = U.h(`<div class="scr">
+        ${U.backbar("المافيا")}
+        <h2>🎯 القناص: تضرب حد الليلة؟</h2>
+        <p class="sub">معاك رصاصة واحدة بس في اللعبة كلها. اختار بحكمة… أو احتفظ بيها.</p>
+        <div data-list></div>
+        <button class="btn ghost" data-hold>مش هيضرب الليلة</button>
+      </div>`);
+      const list = scr.querySelector("[data-list]");
+      alive.forEach(i => {
+        const b = U.h(`<button class="vote-btn">${U.pname(i)}</button>`);
+        b.onclick = () => { sniperShot = i; sniperUsed = true; scr.remove(); seerStep(); };
+        list.appendChild(b);
+      });
+      scr.querySelector("[data-hold]").onclick = () => { scr.remove(); seerStep(); };
+      root.appendChild(scr); U.wireHome(scr);
+      U.show(root, scr);
+    }
+
+    function seerStep() {
+      const hasSeer = roles.some((r, i) => r === "seer" && alive.includes(i));
+      if (!hasSeer) return dayStart();
+      pickFrom("🔮 العرّاف: يشوف دور مين؟", alive, q => {
+        const r = ROLES[roles[q]];
+        const scr = U.h(`<div class="scr">
+          ${U.backbar("المافيا")}
+          <div class="card"><div class="hint">دور ${U.pname(q)} هو</div><div class="big">${r.name}</div></div>
+          <button class="btn">تمام، اقفل عينيك</button>
+        </div>`);
+        root.appendChild(scr); U.wireHome(scr);
+        scr.querySelector(".btn").onclick = () => { scr.remove(); dayStart(); };
+        U.show(root, scr);
+      });
     }
 
     function dayStart() {
       const died = victim !== saved ? victim : -1;
-      if (died >= 0) alive = alive.filter(a => a !== died);
+      const shot = sniperShot >= 0 && sniperShot !== saved ? sniperShot : -1;
+      const deaths = [...new Set([died, shot].filter(d => d >= 0))];
+      deaths.forEach(d => { alive = alive.filter(a => a !== d); });
+      sniperShot = -1;
       const win = checkWin();
       const scr = U.h(`<div class="scr">
         ${U.backbar("المافيا")}
         <div class="logo">☀️</div>
         <h2>الصبح جاه…</h2>
-        <div class="card"><div class="big">${died >= 0 ? `💀 ${U.pname(died)} مات الليلة اللي فاتت` : "🙌 محدش مات — الطبيب جابها في آخر لحظة!"}</div></div>
-        ${died >= 0 && roles[died] === "mafia" ? `<p class="sub" style="color:var(--green)">وكان من المافيا! 🔪</p>` : ""}
+        <div class="card"><div class="big">${deaths.length ? deaths.map(d => `💀 ${U.pname(d)} مات الليلة اللي فاتت`).join("<br>") : "🙌 محدش مات — الطبيب جابها في آخر لحظة!"}</div></div>
+        ${deaths.some(d => roles[d] === "mafia") ? `<p class="sub" style="color:var(--green)">وكان فيهم من المافيا! 🔪</p>` : ""}
         ${win ? "" : `<button class="btn">اتناقشوا وصوّتوا 🗳️</button>`}
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
