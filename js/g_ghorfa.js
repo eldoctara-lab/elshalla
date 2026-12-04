@@ -156,7 +156,7 @@ Shalla.register({
       const box = el.querySelector("[data-opts]");
       d.opts.forEach(o => {
         const b = U.h(`<button class="opt" style="margin:6px 0;width:100%">${esc(o.label)}</button>`);
-        b.onclick = () => { box.querySelectorAll("button").forEach(x => x.disabled = true); b.textContent = "✅ " + o.label; send(hostId(), { t: "vote", v: o.id }); };
+        b.onclick = () => { box.querySelectorAll("button").forEach(x => x.disabled = true); b.textContent = "✅ " + o.label; send(hostId(), { t: "ballot", v: o.id }); };
         box.appendChild(b);
       });
     }
@@ -172,7 +172,7 @@ Shalla.register({
     function broadcastPlayers() { send("all", { t: "players", list: Object.values(players) }); }
     function hostOnMsg(from, d) {
       if (d.t === "hello") { players[from] = d.name; if (screenEl && screenEl.querySelector("[data-g]")) lobby(); broadcastPlayers(); }
-      else if (d.t === "vote" && voteOpts) {
+      else if (d.t === "ballot" && voteOpts) {
         votes[from] = d.v;
         if (Object.keys(votes).length >= Object.keys(players).length) finishVote();
       }
