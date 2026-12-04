@@ -12,6 +12,7 @@ Shalla.register({
     const NAT = window.ShallaNative;
     const esc = U.esc;
     let base = "", myId = "", myName = "", isHost = false, since = 0, timer = null, code = "";
+    const presetGame = window.ShallaRoomPreset || null; window.ShallaRoomPreset = null;
     let players = {};          // للمضيف: id -> اسم
     let votes = {}, voteOpts = null, gameCtx = null;
     let screenEl = null;
@@ -79,9 +80,10 @@ Shalla.register({
         ${ips.length ? `<p class="sub" style="font-size:13px">عنوان جهازك: ${ips.map(esc).join(" · ")}</p>` : `<p class="sub" style="color:#fca5a5">مفيش شبكة واي فاي أو هوتسبوت شغالة على الموبايل ده.</p>`}
         <h3>اللي دخلوا (${n})</h3>${list}
         <h3>اختاروا اللعبة</h3>
-        <button class="btn" data-g="bara" ${n < 3 ? "disabled" : ""}>🤐 برا السالفة (٣+)</button>
-        <button class="btn" data-g="fina" ${n < 2 ? "disabled" : ""}>👉 مين فينا؟ (٢+)</button>
-        <button class="btn" data-g="khayrouk" ${n < 2 ? "disabled" : ""}>🤔 لو خيروك (٢+)</button>`);
+        ${presetGame ? "" : `<button class="btn" data-g="bara" ${n < 3 ? "disabled" : ""}>🤐 برا السالفة (٣+)</button>`}
+        ${!presetGame || presetGame === "bakas" ? `<button class="btn" data-g="bakas" ${n < 3 ? "disabled" : ""}>🕵️ مين البكس؟ (٣+)</button>` : ""}
+        ${!presetGame || presetGame === "fina" ? `<button class="btn" data-g="fina" ${n < 2 ? "disabled" : ""}>👉 مين فينا؟ (٢+)</button>` : ""}
+        ${presetGame ? "" : `<button class="btn" data-g="khayrouk" ${n < 2 ? "disabled" : ""}>🤔 لو خيروك (٢+)</button>`}`);
       el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
     }
 
@@ -145,11 +147,35 @@ Shalla.register({
       else if (d.t === "bye") { stopPoll(); screen(`<h2>المضيف قفل الغرفة</h2><button class="btn" data-back>رجوع</button>`).querySelector("[data-back]").onclick = () => U.goHome(); }
     }
     function card(d) {
-      const el = screen(`<h2>${esc(d.title || "")}</h2><div class="card"><div class="word" style="font-size:${d.small ? 22 : 34}px">${d.html || esc(d.text || "")}</div></div>
-        ${d.btn ? `<button class="btn" data-ok>${esc(d.btn)}</button>` : ""}
-        ${d.hostBtn && isHost ? `<button class="btn" data-host>${esc(d.hostBtn.label)}</button>` : ""}`);
+      const secret = d.scratch && !isHost ? "" : (d.html || esc(d.text || ""));
+      const el = screen(`<h2>${esc(d.title || "")}</h2><div class="card" data-cwrap style="position:relative;overflow:hidden"><div class="word" style="font-size:${d.small ? 22 : 34}px">${d.scratch ? (d.html || esc(d.text || "")) : secret}</div>
+        ${d.scratch ? `<canvas data-cv style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas>` : ""}</div>
+        ${d.btn ? `<button class="btn" data-ok ${d.scratch ? "disabled style=\"opacity:.4\"" : ""}>${esc(d.btn)}</button>` : ""}
+        ${d.hostBtn && isHost ? `<button class="btn" data-host>${esc(d.hostBtn.label)}</button>` : ""}
+        ${d.hostBtn2 && isHost ? `<button class="btn ghost" data-host2>${esc(d.hostBtn2.label)}</button>` : ""}`);
+      const cv = el.querySelector("[data-cv]");
+      if (cv) {
+        const wrap = el.querySelector("[data-cwrap]"), okb = el.querySelector("[data-ok]");
+        const W = wrap.clientWidth || 320, H = wrap.clientHeight || 120; cv.width = W; cv.height = H;
+        const g = cv.getContext("2d");
+        const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#7c3aed"); gr.addColorStop(1, "#db2777");
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+        g.fillStyle = "rgba(255,255,255,.9)"; g.font = "bold 16px Cairo, sans-serif"; g.textAlign = "center"; g.fillText("خربش بإصبعك 👆", W / 2, H / 2);
+        g.globalCompositeOperation = "destination-out";
+        let down = false, moves = 0, done = false;
+        const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+        const check = () => { if (done) return; const dd = g.getImageData(0, 0, W, H).data; let c = 0, t = 0;
+          for (let i = 3; i < dd.length; i += 4 * 40) { t++; if (dd[i] < 40) c++; }
+          if (c / t > 0.45) { done = true; g.clearRect(0, 0, W, H); if (okb) { okb.disabled = false; okb.style.opacity = 1; } } };
+        const scr = e => { const [x, y] = pos(e); g.beginPath(); g.arc(x, y, 20, 0, 7); g.fill(); if (++moves % 8 === 0) check(); };
+        cv.addEventListener("pointerdown", e => { down = true; try { cv.setPointerCapture(e.pointerId); } catch (x) {} scr(e); });
+        cv.addEventListener("pointermove", e => { if (down) scr(e); });
+        cv.addEventListener("pointerup", () => { down = false; check(); });
+        cv.addEventListener("pointercancel", () => { down = false; });
+      }
       const ok = el.querySelector("[data-ok]"); if (ok) ok.onclick = () => { ok.disabled = true; ok.textContent = "تمام ✅"; send(hostId(), { t: "ack" }); };
       const hb = el.querySelector("[data-host]"); if (hb) hb.onclick = () => hostAction(d.hostBtn.act);
+      const hb2 = el.querySelector("[data-host2]"); if (hb2) hb2.onclick = () => hostAction(d.hostBtn2.act);
     }
     function voteScreen(d) {
       const el = screen(`<h2>${esc(d.q)}</h2><p class="sub">صوّت في سرية</p><div data-opts></div>`);
@@ -192,6 +218,20 @@ Shalla.register({
         ids().forEach(id => send(id, id === spy
           ? { t: "card", title: "إنت برا السالفة! 🤐", text: "الكل عارف الكلمة إلا إنت. حاول تفهم من كلامهم. الفئة: " + t.c, btn: "فهمت", small: true }
           : { t: "card", title: "الكلمة السرية", text: t.w, btn: "حفظتها" }));
+      } else if (g === "bakas") {
+        const BANK = (ShallaData.BAKAS_BANK) || null;
+        const t = BANK ? (() => { const c = U.pick(Object.keys(BANK)); return { c, w: U.pick(BANK[c]) }; })() : { c: "منوعات", w: U.pick(["كشري", "المطار", "ميكروباص", "حواوشي", "السينما", "دكتور"]) };
+        const nB = Math.max(1, Math.floor(ids().length / 4));
+        const bset = U.shuffle(ids()).slice(0, nB);
+        gameCtx = { kind: "bakas", bset, word: t.w, cat: t.c, acks: new Set(), scores: {}, onAck(from) {
+          this.acks.add(from);
+          if (this.acks.size >= ids().length) {
+            send("all", { t: "card", title: "مرحلة الأسئلة 🗣️", text: "اسألوا بعض أسئلة عن الكلمة من غير ما تقولوها (واحد يسأل واللي يجاوب يسأل اللي بعده). الفئة: " + this.cat + ". لما تخلصوا المضيف يبدأ التصويت.", hostBtn: { label: "ابدأوا التصويت 🗳️", act: "bakasVote" }, small: true });
+          }
+        } };
+        ids().forEach(id => send(id, bset.includes(id)
+          ? { t: "card", title: "احك وشوف دورك 🤫", text: "إنت برّة! إنت البكس" + (nB > 1 ? " (فيه " + nB + " بكس)" : "") + ". الفئة: " + t.c, btn: "فهمت", small: true, scratch: true }
+          : { t: "card", title: "احك وشوف الكلمة 🤫", text: t.w, btn: "حفظتها", scratch: true }));
       } else if (g === "fina") {
         const q = U.pick(D.FINA);
         gameCtx = { kind: "fina", q };
@@ -207,7 +247,20 @@ Shalla.register({
       votes = {}; voteOpts = { q, opts, kind };
       send("all", { t: "vote", q, opts });
     }
-    function hostAction(act) { if (act === "baraVote" && gameCtx) openVote("مين برا السالفة؟", ids().map(id => ({ id, label: players[id] })), "bara"); }
+    function hostAction(act) {
+      if (act === "baraVote" && gameCtx) openVote("مين برا السالفة؟", ids().map(id => ({ id, label: players[id] })), "bara");
+      else if (act === "bakasVote" && gameCtx) openVote("مين البكس؟", ids().map(id => ({ id, label: players[id] })), "bakas");
+      else if (act === "bakasGuessed" && gameCtx) endBakas(true);
+      else if (act === "bakasMissed" && gameCtx) endBakas(false);
+    }
+    function endBakas(guessed) {
+      const c = gameCtx; if (!c || c.kind !== "bakas") return;
+      const caught = c.caught;
+      caught.forEach(id => { c.scores[id] = (c.scores[id] || 0) + (guessed ? 2 : 0); });
+      if (!guessed) ids().forEach(id => { if (!c.bset.includes(id)) c.scores[id] = (c.scores[id] || 0) + 1; });
+      const lines = Object.keys(c.scores).map(id => [players[id], c.scores[id] + " نقطة"]).sort((a, b) => parseInt(b[1]) - parseInt(a[1]));
+      send("all", { t: "result", emoji: guessed ? "🧠" : "😈", title: guessed ? "البكس قال الكلمة صح وكسب نقطتين!" : "البكس ماعرفهاش… الباقي كسبوا نقطة", lines, note: "الكلمة كانت: " + c.word });
+    }
     function finishVote() {
       const o = voteOpts; voteOpts = null;
       const cnt = {}; Object.values(votes).forEach(v => cnt[v] = (cnt[v] || 0) + 1);
@@ -217,6 +270,20 @@ Shalla.register({
         const top = o.opts.slice().sort((x, y) => (cnt[y.id] || 0) - (cnt[x.id] || 0))[0];
         const caught = top.id === gameCtx.spy && (cnt[top.id] || 0) > 0;
         res = { t: "result", emoji: caught ? "🎯" : "🤫", title: caught ? "اتكشف! " + players[gameCtx.spy] + " كان برا السالفة" : players[gameCtx.spy] + " كان برا السالفة وعدّاها!", lines, note: "الكلمة كانت: " + gameCtx.word };
+      } else if (o.kind === "bakas") {
+        const c = gameCtx;
+        const top = o.opts.slice().sort((x, y) => (cnt[y.id] || 0) - (cnt[x.id] || 0))[0];
+        const caught = c.bset.filter(id => id === top.id);
+        c.caught = caught;
+        c.bset.forEach(id => { if (!caught.includes(id)) c.scores[id] = (c.scores[id] || 0) + 3; });
+        const names = c.bset.map(id => players[id]).join(" و ");
+        res = { t: "result", emoji: caught.length ? "🎯" : "😈",
+          title: caught.length ? "اتكشف! " + names + (c.bset.length > 1 ? " كانوا البكس" : " كان البكس") : "البكس عدّاها! " + names + (caught.length ? "" : " كسبوا ٣ نقط"),
+          lines, note: "الكلمة كانت: " + c.word };
+        if (caught.length) {
+          res.hostNext = true;
+          setTimeout(() => { if (isHost) send("all", { t: "card", title: "تخمين البكس 🕵️", text: players[caught[0]] + " (بكس) يقول بصوت عالي الكلمة كانت إيه. لو صح يكسب نقطتين، لو غلط الباقي يكسبوا نقطة.", small: true, hostBtn: { label: "قالها صح ✅", act: "bakasGuessed" }, hostBtn2: { label: "قالها غلط ❌", act: "bakasMissed" } }); }, 2500);
+        }
       } else if (o.kind === "fina") {
         res = { t: "result", emoji: "👉", title: gameCtx.q, lines };
       } else {
