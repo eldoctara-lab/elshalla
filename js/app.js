@@ -4,6 +4,8 @@ window.Shalla = (() => {
   const app = () => document.getElementById("app");
   const games = [];
   let current = null;
+  let playerNames = [];
+  const settings = { rounds: 0, level: "هادي" };
 
   function h(html) {
     const t = document.createElement("template");
@@ -19,8 +21,9 @@ window.Shalla = (() => {
     return a;
   }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function pname(i) { return "لاعب " + (i + 1); }
+  function pname(i) { return playerNames[i] || ("لاعب " + (i + 1)); }
   function names(n) { return Array.from({ length: n }, (_, i) => pname(i)); }
+  function secs(s) { return settings.level === "مجنون" ? Math.max(10, Math.round(s * 0.6)) : s; }
 
   // ---------- screen management within a game root ----------
   function show(root, el) {
@@ -36,8 +39,17 @@ window.Shalla = (() => {
   }
 
   // ---------- generic player-count screen ----------
-  function playerCountScreen(root, { title, emoji, min, max, def, cta, note, onStart }) {
+  function playerCountScreen(root, { title, emoji, min, max, def, cta, note, options, onStart }) {
     let n = def;
+    settings.rounds = 0; settings.level = "هادي";
+    let optHtml = "";
+    if (options && options.rounds) {
+      optHtml += `<div class="optrow"><span>الجولات:</span>${options.rounds.map((r, i) => `<button class="opt${i === 0 ? " sel" : ""}" data-r="${r}">${r}</button>`).join("")}</div>`;
+      settings.rounds = options.rounds[0];
+    }
+    if (options && options.level) {
+      optHtml += `<div class="optrow"><span>الإيقاع:</span><button class="opt sel" data-l="هادي">هادي 😌</button><button class="opt" data-l="مجنون">مجنون 🤪</button></div>`;
+    }
     const scr = h(`<div class="scr on">
       ${backbar(title)}
       <div class="logo">${emoji}</div>
@@ -47,16 +59,47 @@ window.Shalla = (() => {
         <div class="num">${n}</div>
         <button data-plus>+</button>
       </div>
+      ${optHtml}
       <button class="btn">${cta}</button>
       <p class="sub">${note || ""}</p>
     </div>`);
     const num = scr.querySelector(".num");
     scr.querySelector("[data-minus]").onclick = () => { if (n > min) num.textContent = --n; };
     scr.querySelector("[data-plus]").onclick = () => { if (n < max) num.textContent = ++n; };
-    scr.querySelector(".btn").onclick = () => onStart(n);
+    scr.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+      scr.querySelectorAll("[data-r]").forEach(x => x.classList.remove("sel"));
+      b.classList.add("sel"); settings.rounds = +b.dataset.r;
+    });
+    scr.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+      scr.querySelectorAll("[data-l]").forEach(x => x.classList.remove("sel"));
+      b.classList.add("sel"); settings.level = b.dataset.l;
+    });
+    scr.querySelector(".btn").onclick = () => nameEntry(root, { title, n, onStart });
     root.appendChild(scr);
     wireHome(scr);
     return scr;
+  }
+
+  // ---------- names entry (admin types the squad's names) ----------
+  function nameEntry(root, { title, n, onStart }) {
+    const scr = h(`<div class="scr">
+      ${backbar(title)}
+      <div class="logo">✍️</div>
+      <h2>أسماء الشلة</h2>
+      <p class="sub">اكتبوا أسماءكم… أو سيبوها زي ما هي 😄</p>
+      <div class="names" data-names></div>
+      <button class="btn">يلا 🚀</button>
+    </div>`);
+    const box = scr.querySelector("[data-names]");
+    for (let i = 0; i < n; i++) box.appendChild(h(`<input class="name-input" maxlength="14" placeholder="لاعب ${i + 1}" inputmode="text">`));
+    scr.querySelector(".btn").onclick = () => {
+      playerNames = [...box.querySelectorAll("input")].map((inp, i) => inp.value.trim() || ("لاعب " + (i + 1)));
+      scr.remove();
+      onStart(n);
+    };
+    root.appendChild(scr);
+    wireHome(scr);
+    show(root, scr);
   }
 
   function wireHome(scope) {
@@ -189,7 +232,8 @@ window.Shalla = (() => {
   }
 
   // ---------- discussion timer ----------
-  function discussScreen(root, { title, emoji, heading, tip, seconds, cta, onDone }) {
+  function discussScreen(root, { title, emoji, heading, tip, seconds: rawSeconds, cta, onDone }) {
+    const seconds = secs(rawSeconds);
     const scr = h(`<div class="scr">
       ${backbar(title)}
       <div class="logo">${emoji}</div>
@@ -261,7 +305,7 @@ window.Shalla = (() => {
     const root = h(`<div data-gameroot></div>`);
     app().appendChild(root);
     current = g;
-    g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome });
+    g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome, settings, secs });
   }
   function goHome() {
     location.hash = "";
