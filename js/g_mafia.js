@@ -1,0 +1,210 @@
+/* ============ المافيا ============ */
+"use strict";
+Shalla.register({
+  id: "mafia",
+  name: "المافيا",
+  emoji: "🔪",
+  players: "٥-١٥",
+  tag: "ليل ونهار وأدوار سرية… القرية ضد المافيا",
+  bg: "linear-gradient(150deg,#334155,#0f172a)",
+  start(root, U) {
+    const ROLES = ShallaData.MAFIA_ROLES;
+    let players = 5, roles = [], alive = [], night = 0;
+
+    U.playerCountScreen(root, {
+      title: "المافيا", emoji: "🔪", min: 5, max: 15, def: 7,
+      cta: "وزّع الأدوار 🤫",
+      note: "أدوار سرية: مافيا ومحقق وطبيب وأهل قرية. في الليل الكل يغمض والحكم (الموبايل) يوقظ كل دور. في النهار مناقشة وتصويت. القرية تكسب لو كشفت كل المافيا، والمافيا تكسب لو ساوت الأهل.",
+      onStart(n) {
+        players = n;
+        assignRoles();
+        deal();
+      }
+    });
+
+    function assignRoles() {
+      const mafiaCount = players <= 7 ? 1 : players <= 11 ? 2 : 3;
+      const list = [];
+      for (let i = 0; i < mafiaCount; i++) list.push("mafia");
+      list.push("detective", "doctor");
+      while (list.length < players) list.push("villager");
+      roles = U.shuffle(list);
+      alive = Array.from({ length: players }, (_, i) => i);
+      night = 1;
+    }
+
+    function deal() {
+      U.dealFlow(root, {
+        title: "المافيا", players,
+        makeCard(i) {
+          const r = ROLES[roles[i]];
+          return {
+            secret: roles[i] !== "villager",
+            html: `<div class="big">${r.name}</div><div class="hint" style="font-size:17px;line-height:1.9">${r.desc}</div>`
+          };
+        },
+        onDone: nightStart
+      });
+    }
+
+    function nightStart() {
+      const scr = U.h(`<div class="scr">
+        ${U.backbar("المافيا")}
+        <div class="center"><span class="pill">الليلة ${night} 🌙</span></div>
+        <div class="logo">🌙</div>
+        <h2>الكل يغمض عينيه…</h2>
+        <p class="sub">الحكم يمسك الموبايل وينفذ الخطوات بهدوء. محدش يبص!</p>
+        <button class="btn">1️⃣ المافيا تفتح عينها</button>
+      </div>`);
+      root.appendChild(scr); U.wireHome(scr);
+      scr.querySelector(".btn").onclick = () => { scr.remove(); mafiaPick(); };
+      U.show(root, scr);
+    }
+
+    function pickFrom(title, options, cb) {
+      const scr = U.h(`<div class="scr">
+        ${U.backbar("المافيا")}
+        <h2>${title}</h2>
+        <p class="sub">الحكم يدوس بصمت… والباقي مغمضين 🤫</p>
+        <div data-list></div>
+      </div>`);
+      const list = scr.querySelector("[data-list]");
+      options.forEach(i => {
+        const b = U.h(`<button class="vote-btn">${U.pname(i)}</button>`);
+        b.onclick = () => { scr.remove(); cb(i); };
+        list.appendChild(b);
+      });
+      root.appendChild(scr); U.wireHome(scr);
+      U.show(root, scr);
+    }
+
+    let victim = -1, saved = -1;
+    function mafiaPick() {
+      pickFrom("🔪 المافيا: اختاروا ضحية الليلة", alive, v => {
+        victim = v;
+        const hasDoctor = roles.some((r, i) => r === "doctor" && alive.includes(i));
+        if (hasDoctor) doctorPick(); else { saved = -1; detectiveStep(); }
+      });
+    }
+    function doctorPick() {
+      pickFrom("💉 الطبيب: مين يحمي الليلة؟", alive, s => { saved = s; detectiveStep(); });
+    }
+    function detectiveStep() {
+      const hasDetective = roles.some((r, i) => r === "detective" && alive.includes(i));
+      if (hasDetective) {
+        pickFrom("🕵️ المحقق: يسأل عن مين؟", alive, q => {
+          const isMafia = roles[q] === "mafia";
+          const scr = U.h(`<div class="scr">
+            ${U.backbar("المافيا")}
+            <div class="card"><div class="big">${isMafia ? "نعم — ده مافيا 🔪" : "لأ — ده بريء 🙂"}</div></div>
+            <button class="btn">تمام، اقفل عينيك</button>
+          </div>`);
+          root.appendChild(scr); U.wireHome(scr);
+          scr.querySelector(".btn").onclick = () => { scr.remove(); dayStart(); };
+          U.show(root, scr);
+        });
+      } else dayStart();
+    }
+
+    function dayStart() {
+      const died = victim !== saved ? victim : -1;
+      if (died >= 0) alive = alive.filter(a => a !== died);
+      const win = checkWin();
+      const scr = U.h(`<div class="scr">
+        ${U.backbar("المافيا")}
+        <div class="logo">☀️</div>
+        <h2>الصبح جاه…</h2>
+        <div class="card"><div class="big">${died >= 0 ? `💀 ${U.pname(died)} مات الليلة اللي فاتت` : "🙌 محدش مات — الطبيب أنقذ الموقف!"}</div></div>
+        ${died >= 0 && roles[died] === "mafia" ? `<p class="sub" style="color:var(--green)">وكان من المافيا! 🔪</p>` : ""}
+        ${win ? "" : `<button class="btn">اتناقشوا وصوّتوا 🗳️</button>`}
+      </div>`);
+      root.appendChild(scr); U.wireHome(scr);
+      if (win) { scr.remove(); return endGame(win); }
+      scr.querySelector(".btn").onclick = () => {
+        scr.remove();
+        U.discussScreen(root, {
+          title: "المافيا", emoji: "💬", heading: "اتناقشوا!",
+          tip: "مين تصرفاته مشبوهة؟ مين بيدافع عن مين؟ بعد المناقشة تصويت: مين يخرج من القرية؟",
+          seconds: 90, cta: "صوّتوا 🗳️",
+          onDone: dayVote
+        });
+      };
+      U.show(root, scr);
+    }
+
+    function dayVote() {
+      // vote among alive players only — custom: map votes back
+      U.voteFlow(root, {
+        title: "المافيا", players,
+        prompt: "مين يخرج من القرية؟",
+        candidates: alive,
+        voters: alive,
+        onDone(votes) {
+          let top = -1, topVotes = 0, tie = false;
+          votes.forEach((v, i) => {
+            if (!alive.includes(i)) return;
+            if (v > topVotes) { top = i; topVotes = v; tie = false; }
+            else if (v === topVotes && v > 0) tie = true;
+          });
+          if (top === -1 || tie) {
+            // no elimination
+            const scr = U.h(`<div class="scr">
+              ${U.backbar("المافيا")}
+              <div class="logo">🤷</div>
+              <h2>مفيش أغلبية — محدش خرج</h2>
+              <button class="btn">الليلة الجاية 🌙</button>
+            </div>`);
+            root.appendChild(scr); U.wireHome(scr);
+            scr.querySelector(".btn").onclick = () => { scr.remove(); night++; nightStart(); };
+            U.show(root, scr);
+            return;
+          }
+          alive = alive.filter(a => a !== top);
+          const wasMafia = roles[top] === "mafia";
+          const win = checkWin();
+          const scr = U.h(`<div class="scr">
+            ${U.backbar("المافيا")}
+            <div class="logo">⚖️</div>
+            <h2>القرية قررت…</h2>
+            <div class="card"><div class="big">${U.pname(top)} خرج من اللعبة</div>
+            <div class="hint">${wasMafia ? "وكان مافيا! 🔪🎉" : "وكان بريء… 😬"}</div></div>
+            <button class="btn">${win ? "النتيجة 🏁" : "الليلة الجاية 🌙"}</button>
+          </div>`);
+          root.appendChild(scr); U.wireHome(scr);
+          scr.querySelector(".btn").onclick = () => {
+            scr.remove();
+            if (win) endGame(win); else { night++; nightStart(); }
+          };
+          U.show(root, scr);
+        }
+      });
+    }
+
+    function checkWin() {
+      const mafias = alive.filter(i => roles[i] === "mafia").length;
+      const others = alive.length - mafias;
+      if (mafias === 0) return "village";
+      if (mafias >= others) return "mafia";
+      return null;
+    }
+
+    function endGame(win) {
+      const mafias = roles.map((r, i) => r === "mafia" ? i : -1).filter(i => i >= 0);
+      const scr = U.h(`<div class="scr">
+        ${U.backbar("المافيا")}
+        ${win === "village"
+          ? `<div class="logo">🎉</div><h2>القرية كسبت!</h2><p class="sub">كل المافيا اتكشفت. عاشت القرية 🏘️</p>`
+          : `<div class="logo">🔪</div><h2>المافيا كسبت!</h2><p class="sub">المافيا بقت قد الأهل… اللعبة ليهم 😈</p>`}
+        <h2>الأدوار كانت:</h2>
+        <div>${roles.map((r, i) => `<div class="score-row"><span>${U.pname(i)}</span><span>${ROLES[r].name}</span></div>`).join("")}</div>
+        <button class="btn">العبوا تاني 🔁</button>
+        <button class="btn ghost">🏠 رجوع للشلة</button>
+      </div>`);
+      root.appendChild(scr); U.wireHome(scr);
+      scr.querySelectorAll(".btn")[0].onclick = () => { U.goHome(); location.hash = "mafia"; };
+      scr.querySelectorAll(".btn")[1].onclick = () => U.goHome();
+      U.celebrate(root);
+      U.show(root, scr);
+    }
+  }
+});
