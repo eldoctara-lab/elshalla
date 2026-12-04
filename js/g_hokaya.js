@@ -14,9 +14,9 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "حكاية من غير كلام", emoji: "🎭", min: 4, max: 12, def: 6,
       cta: "يلا نبدأ 🚀",
-      options: { level: true },
+      options: { level: true, packs: true },
       note: "الشلة بتتقسم فريقين بالترتيب (فردي فريق ١، زوجي فريق ٢). كل دور: واحد من الفريق يمثّل ٣ كلمات من غير صوت ولا كلام، وفريقه يحزر. كل كلمة صح = نقطة. كل فريق يلعب دورين.",
-      onStart(n) { players = n; teamScores = [0, 0]; pool = U.shuffle(D.slice()); turnNo = 0; actorPick(); }
+      onStart(n) { players = n; teamScores = [0, 0]; pool = U.packPool(D, "gabein"); turnNo = 0; actorPick(); }
     });
     function nextWord() { if (!pool.length) pool = U.shuffle(D.slice()); return pool.pop(); }
     const teamOf = t => (t % 2) + 1;
