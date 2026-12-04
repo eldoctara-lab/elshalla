@@ -56,7 +56,7 @@ window.Shalla = (() => {
     gabein: "كلام", hakem: "أحكام", fina: "تصويت", ana: "تخمين", kelma: "كلام",
     trivia: "أسئلة", hokaya: "تمثيل", akbar: "أسئلة", quiz: "أسئلة", dice: "حركة",
     rassam: "رسم", tlatla: "كلام", fawazir: "أسئلة", mamnooa: "كلام", aqrab: "تخمين",
-    roulette: "حركة", lawha: "أسئلة", ghorfa: "غرفة", bakas: "تخمين"
+    roulette: "حركة", lawha: "أسئلة", ghorfa: "غرفة", bakas: "تخمين", gawabghalat: "سرعة"
   };
 
   function h(html) {
@@ -400,6 +400,7 @@ window.Shalla = (() => {
     quiz: "لوحة أسئلة… كل فريق يختار ويجاوب",
     lawha: "اختاروا ٦ فئات… ٣٦ سؤال وفريقين",
     bakas: "كلمة سرية للكل… إلا البكس",
+    gawabghalat: "جاوب غلط… لو جاوبت صح بتخرج",
     ghorfa: "كل واحد على موبايله… واي فاي أو هوتسبوت",
     dice: "الزهر يقول رقم… اللي بعده يزوّد أو يقول كذاب",
     rassam: "كلنا نرسم نفس الكلمة… إلا واحد مش عارفها",
