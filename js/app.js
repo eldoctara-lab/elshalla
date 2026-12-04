@@ -39,7 +39,7 @@ window.Shalla = (() => {
   function musicStart() {
     if (AU.music || !settings.sound) return;
     try {
-      const m = new Audio("assets/audio/music_" + (1 + Math.floor(Math.random() * 8)) + ".ogg");
+      const m = new Audio("assets/audio/music_" + (1 + Math.floor(Math.random() * 20)) + ".ogg");
       m.loop = true; m.volume = 0.16;
       const pr = m.play();
       if (pr && pr.then) pr.then(() => { AU.music = m; }).catch(() => {});
