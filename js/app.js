@@ -5,7 +5,7 @@ window.Shalla = (() => {
   const games = [];
   let current = null;
   let playerNames = [];
-  const settings = { rounds: 0, level: "هادي" };
+  const settings = { rounds: 0, level: "هادي", pack: "" };
 
   function h(html) {
     const t = document.createElement("template");
@@ -23,6 +23,11 @@ window.Shalla = (() => {
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function pname(i) { return playerNames[i] || ("لاعب " + (i + 1)); }
   function names(n) { return Array.from({ length: n }, (_, i) => pname(i)); }
+  function packPool(base, key, map) {
+    const p = settings.pack && window.ShallaData && ShallaData.PACKS ? ShallaData.PACKS[settings.pack] : null;
+    const extra = p && p[key] ? p[key].map(x => map ? map(x) : x) : [];
+    return [...shuffle(extra), ...shuffle(base.slice())];
+  }
   function secs(s) { return settings.level === "مجنون" ? Math.max(10, Math.round(s * 0.6)) : s; }
 
   // ---------- screen management within a game root ----------
@@ -47,6 +52,11 @@ window.Shalla = (() => {
       optHtml += `<div class="optrow"><span>الجولات:</span>${options.rounds.map((r, i) => `<button class="opt${i === 0 ? " sel" : ""}" data-r="${r}">${r}</button>`).join("")}</div>`;
       settings.rounds = options.rounds[0];
     }
+    if (options && options.packs && window.ShallaData && ShallaData.PACKS) {
+      const pk = Object.keys(ShallaData.PACKS);
+      optHtml += `<div class="optrow"><span>الحزمة:</span><button class="opt sel" data-p="">كل حاجة</button>${pk.map(p => `<button class="opt" data-p="${p}">${ShallaData.PACKS[p].label}</button>`).join("")}</div>`;
+      settings.pack = "";
+    }
     if (options && options.level) {
       optHtml += `<div class="optrow"><span>الإيقاع:</span><button class="opt sel" data-l="هادي">هادي 😌</button><button class="opt" data-l="مجنون">مجنون 🤪</button></div>`;
     }
@@ -69,6 +79,10 @@ window.Shalla = (() => {
     scr.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
       scr.querySelectorAll("[data-r]").forEach(x => x.classList.remove("sel"));
       b.classList.add("sel"); settings.rounds = +b.dataset.r;
+    });
+    scr.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+      scr.querySelectorAll("[data-p]").forEach(x => x.classList.remove("sel"));
+      b.classList.add("sel"); settings.pack = b.dataset.p;
     });
     scr.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
       scr.querySelectorAll("[data-l]").forEach(x => x.classList.remove("sel"));
@@ -305,7 +319,7 @@ window.Shalla = (() => {
     const root = h(`<div data-gameroot></div>`);
     app().appendChild(root);
     current = g;
-    g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome, settings, secs });
+    g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome, settings, secs, packPool });
   }
   function goHome() {
     location.hash = "";
