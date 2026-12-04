@@ -25,9 +25,30 @@ window.Shalla = (() => {
       o.start(); o.stop(audioCtx.currentTime + (dur || 0.08));
     } catch (e) {}
   }
+  // ---------- صوت ومؤثرات (ملفات محلية جوه التطبيق، وبنسكت لو مش موجودة) ----------
+  const AU = { music: null };
+  function sfx(name) {
+    if (!settings.sound) return;
+    try {
+      const a = new Audio("assets/audio/sfx_" + name + ".ogg");
+      a.volume = 0.6;
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    } catch (e) {}
+  }
+  function musicStart() {
+    if (AU.music || !settings.sound) return;
+    try {
+      const m = new Audio("assets/audio/music_" + (1 + Math.floor(Math.random() * 8)) + ".ogg");
+      m.loop = true; m.volume = 0.16;
+      const pr = m.play();
+      if (pr && pr.then) pr.then(() => { AU.music = m; }).catch(() => {});
+    } catch (e) {}
+  }
+  function musicStop() { if (AU.music) { try { AU.music.pause(); } catch (e) {} AU.music = null; } }
   function buzz(ms) { if (settings.sound && navigator.vibrate) { try { navigator.vibrate(ms || 14); } catch (e) {} } }
-  function tap() { beep(640, 0.05, "triangle"); buzz(12); }
-  function winSound() { beep(660, 0.12); setTimeout(() => beep(880, 0.16), 130); setTimeout(() => beep(1100, 0.2), 280); }
+  function tap() { beep(640, 0.05, "triangle"); buzz(12); sfx("tap"); }
+  function winSound() { sfx("win"); beep(660, 0.12); setTimeout(() => beep(880, 0.16), 130); setTimeout(() => beep(1100, 0.2), 280); }
 
   // تصنيف الألعاب في الصفحة الرئيسية
   const CATS = {
@@ -448,7 +469,7 @@ window.Shalla = (() => {
     home.querySelector("[data-sound]").onclick = (e) => {
       settings.sound = !settings.sound;
       store.set("sound", settings.sound);
-      if (settings.sound) tap();
+      if (settings.sound) { tap(); musicStart(); } else { musicStop(); }
       e.currentTarget.textContent = settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول";
     };
     home.querySelector("[data-share]").onclick = async () => {
@@ -480,7 +501,20 @@ window.Shalla = (() => {
     const st = store.get("stats", { plays: 0, last: "" });
     st.plays = (st.plays || 0) + 1; st.last = g.name;
     store.set("stats", st);
-    g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome, settings, secs, packPool });
+    const how = window.ShallaIntro && ShallaIntro.how[g.id];
+    const startNow = () => g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome, settings, secs, packPool, sfx, musicStart, musicStop });
+    if (!how) { startNow(); return; }
+    const goals = how.map(x => `<li style="margin:8px 0">${x}</li>`).join("");
+    const intro = h(`<div class="scr on">
+      <div class="backbar"><button class="backbtn" data-home>🏠 الشلة</button><span class="gametitle">${g.name}</span></div>
+      <div class="logo">${g.emoji}</div>
+      <h2>إزاي تلعب؟</h2>
+      <p class="sub" style="margin-bottom:6px">👥 ${g.players} لاعبين</p>
+      <div class="card"><ol style="padding-right:22px;line-height:1.9;font-size:17px;color:#fff">${goals}</ol></div>
+      <button class="btn">فهمت، يلا نلعب 🚀</button>
+    </div>`);
+    root.appendChild(intro); wireHome(intro);
+    intro.querySelector(".btn").onclick = () => { intro.remove(); startNow(); };
   }
   function goHome() {
     location.hash = "";
@@ -489,6 +523,7 @@ window.Shalla = (() => {
   }
   function boot() {
     document.addEventListener("click", e => { if (e.target.closest(".btn, .gcard, .opt, .chip, .vote-btn, .mini, .qcell, .stepper button")) tap(); }, true);
+    document.addEventListener("click", () => musicStart(), { once: true });
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
