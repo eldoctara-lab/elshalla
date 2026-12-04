@@ -26,7 +26,7 @@ window.Shalla = (() => {
   function packPool(base, key, map) {
     const p = settings.pack && window.ShallaData && ShallaData.PACKS ? ShallaData.PACKS[settings.pack] : null;
     const extra = p && p[key] ? p[key].map(x => map ? map(x) : x) : [];
-    return [...shuffle(extra), ...shuffle(base.slice())];
+    return [...shuffle(base.slice()), ...shuffle(extra)];
   }
   function secs(s) { return settings.level === "مجنون" ? Math.max(10, Math.round(s * 0.6)) : s; }
 
