@@ -317,7 +317,7 @@
   };
 
   // لعبة كروت: كل دور كارت + زرار
-  function cards(root, U, { name, emoji, data, rounds, note, cardHTML, min, max }) {
+  function cards(root, U, { id, name, emoji, data, rounds, note, cardHTML, min, max }) {
     let n = 5, i = 0, pool = [];
     U.playerCountScreen(root, {
       title: name, emoji, min: min || 3, max: max || 12, def: 5, cta: "يلا نبدأ 🚀", note,
@@ -330,6 +330,8 @@
       const scr = U.h(`<div class="scr">
         ${U.backbar(name)}
         <div class="center"><span class="pill">${i} من ${rounds}</span></div>
+        <img src="assets/cards/c_${id}_${(i % 12) + 1}.jpg" alt="" onerror="this.remove()"
+             style="width:100%;max-height:186px;object-fit:cover;border-radius:18px;margin:2px 0 14px;display:block">
         ${cardHTML(item, n)}
         <button class="btn">${last ? "خلصنا 🏁" : "اللي بعده ▶️"}</button>
       </div>`);
@@ -356,7 +358,7 @@
   }
 
   // لعبة تصويت: كل اللاعبين يصوّتوا في سرية
-  function voting(root, U, { name, emoji, data, rounds, note }) {
+  function voting(root, U, { id, name, emoji, data, rounds, note }) {
     let players = 5, round = 0, scores = [], pool = [];
     U.playerCountScreen(root, {
       title: name, emoji, min: 3, max: 14, def: 6, cta: "يلا نبدأ 🚀", note,
@@ -373,7 +375,8 @@
           const scr = U.h(`<div class="scr">
             ${U.backbar(name)}
             <div class="center"><span class="pill">السؤال ${round} من ${rounds}</span></div>
-            <div class="logo">${emoji}</div>
+            <img src="assets/cards/c_${id}_${(round % 12) + 1}.jpg" alt="" onerror="this.remove()"
+                 style="width:100%;max-height:180px;object-fit:cover;border-radius:18px;margin-bottom:12px;display:block">
             <h1 class="title">${tops.map(U.pname).join(" و ")}</h1>
             <p class="sub">${lines}</p>
             <button class="btn">${round < rounds ? "السؤال الجاي ▶️" : "النتيجة 🏁"}</button>
@@ -409,7 +412,7 @@
 
   // ١) مين أكتر واحد فينا
   Shalla.register({
-    id: "mink", name: "مين أكتر واحد؟", emoji: "🔍", players: "٣-١٤",
+    id: "mink", id: "mink", name: "مين أكتر واحد؟", emoji: "🔍", players: "٣-١٤",
     cat: "تصويت", tag: "سؤال عن الشلة… وكل واحد يصوّت في سرية",
     bg: "linear-gradient(150deg,#0891b2,#0b2545)",
     start(root, U) {
@@ -422,7 +425,7 @@
 
   // ٢) شغل البيت / مين فينا اللي
   Shalla.register({
-    id: "beit", name: "مين فينا اللي…؟", emoji: "🏠", players: "٣-١٤",
+    id: "beit", id: "beit", name: "مين فينا اللي…؟", emoji: "🏠", players: "٣-١٤",
     cat: "تصويت", tag: "أسئلة بيت وشغل… والشلة تصوّت",
     bg: "linear-gradient(150deg,#b45309,#3b1d06)",
     start(root, U) {
@@ -435,7 +438,7 @@
 
   // ٣) لو خيروك
   Shalla.register({
-    id: "khayarak", name: "لو خيروك", emoji: "🤔", players: "٢+",
+    id: "khayarak", id: "khayarak", name: "لو خيروك", emoji: "🤔", players: "٢+",
     cat: "كلام", tag: "اختيارين صعبين… وكل واحد يختار ويقول ليه",
     bg: "linear-gradient(150deg,#7c3aed,#2a0f52)",
     start(root, U) {
@@ -455,7 +458,7 @@
 
   // ٤) بمين بتفكر؟
   Shalla.register({
-    id: "bmeen", name: "بمين بتفكر؟", emoji: "💭", players: "٣+",
+    id: "bmeen", id: "bmeen", name: "بمين بتفكر؟", emoji: "💭", players: "٣+",
     cat: "كلام", tag: "سؤال… وأول اسم بييجي في دماغك قوله",
     bg: "linear-gradient(150deg,#0f766e,#04211e)",
     start(root, U) {
@@ -527,7 +530,7 @@
 
   // ٦) القاضي والمتهم
   Shalla.register({
-    id: "qadi", name: "القاضي والمتهم", emoji: "⚖️", players: "٣+",
+    id: "qadi", id: "qadi", name: "القاضي والمتهم", emoji: "⚖️", players: "٣+",
     cat: "أحكام", tag: "قضية كوميدية… والشلة تحكم على المتهم",
     bg: "linear-gradient(150deg,#9d174d,#2b0413)",
     start(root, U) {
@@ -543,14 +546,14 @@
     }
   });
 
-  // ٧) روليت المهام
+  // ٧) عجلة المهام
   Shalla.register({
-    id: "maham", name: "روليت المهام", emoji: "🎯", players: "٢+",
+    id: "maham", id: "maham", name: "عجلة المهام", emoji: "🎯", players: "٢+",
     cat: "تحديات", tag: "مهمة عشوائية… اللي يقع عليه ينفّذ",
     bg: "linear-gradient(150deg,#c2410c,#3b1206)",
     start(root, U) {
       cards(root, U, {
-        name: "روليت المهام", emoji: "🎯", data: D.maham, rounds: 12, min: 2,
+        name: "عجلة المهام", emoji: "🎯", data: D.maham, rounds: 12, min: 2,
         note: "مهمة بتطلع على الكارت. الشلة تختار مين ينفّذها (بالقرعة أو بالتصويت)، واللي يرفض ياخد عقاب. ١٢ مهمة.",
         cardHTML(item) {
           return `<div class="card"><div class="hint">المهمة</div>
@@ -563,7 +566,7 @@
 
   // ٨) أنا عمري ما
   Shalla.register({
-    id: "omri", name: "أنا عمري ما", emoji: "🙈", players: "٣+",
+    id: "omri", id: "omri", name: "أنا عمري ما", emoji: "🙈", players: "٣+",
     cat: "كلام", tag: "جملة بتتقرا… واللي عملها يرفع إيده",
     bg: "linear-gradient(150deg,#4d7c0f,#132003)",
     start(root, U) {
