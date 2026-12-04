@@ -41,7 +41,7 @@ Shalla.register({
             html: `<div class="big" style="color:#fda4af">🤐 إنت برا السالفة!</div>
                    <div class="hint" style="font-size:17px;line-height:1.9">مفيش كلمة عندك.<br>اسمع الأسئلة والإجابات ومثّل إنك فاهم… ولو عرفت الكلمة، احزرها من غير ما تبان 😈</div>`
           };
-          return { secret: false, html: `<div class="hint">التصنيف: ${topic.c} · الكلمة السرية 🤫</div><div class="word">${topic.w}</div><div class="hint">متقولهاش صريحة!</div>` };
+          return { secret: false, html: `<div class="hint">الموضوع: ${topic.c} · الكلمة السرية 🤫</div><div class="word">${topic.w}</div><div class="hint">متقولهاش صريحة!</div>` };
         },
         onDone: discuss
       });
@@ -76,7 +76,7 @@ Shalla.register({
         html = `<div class="logo">🤐</div><h2>اللي برا السالفة كان…</h2>
                 <h1 class="title" style="color:#fda4af">${U.pname(spyIdx)}</h1>
                 <p class="sub">الكلمة كانت: <b style="color:var(--gold)">${topic.w}</b> (${topic.c})</p>`;
-        cta = "شوف النتيجة";
+        cta = "شوفوا النتيجة";
       } else {
         if (caught) {
           html = `<div class="logo">🚨</div><h2>اتكشف!</h2><p class="sub">القعدة عرفته.<br>كل واحد فيهم ياخد <b>+2</b> نقطة.</p>`;
@@ -106,7 +106,7 @@ Shalla.register({
         ${U.backbar("برا السالفة")}
         <div class="logo">🎯</div>
         <h2>فرصة أخيرة!</h2>
-        <p class="sub">لو «برا السالفة» عرف الكلمة ياخد نقطتين. التصنيف كان: <b>${topic.c}</b></p>
+        <p class="sub">لو «برا السالفة» عرف الكلمة ياخد نقطتين. الموضوع كان: <b>${topic.c}</b></p>
         <div data-list></div>
       </div>`);
       const list = scr.querySelector("[data-list]");
