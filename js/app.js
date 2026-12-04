@@ -443,7 +443,7 @@ window.Shalla = (() => {
       <div class="cats"></div>
       <div class="games-grid"></div>
       <button class="btn ghost" data-install style="display:none">حمّل التطبيق على الموبايل ⬇️</button>
-      <p class="footer">اختاروا لعبة وابدأوا · من غير تسجيل ولا حساب</p>
+      <p class="footer">اختاروا لعبة وابدأوا · من غير تسجيل ولا حساب<br>من تطوير محمد حمادة</p>
     </div>`);
     const catsBox = home.querySelector(".cats");
     cats.forEach(c => {
@@ -534,6 +534,22 @@ window.Shalla = (() => {
     });
     const id = location.hash.replace("#", "");
     if (id) mount(id); else renderHome();
+    firstOpenIntro();
+  }
+
+  function firstOpenIntro() {
+    if (store.get("introSeen", false) || !window.ShallaIntro) return;
+    const items = ShallaIntro.general.map(x => `<li style="margin:10px 0">${x}</li>`).join("");
+    const ov = h(`<div style="position:fixed;inset:0;z-index:200;background:#14101f;overflow:auto;padding:22px;display:flex;flex-direction:column;justify-content:center">
+      <div class="logo">🎉</div>
+      <h2 style="text-align:center">أهلاً بيك في الشلة</h2>
+      <p class="sub" style="text-align:center">إزاي الدنيا بتمشي؟</p>
+      <div class="card"><ul style="list-style:none;padding:0;line-height:1.9;font-size:17px;color:#fff">${items}</ul></div>
+      <button class="btn">يلا نبدأ 🚀</button>
+      <p class="sub" style="text-align:center;margin-top:14px;font-size:13px;opacity:.7">من تطوير محمد حمادة</p>
+    </div>`);
+    document.body.appendChild(ov);
+    ov.querySelector(".btn").onclick = () => { store.set("introSeen", true); ov.remove(); };
   }
 
   return { register, boot, goHome };
