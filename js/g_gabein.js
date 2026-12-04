@@ -13,9 +13,9 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "على جبينك", emoji: "🤦", min: 2, max: 16, def: 4,
       cta: "يلا نبدأ 🚀",
-      options: { level: true },
+      options: { level: true, packs: true },
       note: "كل واحد بالدور يحط الموبايل على جبينه والباقي يوصفوا الكلمة من غير ما يقولوها. عندك دقيقة: «صح» لو خمّنتها و«عدّي» لو صعبة. أكتر واحد يجيب كلمات يكسب.",
-      onStart(n) { players = n; scores = Array(players).fill(0); pool = U.shuffle(D.slice()); turn(0); }
+      onStart(n) { players = n; scores = Array(players).fill(0); pool = U.packPool(D, "gabein"); turn(0); }
     });
     function nextWord() { if (!pool.length) pool = U.shuffle(D.slice()); return pool.pop(); }
     function turn(p) {
