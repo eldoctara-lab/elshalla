@@ -443,8 +443,7 @@
         name: "لو خيروك", emoji: "🤔", data: D.khayarak, rounds: 12, min: 2,
         note: "كارت بيطلع فيه اختيارين. الكارت بيلف على الشلة، وكل واحد يختار واحد بصوت عالي ويقول ليه في سطر. ١٢ كارت.",
         cardHTML(item) {
-          return `<h2 style="font-size:19px;margin:2px 0 12px">لو خيروك بين…</h2>
-            <div class="card" style="padding-top:24px">
+          return `<div class="card" style="padding-top:24px">
             <div class="big">أ) ${item[0]}</div>
             <div class="word" style="font-size:17px;margin:12px 0">أو</div>
             <div class="big">ب) ${item[1]}</div>
