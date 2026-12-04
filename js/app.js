@@ -374,11 +374,25 @@ window.Shalla = (() => {
   function celebrate(root) {
     winSound();
     maybeAd();
-    const burst = h(`<div style="position:fixed;inset:0;pointer-events:none;font-size:40px;display:flex;align-items:center;justify-content:center;z-index:99">
-      <div class="pop">🎉🎊🏆🎊🎉</div>
+    const wrap = h(`<div class="confetti-wrap"></div>`);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const em = ["🎉", "🎊", "⭐", "🎈", "👑", "🎉"];
+    for (let i = 0; i < (reduce ? 0 : 18); i++) {
+      const p = document.createElement("div");
+      p.className = "confetti-piece";
+      p.textContent = em[i % em.length];
+      p.style.right = (Math.random() * 96) + "%";
+      p.style.animationDuration = (1.5 + Math.random() * 1.3) + "s";
+      p.style.animationDelay = (Math.random() * 0.35) + "s";
+      p.style.fontSize = (18 + Math.random() * 20) + "px";
+      wrap.appendChild(p);
+    }
+    const burst = h(`<div style="position:fixed;inset:0;pointer-events:none;font-size:52px;display:flex;align-items:center;justify-content:center">
+      <div class="pop">🏆</div>
     </div>`);
-    document.body.appendChild(burst);
-    setTimeout(() => burst.remove(), 1600);
+    wrap.appendChild(burst);
+    document.body.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 3200);
   }
 
 
@@ -505,12 +519,13 @@ window.Shalla = (() => {
       catsBox.appendChild(b);
     });
     const grid = home.querySelector(".games-grid");
-    games.filter(g => !activeCat || g.cat === activeCat).forEach(g => {
+    games.filter(g => !activeCat || g.cat === activeCat).forEach((g, gi) => {
       const card = h(`<button class="gcard${g.soon ? " soon" : ""}" style="background:${g.bg}">
         ${g.soon ? '<span class="soon-tag">قريبًا</span>' : ""}
         <div><div class="em">${g.emoji}</div><div class="nm">${g.name}</div></div>
         <div><div class="pl">👥 ${g.players}</div><div class="tg"><b style="font-weight:700;opacity:.62">إزاي تلعب: </b>${g.tag}</div></div>
       </button>`);
+      card.style.setProperty("--i", gi);
       if (!g.soon) card.onclick = () => { tap(); location.hash = g.id; };
       grid.appendChild(card);
     });
@@ -543,6 +558,7 @@ window.Shalla = (() => {
       try { await installEvt.userChoice; } catch (e) {}
       installEvt = null; inst.style.display = "none";
     };
+    home.querySelectorAll(".step").forEach((s, si) => s.style.setProperty("--i", si));
     app().appendChild(home);
   }
 
