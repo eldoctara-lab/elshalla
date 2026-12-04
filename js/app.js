@@ -420,7 +420,7 @@ window.Shalla = (() => {
       <div class="cats"></div>
       <div class="games-grid"></div>
       <button class="btn ghost" data-install style="display:none">حمّل التطبيق على الموبايل ⬇️</button>
-      <p class="footer">اختاروا لعبة وابدأوا · بتشتغل من غير نت بعد أول فتح</p>
+      <p class="footer">اختاروا لعبة وابدأوا · من غير تسجيل ولا حساب</p>
     </div>`);
     const catsBox = home.querySelector(".cats");
     cats.forEach(c => {
@@ -433,7 +433,7 @@ window.Shalla = (() => {
       const card = h(`<button class="gcard${g.soon ? " soon" : ""}" style="background:${g.bg}">
         ${g.soon ? '<span class="soon-tag">قريبًا</span>' : ""}
         <div><div class="em">${g.emoji}</div><div class="nm">${g.name}</div></div>
-        <div><div class="pl">👥 ${g.players}</div><div class="tg">${g.tag}</div></div>
+        <div><div class="pl">👥 ${g.players}</div><div class="tg"><b style="font-weight:700;opacity:.62">إزاي تلعب: </b>${g.tag}</div></div>
       </button>`);
       if (!g.soon) card.onclick = () => { tap(); location.hash = g.id; };
       grid.appendChild(card);
