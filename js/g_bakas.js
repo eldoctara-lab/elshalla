@@ -1,11 +1,11 @@
-/* ============ مين البكس؟ ============ */
+/* ============ مين الدخيل؟ ============ */
 "use strict";
 Shalla.register({
   id: "bakas",
-  name: "مين البكس؟",
+  name: "مين الدخيل؟",
   emoji: "🕵️",
   players: "٣-١٢",
-  tag: "كلمة سرية للكل… إلا البكس",
+  tag: "كلمة سرية للكل… إلا الدخيل",
   bg: "linear-gradient(150deg,#a21caf,#4c1d95)",
   start(root, U) {
     const BANK = {"أكلات مصرية 🍲": ["كشري", "فول", "طعمية", "ملوخية", "محشي", "كوارع", "حواوشي", "فتة", "مسقعة", "بامية", "كفتة", "فطير مشلتت", "أم علي", "كنافة", "بسبوسة", "رز بلبن", "قلقاس", "ممبار", "كبدة إسكندراني", "سجق", "بطاطس محمرة", "مكرونة بشاميل", "رقاق", "شاورما", "سمك مشوي", "جمبري", "عيش بلدي", "جبنة قديمة", "بصارة", "عدس"], "أماكن 📍": ["المطار", "المستشفى", "السينما", "الجامعة", "السوق", "المول", "المطعم", "الجيم", "البنك", "محطة المترو", "النادي", "المسجد", "الكنيسة", "الشاطئ", "الحديقة", "المكتبة", "الفندق", "محطة البنزين", "السوبر ماركت", "المحكمة", "قسم الشرطة", "المسرح", "الملعب", "المزرعة", "الكافيه", "المصنع", "المدرسة", "الصيدلية", "الحلاق", "مدينة الملاهي"], "أفلام ومسلسلات 🎬": ["الفيل الأزرق", "الكبير أوي", "رأفت الهجان", "اللمبي", "أرض الخوف", "إسماعيلية رايح جاي", "صعيدي في الجامعة الأمريكية", "الإرهاب والكباب", "يوميات ونيس", "ليالي الحلمية", "تيتانيك", "الأسد الملك", "سبايدر مان", "باتمان", "هاري بوتر", "شيرك", "توم وجيري", "فروزن", "حرب النجوم", "الجوكر", "المصارع", "عمارة يعقوبيان", "الأرض", "باب الحديد", "الجزيرة", "هيبتا", "البريء", "زوجتي والكلب", "عسكر في المعسكر", "بوشكاش"], "حيوانات 🐾": ["أسد", "فيل", "زرافة", "قرد", "جمل", "حصان", "حمار", "قطة", "كلب", "أرنب", "ثعبان", "تمساح", "دلفين", "حوت", "قرش", "بطريق", "نسر", "عصفور", "ببغاء", "بومة", "خروف", "بقرة", "جاموسة", "ديك", "بطة", "فأر", "دب", "ذئب", "نمر", "كنغر"], "مهن 👷": ["دكتور", "مهندس", "مدرس", "نجار", "سباك", "كهربائي", "طيار", "شرطي", "طباخ", "محامي", "قاضي", "صحفي", "مصور", "ممثل", "سواق ميكروباص", "جزار", "خباز", "حلاق", "ميكانيكي", "مبرمج", "صيدلي", "محاسب", "مزارع", "صياد", "رسام", "مغني", "لاعب كورة", "ضابط", "مضيفة طيران", "عامل نضافة"], "رياضة ⚽": ["كورة قدم", "كورة سلة", "كورة طايرة", "تنس", "سباحة", "جري", "ملاكمة", "مصارعة", "جودو", "كاراتيه", "رفع أثقال", "إسكواش", "تنس طاولة", "جمباز", "ركوب خيل", "ركوب دراجات", "رماية", "غطس", "تزلج", "شطرنج", "بلياردو", "كريكيت", "هوكي", "ريجبي", "بولينج", "جولف", "باركور", "رمي الرمح", "سباق سيارات", "يوجا"], "حاجات في البيت 🏠": ["تلاجة", "غسالة", "بوتجاز", "تلفزيون", "مروحة", "تكييف", "سرير", "دولاب", "كنبة", "سجادة", "ستارة", "مرايا", "مكنسة", "كوباية", "طبق", "معلقة", "شوكة", "سكينة", "حلة", "طاسة", "مفتاح", "باب", "شباك", "سلم", "أسانسير", "فرن", "مكواة", "سخان", "تليفون", "ساعة حيط"], "بلاد وأماكن مشهورة 🌍": ["الأهرامات", "برج إيفل", "تمثال الحرية", "سور الصين", "برج خليفة", "الكعبة", "الكولوسيوم", "نهر النيل", "شرم الشيخ", "الإسكندرية", "الأقصر", "أسوان", "باريس", "لندن", "نيويورك", "دبي", "إسطنبول", "روما", "طوكيو", "القاهرة", "المغرب", "السعودية", "تركيا", "إيطاليا", "اليابان", "البرازيل", "ألمانيا", "أمريكا", "الهند", "سويسرا"], "مواصلات 🚌": ["ميكروباص", "مترو", "توك توك", "تاكسي", "أتوبيس", "قطر", "طيارة", "سفينة", "مركب", "دراجة", "موتوسيكل", "عربية نقل", "إسعاف", "عربية مطافي", "كارو", "حنطور", "ترام", "أوبر", "عبّارة", "هليكوبتر", "سكوتر", "عربية شرطة", "لودر", "جرار", "قطر سريع", "قارب صيد", "صاروخ", "بالون طيار", "عجلة", "أتوبيس مدرسة"], "منوعات 🎲": ["موبايل", "لابتوب", "سماعة", "شاحن", "كورة", "مفتاح", "كتاب", "قلم", "شنطة", "نضارة", "ساعة", "خاتم", "عطر", "فرشة أسنان", "صابون", "منشفة", "مظلة", "شمعة", "كشاف", "بالون", "تورتة", "هدية", "حفلة", "فرح", "عزومة", "رحلة", "شاطئ", "خيمة", "نار", "قهوة"]};
@@ -16,23 +16,23 @@ Shalla.register({
     let totals = [], round = 0;
     let word = "", wcat = "", bakas = 0, order = [], votes = [];
 
-    U.modeChoice(root, { id: "bakas", title: "مين البكس؟", emoji: "🕵️", onSame() {
+    U.modeChoice(root, { id: "bakas", title: "مين الدخيل؟", emoji: "🕵️", onSame() {
     U.playerCountScreen(root, {
-      title: "مين البكس؟", emoji: "🕵️", min: 3, max: 12, def: 4,
+      title: "مين الدخيل؟", emoji: "🕵️", min: 3, max: 12, def: 4,
       cta: "اختاروا الفئة 🗂️",
-      note: "كلنا بنعرف الكلمة السرية إلا واحد هو «البكس». بنسأل بعض أسئلة عن الكلمة، وبعدين نصوّت ونطلّع البكس. لو اتكشف يقدر يخمّن الكلمة ويكسب.",
+      note: "كلنا بنعرف الكلمة السرية إلا واحد هو «الدخيل». بنسأل بعض أسئلة عن الكلمة، وبعدين نصوّت ونطلّع الدخيل. لو اتكشف يقدر يخمّن الكلمة ويكسب.",
       onStart(cnt) { n = cnt; totals = Array(n).fill(0); pickCat(); }
     });
     } });
     const nm = i => U.pname(i);
     function scr(inner) {
-      const el = h(`<div class="scr">${U.backbar("مين البكس؟")}${inner}</div>`);
+      const el = h(`<div class="scr">${U.backbar("مين الدخيل؟")}${inner}</div>`);
       root.appendChild(el); U.wireHome(el); U.show(root, el); return el;
     }
     function pickCat() {
       const el = scr(`<div class="logo">🗂️</div><h2>اختاروا الفئة</h2>
         <div data-cats style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
-        <p class="sub" style="margin-top:10px">عدد البكس</p>
+        <p class="sub" style="margin-top:10px">عدد الدخلاء</p>
         <div data-b style="display:flex;gap:8px"></div>
         <p class="sub" style="margin-top:10px">مدة الأسئلة</p>
         <div data-t style="display:flex;gap:8px"></div>`);
@@ -43,7 +43,7 @@ Shalla.register({
       const maxB = Math.max(1, Math.floor(n / 3));
       if (nB > maxB) nB = maxB;
       const bb = el.querySelector("[data-b]");
-      for (let k = 1; k <= maxB; k++) { const b = h(`<button class="opt" style="flex:1;${k === nB ? "outline:2px solid #22d3ee" : ""}">${k} ${k === 1 ? "بكس" : "بكس"}</button>`); b.onclick = () => { nB = k; bb.querySelectorAll("button").forEach(x => x.style.outline = "none"); b.style.outline = "2px solid #22d3ee"; }; bb.appendChild(b); }
+      for (let k = 1; k <= maxB; k++) { const b = h(`<button class="opt" style="flex:1;${k === nB ? "outline:2px solid #22d3ee" : ""}">${k} ${k === 1 ? "دخيل" : "دخلاء"}</button>`); b.onclick = () => { nB = k; bb.querySelectorAll("button").forEach(x => x.style.outline = "none"); b.style.outline = "2px solid #22d3ee"; }; bb.appendChild(b); }
       const t = el.querySelector("[data-t]");
       [2, 3, 5].forEach(m => { const b = h(`<button class="opt" style="flex:1;${m === timerMin ? "outline:2px solid #22d3ee" : ""}">${m} دقايق</button>`); b.onclick = () => { timerMin = m; t.querySelectorAll("button").forEach(x => x.style.outline = "none"); b.style.outline = "2px solid #22d3ee"; }; t.appendChild(b); });
     }
@@ -64,7 +64,7 @@ Shalla.register({
       const p = order[k];
       const isB = bset.includes(p);
       const inner = isB
-        ? `<div class="logo">🕵️</div><h2 style="margin:4px 0">إنت برّة!</h2><p class="sub" style="margin:0">إنت البكس${nB > 1 ? " (فيه " + nB + " بكس)" : ""}. الفئة: ${esc(wcat)}</p>`
+        ? `<div class="logo">🕵️</div><h2 style="margin:4px 0">إنت برّة!</h2><p class="sub" style="margin:0">إنت الدخيل${nB > 1 ? " (فيه " + nB + " دخلاء)" : ""}. الفئة: ${esc(wcat)}</p>`
         : `<div class="logo">🔒</div><p class="sub" style="margin:0">الكلمة السرية</p><h2 style="margin:4px 0;font-size:34px">${esc(word)}</h2><p class="sub" style="margin:0">الفئة: ${esc(wcat)}</p>`;
       const el = scr(`<h2>ادّي الموبايل لـ ${esc(nm(p))} 📱</h2><p class="sub">الجولة ${round} · ${esc(nm(p))} يخربش بإصبعه عشان يشوف دوره، والباقي ميبصّش</p>
         <div data-box style="position:relative;height:210px;margin:10px 0;border-radius:18px;overflow:hidden;border:1.5px solid rgba(0,229,255,.35);background:#0b0b1f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">${inner}
@@ -110,7 +110,7 @@ Shalla.register({
     function vote() { votes = Array(n).fill(0); voteTurn(0); }
     function voteTurn(k) {
       if (k >= n) { tally(); return; }
-      const el = scr(`<div class="logo">🗳️</div><h2>${esc(nm(k))}، صوّت</h2><p class="sub">مين تشك إنه البكس؟ (في سرية)</p><div data-o></div>`);
+      const el = scr(`<div class="logo">🗳️</div><h2>${esc(nm(k))}، صوّت</h2><p class="sub">مين تشك إنه الدخيل؟ (في سرية)</p><div data-o></div>`);
       const box = el.querySelector("[data-o]");
       for (let i = 0; i < n; i++) {
         if (i === k) continue;
@@ -125,14 +125,14 @@ Shalla.register({
       const caught = bset.filter(i => votes[i] > cut && order2.slice(0, nB).some(x => x[0] === i));
       const rows = votes.map((v, i) => `<div class="score-row${bset.includes(i) ? " winner" : ""}"><span>${esc(nm(i))}</span><span>${v} صوت</span></div>`).join("");
       const names = bset.map(i => nm(i)).join(" و ");
-      const el = scr(`<div class="logo">${caught.length ? "🎯" : "😈"}</div><h2>${caught.length === bset.length ? "اتكشفوا كلهم!" : caught.length ? "اتكشف " + caught.length + " من " + bset.length : "البكس عدّاها!"}</h2>${rows}<p class="sub">${bset.length > 1 ? "البكس كانوا: " : "البكس كان "}${esc(names)}</p><button class="btn">كمّل</button>`);
+      const el = scr(`<div class="logo">${caught.length ? "🎯" : "😈"}</div><h2>${caught.length === bset.length ? "اتكشفوا كلهم!" : caught.length ? "اتكشف " + caught.length + " من " + bset.length : "الدخيل عدّاها!"}</h2>${rows}<p class="sub">${bset.length > 1 ? "الدخلاء كانوا: " : "الدخيل كان "}${esc(names)}</p><button class="btn">كمّل</button>`);
       el.querySelector(".btn").onclick = () => { el.remove(); results = { caught, msgs: [] }; bset.filter(i => !caught.includes(i)).forEach(i => { totals[i] += 3; results.msgs.push(nm(i) + " اتخفى وكسب ٣ نقط."); }); guessNext(0); };
     }
     let results = null;
     function guessNext(k) {
       if (k >= results.caught.length) { finish(); return; }
       const who = results.caught[k];
-      const el = scr(`<div class="logo">🕵️</div><h2>ادّي الموبايل لـ ${esc(nm(who))} (بكس)</h2><p class="sub">لو خمّنت الكلمة صح تكسب برضه</p><button class="btn">أنا ${esc(nm(who))}، وريني الاختيارات</button>`);
+      const el = scr(`<div class="logo">🕵️</div><h2>ادّي الموبايل لـ ${esc(nm(who))} (دخيل)</h2><p class="sub">لو خمّنت الكلمة صح تكسب برضه</p><button class="btn">أنا ${esc(nm(who))}، وريني الاختيارات</button>`);
       el.querySelector(".btn").onclick = () => {
         el.remove();
         const pool = U.shuffle(BANK[wcat].filter(x => x !== word)).slice(0, 11);
