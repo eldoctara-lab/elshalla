@@ -11,12 +11,14 @@ Shalla.register({
     const D = ShallaData.FINA;
     const ROUNDS = 7;
     let players = 3, round = 0, scores = [], pool = [];
+    U.modeChoice(root, { id: "fina", title: "مين فينا", emoji: "👉", onSame() {
     U.playerCountScreen(root, {
       title: "مين فينا", emoji: "👉", min: 3, max: 12, def: 5,
       cta: "يلا نبدأ 🚀",
       note: "سؤال يظهر للكل زي «مين فينا أكتر واحد بيتأخر؟» وكل واحد يصوّت في سرية. اللي يجمع أصوات ياخد اللقب ونقطة 😂 ٧ أسئلة… وأكتر واحد يجمع ألقاب يبقى «بطل الشلة».",
       onStart(n) { players = n; scores = Array(players).fill(0); pool = U.shuffle(D.slice()); round = 1; ask(); }
     });
+    } });
     function ask() {
       const q = pool.pop();
       U.voteFlow(root, {
