@@ -1,8 +1,8 @@
-/* ============ روليت الشلة ============ */
+/* ============ عجلة الشلة ============ */
 "use strict";
 Shalla.register({
   id: "roulette",
-  name: "روليت الشلة",
+  name: "عجلة الشلة",
   emoji: "🎡",
   players: "٢-١٢",
   tag: "لف العجلة… اللي توقف عليه ينفّذ التحدي",
@@ -10,7 +10,7 @@ Shalla.register({
   start(root, U) {
     let players = 4, scores = [], turnNo = 0, maxTurns = 8;
     U.playerCountScreen(root, {
-      title: "روليت الشلة", emoji: "🎡", min: 2, max: 12, def: 4,
+      title: "عجلة الشلة", emoji: "🎡", min: 2, max: 12, def: 4,
       cta: "يلا نلف 🎡",
       options: { rounds: [8, 12, 20], level: true },
       note: "العجلة تختار واحد وتحدي. نفّذ التحدي وخد نقطة… هرب؟ مفيش نقطة 😄",
@@ -23,7 +23,7 @@ Shalla.register({
 
     function spin() {
       const scr = U.h(`<div class="scr">
-        ${U.backbar("روليت الشلة")}
+        ${U.backbar("عجلة الشلة")}
         <div class="center"><span class="pill">لفة ${turnNo + 1} من ${maxTurns}</span></div>
         <div class="logo">🎡</div>
         <h2 data-name>مين هتوقف عليه؟</h2>
@@ -54,7 +54,7 @@ Shalla.register({
 
     function result(who, task) {
       const scr = U.h(`<div class="scr">
-        ${U.backbar("روليت الشلة")}
+        ${U.backbar("عجلة الشلة")}
         <div class="logo">🎯</div>
         <h2>${U.pname(who)}!</h2>
         <div class="card"><div class="big">${task}</div></div>
@@ -77,7 +77,7 @@ Shalla.register({
       const max = Math.max(...scores);
       const winners = scores.map((s, i) => s === max ? i : -1).filter(i => i >= 0);
       const scr = U.h(`<div class="scr">
-        ${U.backbar("روليت الشلة")}
+        ${U.backbar("عجلة الشلة")}
         <div class="logo">🏆</div>
         <h2>اللعبة خلصت!</h2>
         <p class="sub">${winners.length > 1 ? "تعادل! 🤝 " + winners.map(i => U.pname(i)).join(" و ") : "أجرأ واحد في الشلة: " + U.pname(winners[0])}</p>
