@@ -381,6 +381,31 @@ window.Shalla = (() => {
     setTimeout(() => burst.remove(), 1600);
   }
 
+
+  // ---------- اختيار طريقة اللعب: نفس الموبايل / كل واحد بموبايله ----------
+  function modeChoice(root, { id, title, emoji, onSame }) {
+    const el = h(`<div class="scr">${backbar(title)}
+      <div class="logo">${emoji}</div><h2 style="text-align:center">${title}</h2>
+      <p class="sub" style="text-align:center">إزاي هتلعبوا؟</p>
+      <button class="btn" data-same>📱 نفس الموبايل</button>
+      <button class="btn ghost" data-room>🛜 كل واحد بموبايله</button>
+      <p class="sub" style="font-size:12.5px;text-align:center">«كل واحد بموبايله» بتشتغل بواي فاي أو هوتسبوت من غير نت (نسخة أندرويد).</p></div>`);
+    root.appendChild(el); wireHome(el); show(root, el);
+    el.querySelector("[data-same]").onclick = () => { tap(); el.remove(); onSame(); };
+    el.querySelector("[data-room]").onclick = () => {
+      tap();
+      if (window.ShallaNative) { window.ShallaRoomPreset = id === "mafia" ? null : id; goHome(); location.hash = "ghorfa"; return; }
+      el.remove();
+      const el2 = h(`<div class="scr">${backbar(title)}
+        <div class="logo">🛜</div><h2>اللعب المحلي في التطبيق بس</h2>
+        <p class="sub">اللعب على أكتر من موبايل بواي فاي أو هوتسبوت (من غير إنترنت) شغال في نسخة الأندرويد بس. على الموقع العب «نفس الموبايل».</p>
+        <a class="btn" href="apk.html" style="text-decoration:none;text-align:center">📲 حمّل نسخة أندرويد</a>
+        <button class="btn ghost" data-back>رجوع</button></div>`);
+      root.appendChild(el2); wireHome(el2); show(root, el2);
+      el2.querySelector("[data-back]").onclick = () => { el2.remove(); show(root, el); };
+    };
+  }
+
   // ---------- routing ----------
 
   // وصف بسيط لكل لعبة: إزاي تلعب في سطر واحد
@@ -532,7 +557,7 @@ window.Shalla = (() => {
     st.plays = (st.plays || 0) + 1; st.last = g.name;
     store.set("stats", st);
     const how = window.ShallaIntro && ShallaIntro.how[g.id];
-    const startNow = () => g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome, settings, secs, packPool, sfx, musicStart, musicStop });
+    const startNow = () => g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, modeChoice, goHome, settings, secs, packPool, sfx, musicStart, musicStop });
     if (!how) { startNow(); return; }
     const goals = how.map(x => `<li style="margin:8px 0">${x}</li>`).join("");
     const intro = h(`<div class="scr on">
