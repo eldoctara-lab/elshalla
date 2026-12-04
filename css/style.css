@@ -371,3 +371,43 @@ p.sub{ color:#a9bfd2; }
   .cta-main, .cta-apk { width:100%; justify-content:center; }
   .hero-ctas { flex-direction:column; align-items:stretch; }
 }
+
+
+/* ============ v24 — حركات وانتقالات ============ */
+/* دخول الشاشات: fade + slide ناعم */
+.scr.on { animation:screenIn .38s cubic-bezier(.22,1,.36,1); }
+@keyframes screenIn { from { opacity:0; transform:translateY(18px) scale(.985); } to { opacity:1; transform:none; } }
+
+/* محتوى كل شاشة يطلع ورا بعضه (فاصل حي بين الجولات) */
+.scr.on > * { animation:riseIn .42s cubic-bezier(.22,1,.36,1) backwards; }
+.scr.on > *:nth-child(2) { animation-delay:.05s; }
+.scr.on > *:nth-child(3) { animation-delay:.1s; }
+.scr.on > *:nth-child(4) { animation-delay:.15s; }
+.scr.on > *:nth-child(5) { animation-delay:.2s; }
+.scr.on > *:nth-child(n+6) { animation-delay:.25s; }
+@keyframes riseIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.scr.on .logo { animation:pop .45s cubic-bezier(.22,1,.36,1) backwards .08s; }
+
+/* كروت الألعاب وخطوات «إزاي تلعب» تظهر واحدة ورا التانية */
+.gcard { animation:cardIn .45s cubic-bezier(.22,1,.36,1) backwards; animation-delay:calc(var(--i,0)*38ms); }
+.step { animation:cardIn .5s cubic-bezier(.22,1,.36,1) backwards; animation-delay:calc(var(--i,0)*95ms); }
+@keyframes cardIn { from { opacity:0; transform:translateY(16px) scale(.94); } to { opacity:1; transform:none; } }
+
+/* لمسات صغيرة على الزراير */
+.btn { transition:transform .13s ease, box-shadow .25s ease, filter .2s ease; }
+.btn:hover { filter:brightness(1.08); }
+.vote-btn, .mini, .chip { transition:transform .13s ease, background .18s ease, border-color .18s ease; }
+.vote-btn:active, .mini:active, .chip:active { transform:scale(.94); }
+.chip:hover { transform:translateY(-2px); }
+.vote-btn:hover:not(:disabled) { border-color:rgba(167,139,250,.65); transform:translateY(-2px); }
+
+/* شاشة الفوز: كونفيتي نازل */
+.confetti-wrap { position:fixed; inset:0; pointer-events:none; z-index:99; overflow:hidden; }
+.confetti-piece { position:absolute; top:-8%; animation:confFall linear forwards; }
+@keyframes confFall { to { transform:translateY(115vh) rotate(680deg); } }
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .hero-logo, .bomb, .bomb.fast { animation:none !important; }
+}
