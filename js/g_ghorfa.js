@@ -81,7 +81,7 @@ Shalla.register({
         <h3>اللي دخلوا (${n})</h3>${list}
         <h3>اختاروا اللعبة</h3>
         ${presetGame ? "" : `<button class="btn" data-g="bara" ${n < 3 ? "disabled" : ""}>🤐 مين برا الموضوع؟ (٣+)</button>`}
-        ${!presetGame || presetGame === "bakas" ? `<button class="btn" data-g="bakas" ${n < 3 ? "disabled" : ""}>🕵️ مين الدخيل؟ (٣+)</button>` : ""}
+        ${!presetGame || presetGame === "bakas" ? `<button class="btn" data-g="bakas" ${n < 3 ? "disabled" : ""}>🕵️ مين الجاسوس؟ (٣+)</button>` : ""}
         ${!presetGame || presetGame === "fina" ? `<button class="btn" data-g="fina" ${n < 2 ? "disabled" : ""}>👉 مين فينا؟ (٢+)</button>` : ""}
         ${presetGame ? "" : `<button class="btn" data-g="khayrouk" ${n < 2 ? "disabled" : ""}>🤔 لو خيروك (٢+)</button>`}`);
       el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
@@ -230,7 +230,7 @@ Shalla.register({
           }
         } };
         ids().forEach(id => send(id, bset.includes(id)
-          ? { t: "card", title: "احك وشوف دورك 🤫", text: "إنت برّة! إنت الدخيل" + (nB > 1 ? " (فيه " + nB + " دخلاء)" : "") + ". الفئة: " + t.c, btn: "فهمت", small: true, scratch: true }
+          ? { t: "card", title: "احك وشوف دورك 🤫", text: "إنت برّة! إنت الجاسوس" + (nB > 1 ? " (فيه " + nB + " جواسيس)" : "") + ". الفئة: " + t.c, btn: "فهمت", small: true, scratch: true }
           : { t: "card", title: "احك وشوف الكلمة 🤫", text: t.w, btn: "حفظتها", scratch: true }));
       } else if (g === "fina") {
         const q = U.pick(D.FINA);
@@ -249,7 +249,7 @@ Shalla.register({
     }
     function hostAction(act) {
       if (act === "baraVote" && gameCtx) openVote("مين برا الموضوع؟", ids().map(id => ({ id, label: players[id] })), "bara");
-      else if (act === "bakasVote" && gameCtx) openVote("مين الدخيل؟", ids().map(id => ({ id, label: players[id] })), "bakas");
+      else if (act === "bakasVote" && gameCtx) openVote("مين الجاسوس؟", ids().map(id => ({ id, label: players[id] })), "bakas");
       else if (act === "bakasGuessed" && gameCtx) endBakas(true);
       else if (act === "bakasMissed" && gameCtx) endBakas(false);
     }
@@ -259,7 +259,7 @@ Shalla.register({
       caught.forEach(id => { c.scores[id] = (c.scores[id] || 0) + (guessed ? 2 : 0); });
       if (!guessed) ids().forEach(id => { if (!c.bset.includes(id)) c.scores[id] = (c.scores[id] || 0) + 1; });
       const lines = Object.keys(c.scores).map(id => [players[id], c.scores[id] + " نقطة"]).sort((a, b) => parseInt(b[1]) - parseInt(a[1]));
-      send("all", { t: "result", emoji: guessed ? "🧠" : "😈", title: guessed ? "الدخيل قال الكلمة صح وكسب نقطتين!" : "الدخيل ماعرفهاش… الباقي كسبوا نقطة", lines, note: "الكلمة كانت: " + c.word });
+      send("all", { t: "result", emoji: guessed ? "🧠" : "😈", title: guessed ? "الجاسوس قال الكلمة صح وكسب نقطتين!" : "الجاسوس ماعرفهاش… الباقي كسبوا نقطة", lines, note: "الكلمة كانت: " + c.word });
     }
     function finishVote() {
       const o = voteOpts; voteOpts = null;
@@ -278,11 +278,11 @@ Shalla.register({
         c.bset.forEach(id => { if (!caught.includes(id)) c.scores[id] = (c.scores[id] || 0) + 3; });
         const names = c.bset.map(id => players[id]).join(" و ");
         res = { t: "result", emoji: caught.length ? "🎯" : "😈",
-          title: caught.length ? "اتكشف! " + names + (c.bset.length > 1 ? " كانوا الدخلاء" : " كان الدخيل") : "الدخيل عدّاها! " + names + (caught.length ? "" : " كسبوا ٣ نقط"),
+          title: caught.length ? "اتكشف! " + names + (c.bset.length > 1 ? " كانوا الجواسيس" : " كان الجاسوس") : "الجاسوس عدّاها! " + names + (caught.length ? "" : " كسبوا ٣ نقط"),
           lines, note: "الكلمة كانت: " + c.word };
         if (caught.length) {
           res.hostNext = true;
-          setTimeout(() => { if (isHost) send("all", { t: "card", title: "تخمين الدخيل 🕵️", text: players[caught[0]] + " (دخيل) يقول بصوت عالي الكلمة كانت إيه. لو صح يكسب نقطتين، لو غلط الباقي يكسبوا نقطة.", small: true, hostBtn: { label: "قالها صح ✅", act: "bakasGuessed" }, hostBtn2: { label: "قالها غلط ❌", act: "bakasMissed" } }); }, 2500);
+          setTimeout(() => { if (isHost) send("all", { t: "card", title: "تخمين الجاسوس 🕵️", text: players[caught[0]] + " (جاسوس) يقول بصوت عالي الكلمة كانت إيه. لو صح يكسب نقطتين، لو غلط الباقي يكسبوا نقطة.", small: true, hostBtn: { label: "قالها صح ✅", act: "bakasGuessed" }, hostBtn2: { label: "قالها غلط ❌", act: "bakasMissed" } }); }, 2500);
         }
       } else if (o.kind === "fina") {
         res = { t: "result", emoji: "👉", title: gameCtx.q, lines };
