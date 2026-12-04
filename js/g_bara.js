@@ -15,13 +15,13 @@ Shalla.register({
     U.playerCountScreen(root, {
       title: "برا السالفة", emoji: "🤐", min: 4, max: 12, def: 4,
       cta: "يلا نبدأ 🚀",
-      options: { rounds: [3, 5, 7], level: true },
+      options: { rounds: [3, 5, 7], level: true, packs: true },
       note: "الكل بيشوف نفس الكلمة السرية إلا واحد «برا السالفة». اسألوا بعض عنها بالدور من غير ما تقولوها… واكشفوا مين مش فاهم حاجة. ٣ جولات.",
       onStart(n) {
         players = n;
         ROUNDS = U.settings.rounds || 3;
         scores = Array(players).fill(0);
-        pool = U.shuffle(D.slice());
+        pool = U.packPool(D, "bara", w => ({ w, c: "حزمة" }));
         spyOrder = [];
         while (spyOrder.length < ROUNDS) spyOrder = spyOrder.concat(U.shuffle([...Array(players).keys()]));
         spyOrder = spyOrder.slice(0, ROUNDS);
