@@ -7,6 +7,37 @@ window.Shalla = (() => {
   let playerNames = [];
   const settings = { rounds: 0, level: "هادي", pack: "" };
 
+  // ---------- تخزين محلي + صوت + اهتزاز ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("shalla." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("shalla." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  settings.sound = store.get("sound", true);
+  let audioCtx = null;
+  function beep(freq, dur, type) {
+    if (!settings.sound) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.value = 0.05;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + (dur || 0.08));
+    } catch (e) {}
+  }
+  function buzz(ms) { if (settings.sound && navigator.vibrate) { try { navigator.vibrate(ms || 14); } catch (e) {} } }
+  function tap() { beep(640, 0.05, "triangle"); buzz(12); }
+  function winSound() { beep(660, 0.12); setTimeout(() => beep(880, 0.16), 130); setTimeout(() => beep(1100, 0.2), 280); }
+
+  // تصنيف الألعاب في الصفحة الرئيسية
+  const CATS = {
+    mumathil: "تمثيل", bara: "كلام", bomb: "سرعة", ghamza: "حركة", mafia: "دور ومزاج",
+    gabein: "كلام", hakem: "أحكام", fina: "تصويت", ana: "تخمين", kelma: "كلام",
+    trivia: "أسئلة", hokaya: "تمثيل", akbar: "أسئلة", quiz: "أسئلة", dice: "حركة",
+    rassam: "رسم", tlatla: "كلام", fawazir: "أسئلة", mamnooa: "كلام", aqrab: "تخمين",
+    roulette: "حركة"
+  };
+
   function h(html) {
     const t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -105,9 +136,15 @@ window.Shalla = (() => {
       <button class="btn">يلا 🚀</button>
     </div>`);
     const box = scr.querySelector("[data-names]");
-    for (let i = 0; i < n; i++) box.appendChild(h(`<input class="name-input" maxlength="14" placeholder="لاعب ${i + 1}" inputmode="text">`));
+    const saved = store.get("names", []);
+    for (let i = 0; i < n; i++) {
+      const inp = h(`<input class="name-input" maxlength="14" placeholder="لاعب ${i + 1}" inputmode="text">`);
+      if (saved[i]) inp.value = saved[i];
+      box.appendChild(inp);
+    }
     scr.querySelector(".btn").onclick = () => {
       playerNames = [...box.querySelectorAll("input")].map((inp, i) => inp.value.trim() || ("لاعب " + (i + 1)));
+      store.set("names", playerNames);
       scr.remove();
       onStart(n);
     };
@@ -280,6 +317,7 @@ window.Shalla = (() => {
 
   // ---------- confetti burst ----------
   function celebrate(root) {
+    winSound();
     const burst = h(`<div style="position:fixed;inset:0;pointer-events:none;font-size:40px;display:flex;align-items:center;justify-content:center;z-index:99">
       <div class="pop">🎉🎊🏆🎊🎉</div>
     </div>`);
@@ -288,30 +326,88 @@ window.Shalla = (() => {
   }
 
   // ---------- routing ----------
-  function register(game) { games.push(game); }
+  function register(game) {
+    if (!game.cat) game.cat = CATS[game.id] || "كلام";
+    games.push(game);
+  }
+  let activeCat = "";
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+
+  function toast(msg) {
+    const t = h(`<div class="toast">${esc(msg)}</div>`);
+    document.body.appendChild(t);
+    setTimeout(() => t.classList.add("in"), 10);
+    setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 300); }, 2200);
+  }
+
   function renderHome() {
     app().innerHTML = "";
+    const stats = store.get("stats", { plays: 0, last: "" });
+    const cats = ["الكل", ...Array.from(new Set(games.map(g => g.cat)))];
     const home = h(`<div>
       <div class="homehead">
         <div class="logo">🎲</div>
         <h1>الشلة</h1>
         <p class="tagline">ألعاب سهرة مصرية — موبايل واحد يكفي 🇪🇬</p>
+        <div class="homebar">
+          <button class="mini" data-random>🎯 لعبة عشوائية</button>
+          <button class="mini" data-sound>${settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول"}</button>
+          <button class="mini" data-share>📤 شارك اللينك</button>
+        </div>
+        <p class="statline">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل`}</p>
       </div>
+      <div class="cats"></div>
       <div class="games-grid"></div>
-      <p class="footer">اختاروا لعبة وابدأوا · من غير تسجيل ولا نت بعد ما تفتح</p>
+      <button class="btn ghost" data-install style="display:none">حمّل التطبيق على الموبايل ⬇️</button>
+      <p class="footer">اختاروا لعبة وابدأوا · شغالة أوفلاين بعد أول فتح</p>
     </div>`);
+    const catsBox = home.querySelector(".cats");
+    cats.forEach(c => {
+      const b = h(`<button class="chip${c === activeCat || (c === "الكل" && !activeCat) ? " sel" : ""}">${c}</button>`);
+      b.onclick = () => { activeCat = c === "الكل" ? "" : c; renderHome(); };
+      catsBox.appendChild(b);
+    });
     const grid = home.querySelector(".games-grid");
-    games.forEach(g => {
+    games.filter(g => !activeCat || g.cat === activeCat).forEach(g => {
       const card = h(`<button class="gcard${g.soon ? " soon" : ""}" style="background:${g.bg}">
         ${g.soon ? '<span class="soon-tag">قريبًا</span>' : ""}
         <div><div class="em">${g.emoji}</div><div class="nm">${g.name}</div></div>
         <div><div class="pl">👥 ${g.players}</div><div class="tg">${g.tag}</div></div>
       </button>`);
-      if (!g.soon) card.onclick = () => { location.hash = g.id; };
+      if (!g.soon) card.onclick = () => { tap(); location.hash = g.id; };
       grid.appendChild(card);
     });
+    home.querySelector("[data-random]").onclick = () => {
+      tap();
+      const list = games.filter(g => !g.soon);
+      location.hash = list[Math.floor(Math.random() * list.length)].id;
+    };
+    home.querySelector("[data-sound]").onclick = (e) => {
+      settings.sound = !settings.sound;
+      store.set("sound", settings.sound);
+      if (settings.sound) tap();
+      e.currentTarget.textContent = settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول";
+    };
+    home.querySelector("[data-share]").onclick = async () => {
+      const url = "https://eldoctara-lab.github.io/elshalla/";
+      const data = { title: "الشلة 🎲", text: "ألعاب سهرة مصرية بموبايل واحد", url };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(url); toast("اللينك اتنسخ ✅"); }
+      } catch (e) {}
+    };
+    const inst = home.querySelector("[data-install]");
+    if (installEvt) inst.style.display = "block";
+    inst.onclick = async () => {
+      if (!installEvt) return;
+      installEvt.prompt();
+      try { await installEvt.userChoice; } catch (e) {}
+      installEvt = null; inst.style.display = "none";
+    };
     app().appendChild(home);
   }
+
   function mount(id) {
     const g = games.find(x => x.id === id);
     if (!g || g.soon) { goHome(); return; }
@@ -319,6 +415,9 @@ window.Shalla = (() => {
     const root = h(`<div data-gameroot></div>`);
     app().appendChild(root);
     current = g;
+    const st = store.get("stats", { plays: 0, last: "" });
+    st.plays = (st.plays || 0) + 1; st.last = g.name;
+    store.set("stats", st);
     g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, goHome, settings, secs, packPool });
   }
   function goHome() {
@@ -327,6 +426,10 @@ window.Shalla = (() => {
     renderHome();
   }
   function boot() {
+    document.addEventListener("click", e => { if (e.target.closest(".btn, .gcard, .opt, .chip, .vote-btn, .mini, .qcell, .stepper button")) tap(); }, true);
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
     window.addEventListener("hashchange", () => {
       const id = location.hash.replace("#", "");
       if (!id) { if (current) { current = null; } renderHome(); }
