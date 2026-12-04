@@ -443,11 +443,12 @@
         name: "لو خيروك", emoji: "🤔", data: D.khayarak, rounds: 12, min: 2,
         note: "كارت بيطلع فيه اختيارين. الكارت بيلف على الشلة، وكل واحد يختار واحد بصوت عالي ويقول ليه في سطر. ١٢ كارت.",
         cardHTML(item) {
-          return `<div class="card"><div class="hint">لو خيروك بين…</div>
+          return `<div class="card" style="padding-top:26px">
+            <div class="hint" style="margin:0 0 16px;font-weight:800;font-size:15px;color:#8be9ff">لو خيروك بين…</div>
             <div class="big">أ) ${item[0]}</div>
-            <div class="word" style="font-size:20px">أو</div>
+            <div class="word" style="font-size:17px;margin:12px 0">أو</div>
             <div class="big">ب) ${item[1]}</div>
-            <div class="hint">اختار واحد… وقول ليه في سطر 👇</div></div>`;
+            <div class="hint" style="margin-top:18px">اختار واحد… وقول ليه في سطر 👇</div></div>`;
         }
       });
     }
