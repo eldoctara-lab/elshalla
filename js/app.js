@@ -43,6 +43,8 @@ window.Shalla = (() => {
     t.innerHTML = html.trim();
     return t.content.firstChild;
   }
+  const ARD = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n) { return String(n).replace(/\d/g, d => ARD[+d]); }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) {
@@ -138,7 +140,7 @@ window.Shalla = (() => {
     const box = scr.querySelector("[data-names]");
     const saved = store.get("names", []);
     for (let i = 0; i < n; i++) {
-      const inp = h(`<input class="name-input" maxlength="14" placeholder="لاعب ${i + 1}" inputmode="text">`);
+      const inp = h(`<input class="name-input" maxlength="14" placeholder="اسم اللاعب ${ar(i + 1)}" inputmode="text">`);
       if (saved[i]) inp.value = saved[i];
       box.appendChild(inp);
     }
