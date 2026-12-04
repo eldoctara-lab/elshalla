@@ -1,0 +1,30 @@
+name: host-apk
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/apk.yml'
+permissions:
+  contents: write
+  pages: write
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK from latest release
+        run: |
+          curl -fL -o Karkaba.apk https://github.com/eldoctara-lab/elshalla/releases/latest/download/Karkaba.apk
+          ls -l Karkaba.apk
+          md5sum Karkaba.apk
+      - name: Commit APK
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add Karkaba.apk
+          git commit -m "Host Karkaba.apk" || echo "no changes"
+          git push
+      - name: Request Pages build
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env:
+          GH_TOKEN: ${{ github.token }}
