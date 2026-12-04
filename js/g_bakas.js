@@ -53,15 +53,35 @@ Shalla.register({
     function showTurn(k) {
       if (k >= n) { talk(); return; }
       const p = order[k];
-      const el = scr(`<div class="logo">📱</div><h2>ادّي الموبايل لـ ${esc(nm(p))}</h2><p class="sub">الجولة ${round} · محدش يبص غير ${esc(nm(p))}</p><button class="btn">أنا ${esc(nm(p))}، وريني دوري 👀</button>`);
-      el.querySelector(".btn").onclick = () => {
-        el.remove();
-        const isB = p === bakas;
-        const e2 = scr(isB
-          ? `<div class="logo">🕵️</div><h2>إنت البكس!</h2><div class="card"><div class="word" style="font-size:22px">مش عارف الكلمة. الفئة: ${esc(wcat)}</div></div><p class="sub">اسمع كلام الباقي وحاول متتكشفش. ممكن تخمّن الكلمة في الآخر.</p><button class="btn">فهمت، خبّي 🙈</button>`
-          : `<div class="logo">🔒</div><h2>الكلمة السرية</h2><div class="card"><div class="word" style="font-size:34px">${esc(word)}</div></div><p class="sub">الفئة: ${esc(wcat)}. متقولهاش بصوت عالي.</p><button class="btn">حفظتها، خبّي 🙈</button>`);
-        e2.querySelector(".btn").onclick = () => { e2.remove(); showTurn(k + 1); };
+      const isB = p === bakas;
+      const inner = isB
+        ? `<div class="logo">🕵️</div><h2 style="margin:4px 0">إنت برّة!</h2><p class="sub" style="margin:0">إنت البكس. الفئة: ${esc(wcat)}</p>`
+        : `<div class="logo">🔒</div><p class="sub" style="margin:0">الكلمة السرية</p><h2 style="margin:4px 0;font-size:34px">${esc(word)}</h2><p class="sub" style="margin:0">الفئة: ${esc(wcat)}</p>`;
+      const el = scr(`<h2>ادّي الموبايل لـ ${esc(nm(p))} 📱</h2><p class="sub">الجولة ${round} · ${esc(nm(p))} يخربش بإصبعه عشان يشوف دوره، والباقي ميبصّش</p>
+        <div data-box style="position:relative;height:210px;margin:10px 0;border-radius:18px;overflow:hidden;border:1.5px solid rgba(0,229,255,.35);background:#0b0b1f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">${inner}
+          <canvas data-cv style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>
+        <button class="btn" data-ok disabled style="opacity:.4">فهمت، خبّي 🙈</button>`);
+      const box = el.querySelector("[data-box]"), cv = el.querySelector("[data-cv]"), ok = el.querySelector("[data-ok]");
+      const W = box.clientWidth || 320, H = 210; cv.width = W; cv.height = H;
+      const g = cv.getContext("2d");
+      const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#7c3aed"); gr.addColorStop(1, "#db2777");
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = "rgba(255,255,255,.9)"; g.font = "bold 20px Cairo, sans-serif"; g.textAlign = "center"; g.fillText("خربش هنا بإصبعك 👆", W / 2, H / 2);
+      g.globalCompositeOperation = "destination-out";
+      let down = false, moves = 0, revealed = false;
+      const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+      const scratch = e => { const [x, y] = pos(e); g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); if (++moves % 8 === 0) check(); };
+      const check = () => {
+        if (revealed) return;
+        const d = g.getImageData(0, 0, W, H).data; let c = 0, t = 0;
+        for (let i = 3; i < d.length; i += 4 * 40) { t++; if (d[i] < 40) c++; }
+        if (c / t > 0.45) { revealed = true; g.clearRect(0, 0, W, H); ok.disabled = false; ok.style.opacity = 1; }
       };
+      cv.addEventListener("pointerdown", e => { down = true; try { cv.setPointerCapture(e.pointerId); } catch (x) {} scratch(e); });
+      cv.addEventListener("pointermove", e => { if (down) scratch(e); });
+      cv.addEventListener("pointerup", () => { down = false; check(); });
+      cv.addEventListener("pointercancel", () => { down = false; });
+      ok.onclick = () => { el.remove(); showTurn(k + 1); };
     }
     function talk() {
       const starter = Math.floor(Math.random() * n);
