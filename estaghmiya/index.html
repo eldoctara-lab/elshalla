@@ -187,7 +187,9 @@ input[type=text]:focus{outline:none;border-color:#ffd166}
         return r.text();
       });
     })).then(function (txt) {
-      var blob = new Blob([txt.join('')], { type: 'text/javascript' });
+      /* the host editor appends a newline to each stored file: drop it at the seams */
+      var src = txt.map(function (t) { return t.replace(/[\s\uFEFF]+$/, ''); }).join('');
+      var blob = new Blob([src], { type: 'text/javascript' });
       var s = document.createElement('script');
       s.src = URL.createObjectURL(blob);
       s.onload = function () { URL.revokeObjectURL(s.src); loadGame(); };
