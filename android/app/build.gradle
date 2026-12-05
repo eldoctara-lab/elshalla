@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.eldara.elshalla'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.eldara.elshalla'
+        minSdk 21
+        targetSdk 34
+        versionCode 39
+        versionName '39.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KS_FILE') ?: 'none.jks')
+            storePassword System.getenv('KS_PASS')
+            keyAlias 'karkaba'
+            keyPassword System.getenv('KS_PASS')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packagingOptions { jniLibs { useLegacyPackaging true } }
+    androidResources { noCompress += ['ogg','mp3','woff2'] }
+}
+dependencies {
+    implementation 'com.startapp:inapp-sdk:5.1.0'
+    implementation 'androidx.webkit:webkit:1.10.0'
+    implementation 'androidx.core:core:1.12.0'
+}
