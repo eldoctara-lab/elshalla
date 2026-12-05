@@ -1,0 +1,24 @@
+name: android-src
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import Android source from the latest release zip
+        run: |
+          curl -fL -o src.zip https://github.com/eldoctara-lab/elshalla/releases/latest/download/karkaba-android-src-v39.zip
+          rm -rf android && mkdir android
+          unzip -q src.zip -d android
+          rm src.zip
+          find android -type f | wc -l
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add android
+          git commit -m "Android project source at v39" || echo "no changes"
+          git push
