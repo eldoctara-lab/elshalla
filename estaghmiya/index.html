@@ -168,14 +168,14 @@ input[type=text]:focus{outline:none;border-color:#ffd166}
 <div id="boot">بنجهز الشقة…</div>
 <script>
 (function () {
-  var PARTS = ['vendor/three.1.txt', 'vendor/three.2.txt', 'vendor/three.3.txt'];
+  var PARTS = ['vendor/three.1.txt?v=3d2', 'vendor/three.2.txt?v=3d2', 'vendor/three.3.txt?v=3d2'];
   var boot = document.getElementById('boot');
   function fail(m) {
     if (boot) boot.innerHTML = 'مش قادر أحمّل اللعبة<br><span style="font-size:14px;color:#cdbdf0">' + (m || '') + '</span>';
   }
   function loadGame() {
     var g = document.createElement('script');
-    g.src = 'game.js';
+    g.src = 'game.js?v=3d2';
     g.onerror = function () { fail('game.js'); };
     document.body.appendChild(g);
   }
