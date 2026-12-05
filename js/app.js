@@ -467,6 +467,15 @@ window.Shalla = (() => {
     setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 300); }, 2200);
   }
 
+  const INVITE_URL = "https://eldoctara-lab.github.io/elshalla/apk.html";
+  window.karkabaInvite = function (roomCode) {
+    let msg = "يا شباب! نزّلت كركبة 🎲 ألعاب سهرة مصرية بموبايل واحد، من غير نت ولا تسجيل. حمّلوها من هنا 👇\n" + INVITE_URL;
+    if (roomCode) msg += "\nوبعدين ادخلوا «غرفة كركبة» واكتبوا كود الغرفة: " + roomCode + " (على نفس الواي فاي)";
+    try { if (window.KarkabaApp && window.KarkabaApp.shareInvite) { window.KarkabaApp.shareInvite(msg); return; } } catch (e) {}
+    try { window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank"); }
+    catch (e) { try { if (navigator.share) navigator.share({ text: msg }); } catch (x) {} }
+  };
+
   function renderHome() {
     app().innerHTML = "";
     const stats = store.get("stats", { plays: 0, last: "" });
@@ -483,6 +492,7 @@ window.Shalla = (() => {
         <p class="hero-stats">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل ولا نت`}</p>
         <div class="hero-ctas">
           <button class="cta-main" data-play>🎲 ابدأوا اللعب</button>
+          <button class="cta-main" data-invite style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff">💚 ادعي صحابك على واتساب</button>
           <a class="cta-apk" href="apk.html">📲 حمّل نسخة أندرويد</a>
         </div>
         <div class="hero-sub">
@@ -548,6 +558,7 @@ window.Shalla = (() => {
         else { await navigator.clipboard.writeText(url); toast("اللينك اتنسخ ✅"); }
       } catch (e) {}
     };
+    home.querySelector("[data-invite]").onclick = () => { tap(); window.karkabaInvite(); };
     home.querySelector("[data-play]").onclick = () => { tap(); home.querySelector(".games-sec").scrollIntoView({ behavior: "smooth" }); };
     home.querySelector("[data-share2]").onclick = home.querySelector("[data-share]").onclick;
     const inst = home.querySelector("[data-install]");
