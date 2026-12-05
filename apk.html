@@ -27,6 +27,7 @@ a.play{color:#c4b5fd;font-weight:800;text-decoration:none}
 </head>
 <body>
 <div class="box">
+  <p class="small" style="margin:0 0 14px;padding:10px;border:1px solid #a78bfa;border-radius:12px;background:rgba(167,139,250,.12)">📱 معاك آيفون؟ التحميل ده للأندرويد بس. <a class="play" href="./">العبوا على المتصفح من غير تحميل ←</a></p>
   <div class="logo">🎲</div>
   <h1>كركبة على أندرويد</h1>
   <p class="tag">كل الألعاب على موبايلك، ومن غير نت بعد أول تحميل.</p>
@@ -48,6 +49,7 @@ a.play{color:#c4b5fd;font-weight:800;text-decoration:none}
   <p class="small"><a class="play" href="./">أو العبوا على المتصفح من غير تحميل ←</a></p>
 </div>
 <script>
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){["chrome","dl"].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display="none";});}
 fetch("https://api.github.com/repos/eldoctara-lab/elshalla/releases/latest").then(r=>r.json()).then(j=>{var m=/(\d+)/.exec(j.tag_name||"");if(m)document.getElementById("ver").textContent=m[1];}).catch(()=>{});
 const URL_APK = "https://eldoctara-lab.github.io/elshalla/Karkaba.apk";
 const URL_SITE = "https://eldoctara-lab.github.io/elshalla/";
