@@ -38,7 +38,7 @@ a.play{color:#c4b5fd;font-weight:800;text-decoration:none}
 
   <div class="card">
     <div class="row"><span>الحجم</span><b>حوالي ٢٤ ميجا</b></div>
-    <div class="row"><span>الإصدار</span><b>30</b></div>
+    <div class="row"><span>الإصدار</span><b id="ver">35</b></div>
     <div class="row"><span>أقل أندرويد</span><b>5.0</b></div>
     <div class="row"><span>محتاج نت؟</span><b>لأ، شغال أوفلاين</b></div>
     <div class="row"><span>صلاحيات</span><b>ولا صلاحية</b></div>
@@ -48,6 +48,7 @@ a.play{color:#c4b5fd;font-weight:800;text-decoration:none}
   <p class="small"><a class="play" href="./">أو العبوا على المتصفح من غير تحميل ←</a></p>
 </div>
 <script>
+fetch("https://api.github.com/repos/eldoctara-lab/elshalla/releases/latest").then(r=>r.json()).then(j=>{var m=/(\d+)/.exec(j.tag_name||"");if(m)document.getElementById("ver").textContent=m[1];}).catch(()=>{});
 const URL_APK = "https://eldoctara-lab.github.io/elshalla/Karkaba.apk";
 const URL_SITE = "https://eldoctara-lab.github.io/elshalla/";
 document.getElementById("share").onclick = async () => {
