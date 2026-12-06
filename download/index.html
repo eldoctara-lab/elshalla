@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كركبة — حمّل التطبيق على أندرويد</title>
+<meta name="description" content="كركبة: ٣٤ لعبة سهرة مصرية على موبايل واحد. حمّل نسخة أندرويد المجانية — من غير تسجيل، من غير صلاحيات، وبتشتغل من غير نت.">
+<meta name="theme-color" content="#0a0912">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/icon.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كركبة">
+<meta property="og:title" content="كركبة — ألعاب سهرة مصرية على أندرويد">
+<meta property="og:description" content="٣٤ لعبة على موبايل واحد: تمثيل، كلام، سرعة، رسم وأسئلة. مجاني، من غير تسجيل، وبيشتغل من غير نت.">
+<meta property="og:image" content="https://eldoctara-lab.github.io/elshalla/download/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كركبة — ألعاب سهرة مصرية على أندرويد">
+<meta name="twitter:description" content="٣٤ لعبة على موبايل واحد. مجاني، من غير تسجيل، وبيشتغل من غير نت.">
+<meta name="twitter:image" content="https://eldoctara-lab.github.io/elshalla/download/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0912;
+  --bg-2:#100d1d;
+  --card:#15122a;
+  --card-2:#1c1834;
+  --line:#2a2447;
+  --ink:#f3eefc;
+  --muted:#b4a9d2;
+  --faint:#8b80a8;
+  --brand:#c4b5fd;
+  --brand-2:#a78bfa;
+  --gold:#fde68a;
+  --shadow:0 14px 30px -18px rgba(0,0,0,.9);
+  --font:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  --pad:clamp(16px,4.5vw,24px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 520px at 82% -8%, rgba(167,139,250,.20), transparent 62%),
+    radial-gradient(700px 420px at 10% 8%, rgba(253,230,138,.07), transparent 60%),
+    linear-gradient(180deg,#0a0912 0%,#0d0b18 55%,#0a0912 100%);
+  background-attachment:fixed;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.page{max-width:880px;margin-inline:auto;padding-inline:var(--pad)}
+
+/* hero */
+.hero{padding-block:36px 12px;text-align:center}
+.app-icon{
+  width:76px;height:76px;border-radius:22px;margin:0 auto 16px;
+  box-shadow:0 16px 34px -14px rgba(167,139,250,.75), 0 0 0 1px rgba(196,181,253,.25);
+}
+.hero h1{font-size:clamp(32px,9vw,46px);line-height:1.25;margin:0 0 10px;font-weight:900;letter-spacing:-.5px;color:#fff}
+.hero p{margin:0 auto 20px;max-width:32ch;color:var(--muted);font-size:15.5px;line-height:1.8}
+.btn{
+  display:block;width:100%;padding:17px 20px;margin:0 0 10px;
+  font-family:inherit;font-size:17.5px;font-weight:800;
+  background:linear-gradient(135deg,#c4b5fd,#a78bfa);
+  color:#160f2b;border:0;border-radius:15px;text-decoration:none;text-align:center;
+  box-shadow:0 14px 28px -14px rgba(167,139,250,.9);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:rgba(255,255,255,.05);color:var(--brand);border:1px solid rgba(196,181,253,.32);box-shadow:none}
+.hint{color:var(--faint);font-size:12.8px;line-height:1.7;margin:8px 0 0}
+.hint b{color:var(--muted);font-weight:700}
+@media (min-width:620px){
+  .hero .btn{max-width:400px;margin-inline:auto}
+}
+
+/* posters */
+.strip{
+  display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding-block:12px 8px;
+}
+.strip::-webkit-scrollbar{display:none}
+.poster{
+  flex:0 0 auto;width:min(230px,66vw);margin:0;display:flex;flex-direction:column;
+  border-radius:20px;overflow:hidden;background:#191430;aspect-ratio:9/16;
+  box-shadow:var(--shadow);border:1px solid rgba(196,181,253,.14);
+}
+.poster figcaption{background:#191430;padding:12px 14px 13px;flex:0 0 auto}
+.poster img{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;object-position:top center}
+.poster .chip{
+  display:inline-block;font-size:10.5px;font-weight:700;color:#f7e6c2;
+  background:rgba(253,230,138,.12);border:1px solid rgba(253,230,138,.28);
+  padding:1px 8px;border-radius:20px;margin-bottom:6px;
+}
+.poster h3{margin:0;font-size:15px;line-height:1.45;font-weight:700;color:#fff}
+.poster p{margin:3px 0 0;font-size:11.8px;color:#9d92bd;line-height:1.5}
+
+/* sections */
+.sec{padding-block:26px;border-block-start:1px solid var(--line);margin-block-start:10px}
+.sec h2{
+  font-weight:800;color:#fff;font-size:19px;line-height:1.5;margin:0 0 16px;
+  display:flex;align-items:center;gap:9px;
+}
+.sec h2::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:1.5px;flex:0 0 auto}
+
+/* data table */
+.table{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border-block-end:1px solid var(--line);font-size:14.5px}
+.row:last-child{border:0}
+.row span{color:var(--muted)}
+.row b{color:#fff;font-weight:700;text-align:end}
+.row b.gold{color:var(--gold)}
+
+/* trust */
+.trust{
+  background:linear-gradient(160deg,#221a44,#171232);
+  border:1px solid rgba(196,181,253,.22);
+  border-radius:20px;padding:20px;margin-block:4px;
+  box-shadow:0 18px 40px -26px rgba(167,139,250,.8);
+}
+.trust h2{color:#fff;margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:9px}
+.trust h2::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:1.5px}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.trust li{display:flex;gap:10px;font-size:14.5px;line-height:1.6}
+.trust li::before{content:"✓";color:var(--gold);font-weight:800;flex:0 0 auto}
+.trust small{display:block;color:var(--faint);font-size:12.8px;margin-top:3px;line-height:1.65}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{
+  counter-increment:s;position:relative;padding:14px 54px 14px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;
+}
+.steps li::before{
+  content:counter(s);position:absolute;inset-inline-start:12px;top:13px;
+  width:28px;height:28px;border-radius:9px;
+  background:linear-gradient(135deg,#c4b5fd,#a78bfa);color:#160f2b;
+  display:grid;place-items:center;font-size:14px;font-weight:800;
+}
+.steps b{display:block;font-size:15px;color:#fff;margin-bottom:1px}
+.steps span{font-size:13.5px;color:var(--muted);line-height:1.65}
+.note{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--card-2);color:var(--muted);font-size:13.3px;line-height:1.75}
+.note b{color:var(--ink)}
+.note a{color:var(--brand)}
+
+/* footer */
+.foot{padding-block:26px 34px;text-align:center;color:var(--faint);font-size:12.8px;border-block-start:1px solid var(--line);margin-block-start:22px}
+.foot .who{color:#fff;font-weight:700;font-size:14.5px;margin-bottom:3px}
+.foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <img class="app-icon" src="assets/icon.png" alt="أيقونة كركبة" width="76" height="76">
+    <h1>كركبة</h1>
+    <p>٣٤ لعبة سهرة مصرية على موبايل واحد. الموبايل بيلف عليكم، والنقط والجولات على الشاشة.</p>
+    <a class="btn" id="install" href="https://github.com/eldoctara-lab/elshalla/releases/latest/download/Karkaba.apk">حمّل نسخة أندرويد</a>
+    <p class="hint"><b>مجاني</b> · ٢٤ ميجا · أندرويد ٥.٠+<br>
+      <span id="count-line">آخر إصدار <b id="ver">٤١</b></span></p>
+  </div>
+
+  <div class="strip" aria-label="صور من التطبيق">
+    <figure class="poster">
+      <figcaption>
+        <span class="chip">كركبة</span>
+        <h3>٣٤ لعبة لكل قعدة</h3>
+        <p>تمثيل، كلام، سرعة، رسم وأسئلة</p>
+      </figcaption>
+      <img src="assets/shot-1.webp" alt="شاشة البداية في كركبة" width="390" height="844">
+    </figure>
+    <figure class="poster">
+      <figcaption>
+        <span class="chip">كركبة</span>
+        <h3>قايمة الألعاب كاملة</h3>
+        <p>مصنّفة على مزاج القعدة</p>
+      </figcaption>
+      <img src="assets/shot-2.webp" alt="قايمة الألعاب في كركبة" width="390" height="844" loading="lazy">
+    </figure>
+    <figure class="poster">
+      <figcaption>
+        <span class="chip">كركبة</span>
+        <h3>اختاروا اللاعبين والجولات</h3>
+        <p>من ٣ لـ ١٢ لاعب، وجولات على مزاجكم</p>
+      </figcaption>
+      <img src="assets/shot-3.webp" alt="شاشة إعداد اللعبة: عدد اللاعبين والجولات" width="390" height="844" loading="lazy">
+    </figure>
+    <figure class="poster">
+      <figcaption>
+        <span class="chip">كركبة</span>
+        <h3>كل لعبة شرحها جواها</h3>
+        <p>مش محتاج تشرح قواعد اللعب لحد</p>
+      </figcaption>
+      <img src="assets/shot-4.webp" alt="شاشة شرح إحدى ألعاب كركبة" width="390" height="844" loading="lazy">
+    </figure>
+  </div>
+
+  <div class="sec">
+    <h2>بيانات التطبيق</h2>
+    <div class="table">
+      <div class="row"><span>الحجم</span><b>حوالي ٢٤ ميجا</b></div>
+      <div class="row"><span>الإصدار</span><b class="gold" id="ver2">٤١</b></div>
+      <div class="row"><span>آخر تحديث</span><b>٥ ديسمبر ٢٠٢٦</b></div>
+      <div class="row"><span>أقل أندرويد</span><b>٥.٠</b></div>
+      <div class="row"><span>محتاج نت؟</span><b>لأ، شغال أوفلاين</b></div>
+      <div class="row"><span>عدد اللاعبين</span><b>٣ إلى ١٢</b></div>
+      <div class="row"><span>الصلاحيات</span><b>ولا صلاحية</b></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="trust">
+      <h2>بكل وضوح</h2>
+      <ul>
+        <li><div>مجاني بالكامل<small>مفيش اشتراك، ومفيش حاجة بتتشرى جوه التطبيق.</small></div></li>
+        <li><div>من غير تسجيل<small>مفيش حساب ولا إيميل. تنزّل وتلعب على طول.</small></div></li>
+        <li><div>بيشتغل من غير نت<small>بعد ما يتثبت، القعدة كلها بتحصل على موبايل واحد من غير إنترنت.</small></div></li>
+        <li><div>مش بيطلب صلاحيات<small>لا كاميرا، ولا ميكروفون، ولا موقع، ولا جهات اتصال.</small></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>خطوات التثبيت</h2>
+    <ol class="steps">
+      <li><b>دوس «حمّل نسخة أندرويد»</b><span>الملف بيتنزّل على تليفونك في أقل من دقيقة.</span></li>
+      <li><b>وافق على «تثبيت من مصدر غير معروف»</b><span>أندرويد بيقول الكلام ده مرة واحدة بس، لأن التطبيق مش من جوجل بلاي. دوس سماح.</span></li>
+      <li><b>افتح كركبة من الشاشة الرئيسية</b><span>هتلاقيها زي أي تطبيق، وبتشتغل من غير نت بعد كده.</span></li>
+    </ol>
+    <p class="note"><b>فاتح من واتساب؟</b> بعض المتصفحات اللي جوه واتساب بتمنع تنزيل الملفات. لو الزرار مش اشتغل، دوس على القائمة فوق واختار «فتح في كروم» وبعدها حمّل من هناك.</p>
+  </div>
+
+  <div class="foot">
+    <div class="who">كركبة</div>
+    <div>تطوير: محمد حمادة</div>
+    <div style="margin-top:6px"><a href="privacy.html">سياسة الخصوصية</a> · <a href="https://eldoctara-lab.github.io/elshalla/">العب على المتصفح من غير تحميل</a></div>
+    <div style="margin-top:10px">كركبة · ٢٠٢٦</div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var strip=document.querySelector('.strip');
+  if(strip){var home=function(){if(strip.scrollLeft!==0)strip.scrollLeft=0;};
+    home();window.addEventListener('load',home);requestAnimationFrame(home);}
+
+  // real download count + latest version, straight from GitHub's own API
+  var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});};
+  fetch('https://api.github.com/repos/eldoctara-lab/elshalla/releases?per_page=100')
+    .then(function(r){return r.json();})
+    .then(function(rel){
+      if(!Array.isArray(rel)||!rel.length)return;
+      var total=0;
+      rel.forEach(function(x){(x.assets||[]).forEach(function(a){
+        if(/\.apk$/i.test(a.name))total+=a.download_count||0;});});
+      var latest=(rel[0].tag_name||'').replace(/[^0-9]/g,'');
+      if(latest){var v=ar(latest);var a1=document.getElementById('ver');var a2=document.getElementById('ver2');
+        if(a1)a1.textContent=v;if(a2)a2.textContent=v;}
+      if(total>0){var line=document.getElementById('count-line');
+        if(line)line.innerHTML='آخر إصدار <b>'+ar(latest||'')+'</b> · '+ar(total)+' تحميل من جيت هاب';}
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>
