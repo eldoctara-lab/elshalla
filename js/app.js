@@ -413,7 +413,7 @@ window.Shalla = (() => {
       const el2 = h(`<div class="scr">${backbar(title)}
         <div class="logo">🛜</div><h2>اللعب المحلي في التطبيق بس</h2>
         <p class="sub">اللعب على أكتر من موبايل بواي فاي أو هوتسبوت (من غير إنترنت) شغال في نسخة الأندرويد بس. على الموقع العب «نفس الموبايل».</p>
-        <a class="btn" href="apk.html" style="text-decoration:none;text-align:center">📲 حمّل نسخة أندرويد</a>
+        <a class="btn" href="download/" style="text-decoration:none;text-align:center">📲 حمّل نسخة أندرويد</a>
         <button class="btn ghost" data-back>رجوع</button></div>`);
       root.appendChild(el2); wireHome(el2); show(root, el2);
       el2.querySelector("[data-back]").onclick = () => { el2.remove(); show(root, el); };
@@ -467,7 +467,7 @@ window.Shalla = (() => {
     setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 300); }, 2200);
   }
 
-  const INVITE_URL = "https://eldoctara-lab.github.io/elshalla/apk.html";
+  const INVITE_URL = "https://eldoctara-lab.github.io/elshalla/download/";
   window.karkabaInvite = function (roomCode) {
     let msg = "يا شباب! نزّلت كركبة 🎲 ألعاب سهرة مصرية بموبايل واحد، من غير نت ولا تسجيل. حمّلوها من هنا 👇\n" + INVITE_URL;
     if (roomCode) msg += "\nوبعدين ادخلوا «غرفة كركبة» واكتبوا كود الغرفة: " + roomCode + " (على نفس الواي فاي)";
@@ -493,7 +493,7 @@ window.Shalla = (() => {
         <div class="hero-ctas">
           <button class="cta-main" data-play>🎲 ابدأوا اللعب</button>
           <button class="cta-main" data-invite style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff">💚 ادعي صحابك على واتساب</button>
-          <a class="cta-apk" href="apk.html">📲 حمّل نسخة أندرويد</a>
+          <a class="cta-apk" href="download/">📲 حمّل نسخة أندرويد</a>
         </div>
         <div class="hero-sub">
           <button class="mini" data-random>🎯 لعبة عشوائية</button>
@@ -518,7 +518,7 @@ window.Shalla = (() => {
       <footer class="foot">
         <div class="foot-brand">🎲 كركبة</div>
         <p>ألعاب سهرة مصرية · من غير تسجيل ولا حساب</p>
-        <div class="foot-links"><button data-share2>📤 ابعت اللينك</button><a href="apk.html">📲 نسخة أندرويد</a></div>
+        <div class="foot-links"><button data-share2>📤 ابعت اللينك</button><a href="download/">📲 نسخة أندرويد</a></div>
         <p class="credit">من تطوير Dr Mohamed Hamada</p>
       </footer>
     </div>`);
