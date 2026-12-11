@@ -63,6 +63,8 @@ jobs:
         id: apk
         run: |
           set -euo pipefail
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
+          export PATH="$BUILD_TOOLS:$PATH"
           version_code=$(aapt dump badging Karkaba.apk | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -n1)
           if [ -z "$version_code" ]; then echo "Could not read APK versionCode" >&2; exit 1; fi
           echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
@@ -81,6 +83,8 @@ jobs:
       - name: Verify published Pages APK matches release asset
         run: |
           set -euo pipefail
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
+          export PATH="$BUILD_TOOLS:$PATH"
           expected_sha="${{ steps.apk.outputs.apk_sha256 }}"
           for attempt in $(seq 1 60); do
             if curl -fLsS -H 'Cache-Control: no-cache' "https://eldoctara-lab.github.io/elshalla/Karkaba.apk?verify=${GITHUB_RUN_ID}-${attempt}" -o pages.apk; then
