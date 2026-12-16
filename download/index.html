@@ -1,7 +1,27 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>(function(s){s.dataset.zone='12444721',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>
+(function(){
+  var scheduled=false, injected=false;
+  function inject(){
+    if(injected)return;
+    injected=true;
+    var s=document.createElement('script');
+    s.dataset.zone='12444721';
+    s.src='https://n6wxm.com/vignette.min.js';
+    s.async=true;
+    document.head.appendChild(s);
+  }
+  function schedule(){
+    if(scheduled)return;
+    scheduled=true;
+    window.setTimeout(inject,4500);
+  }
+  window.addEventListener('load',schedule,{once:true});
+  window.addEventListener('scroll',schedule,{once:true,passive:true});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كركبة — حمّل التطبيق على أندرويد</title>
