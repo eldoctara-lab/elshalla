@@ -59,6 +59,14 @@ window.Shalla = (() => {
     roulette: "حركة", lawha: "أسئلة", ghorfa: "غرفة", bakas: "تخمين", gawabghalat: "سرعة", emoji: "تخمين"
   };
 
+  const CARD_ICONS = {
+    gabein: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 20h5m6 0h5M14 16l5-3m10 0 5 3M13 38c2-6 7-9 11-9s9 3 11 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M15 17c5-5 13-5 18 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+    mafia: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 32 16m-5-6 11-3-3 11M10 38l4-2-2-2-2 4Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 31 13 26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    gawabghalat: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="m16 18 5 4m0-4-5 4m11-4 5 4m0-4-5 4M16 31c4-4 10-5 16-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
+    bakas: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="m30 30 10 10M17 21h8m-4-4v8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`
+  };
+  function cardIcon(g) { return CARD_ICONS[g.id] || g.emoji; }
+
   function h(html) {
     const t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -532,7 +540,7 @@ window.Shalla = (() => {
     games.filter(g => !activeCat || g.cat === activeCat).forEach((g, gi) => {
       const card = h(`<button class="gcard${g.soon ? " soon" : ""}" style="background:${g.bg}">
         ${g.soon ? '<span class="soon-tag">قريبًا</span>' : ""}
-        <div><div class="em">${g.emoji}</div><div class="nm">${g.name}</div></div>
+        <div><div class="em">${cardIcon(g)}</div><div class="nm">${g.name}</div></div>
         <div><div class="pl">👥 ${g.players}</div><div class="tg"><b style="font-weight:700;opacity:.62">إزاي تلعب: </b>${g.tag}</div></div>
       </button>`);
       card.style.setProperty("--i", gi);
