@@ -395,12 +395,17 @@ window.Shalla = (() => {
     if (!el) return;
     el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
   }
+  function floatLabel(text, kind) {
+    const el = h(`<div class="fxlabel ${kind}" aria-hidden="true">${text}</div>`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1250);
+  }
   function rightFX(el) {
-    flash("good"); winSound(); buzz(26); sfx("correct");
+    flash("good"); winSound(); buzz(26); sfx("correct"); floatLabel("صح! ✅ +١", "good");
     if (el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
   }
   function wrongFX(el) {
-    flash("bad"); sfx("wrong"); beep(150, 0.2, "sawtooth"); buzz(110); shake(el);
+    flash("bad"); sfx("wrong"); beep(150, 0.2, "sawtooth"); buzz(110); shake(el); floatLabel("غلط ❌ −١ قلب", "bad");
   }
 
   // ---------- scoreboard ----------
