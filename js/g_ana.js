@@ -35,14 +35,14 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("أنا مين")}
         <div class="center"><span class="pill">الموبايل مع الشلة — مش مع الحزّور 🙈</span></div>
-        <div class="timer-pill" data-t>${t}</div>
+        <div class="timer-pill" data-t>${U.num(t)}</div>
         <div class="card"><div class="hint">${U.pname(p)} هو</div><div class="word">${ch}</div></div>
         <p class="sub">جاوبوا على أسئلته بأيوه أو لأ بس… من غير حركات ولا تلميحات 😇</p>
         <button class="btn good">عرف نفسه! ✅</button>
         <button class="btn danger">استسلم 🏳️</button>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
-      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = t; if (t <= 0) end(false); }, 1000);
+      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = U.num(t); if (t <= 0) end(false); }, 1000);
       function end(knew) {
         if (finished) return; finished = true;
         clearInterval(iv);

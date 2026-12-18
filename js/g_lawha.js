@@ -80,7 +80,7 @@ Shalla.register({
       const pts = stolen ? Math.round(q.p / 2) : q.p;
       const scr = U.h(`<div class="scr">
         ${U.backbar("لوحة التحدي")}
-        <div class="center"><span class="pill">${catName} · ${pts} نقطة${stolen ? " (سرقة)" : ""}</span></div>
+        <div class="center"><span class="pill">${catName} · ${U.pts(pts)}${stolen ? " (سرقة)" : ""}</span></div>
         <h2>${tn(team - 1)}</h2>
         <div class="card"><div class="word" style="font-size:20px">${q.q}</div></div>
         <button class="btn" data-show>اظهروا الجواب 👀</button>
@@ -106,8 +106,8 @@ Shalla.register({
         ${U.backbar("لوحة التحدي")}
         <div class="logo">🏆</div>
         <h2>${a === b ? "تعادل! 🤝" : `${a > b ? tn(0) : tn(1)} كسب!`}</h2>
-        <div class="score-row${a > b ? " winner" : ""}"><span>${tn(0)}</span><span>${a} نقطة</span></div>
-        <div class="score-row${b > a ? " winner" : ""}"><span>${tn(1)}</span><span>${b} نقطة</span></div>
+        <div class="score-row${a > b ? " winner" : ""}"><span>${tn(0)}</span><span>${U.pts(a)}</span></div>
+        <div class="score-row${b > a ? " winner" : ""}"><span>${tn(1)}</span><span>${U.pts(b)}</span></div>
         <button class="btn" style="margin-top:14px">العبوا تاني 🔁</button>
         <button class="btn ghost">🏠 رجوع للشلة</button>
       </div>`);

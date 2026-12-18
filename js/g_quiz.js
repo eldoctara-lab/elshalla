@@ -32,7 +32,7 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("سؤال وجواب")}
         <div class="center"><span class="pill">الدور: ${turnTeam === 1 ? tname() : t2name()}</span></div>
-        <p class="sub">${tname()}: ${scores[0]} نقطة · ${t2name()}: ${scores[1]} نقطة</p>
+        <p class="sub">${tname()}: ${U.pts(scores[0])} · ${t2name()}: ${U.pts(scores[1])}</p>
         <div data-board style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px"></div>
       </div>`);
       const grid = scr.querySelector("[data-board]");
@@ -53,7 +53,7 @@ Shalla.register({
     function question(catName, q, team, stolen) {
       const scr = U.h(`<div class="scr">
         ${U.backbar("سؤال وجواب")}
-        <div class="center"><span class="pill">${catName} · ${stolen ? Math.round(q.p / 2) : q.p} نقطة${stolen ? " (فرصة مسروقة!)" : ""}</span></div>
+        <div class="center"><span class="pill">${catName} · ${U.pts(stolen ? Math.round(q.p / 2) : q.p)}${stolen ? " (فرصة مسروقة!)" : ""}</span></div>
         <h2>${team === 1 ? tname() : t2name()}</h2>
         <div class="card"><div class="word" style="font-size:20px">${q.q}</div></div>
         <button class="btn" data-show>اظهروا الجواب 👀</button>
@@ -93,8 +93,8 @@ Shalla.register({
         ${U.backbar("سؤال وجواب")}
         <div class="logo">🏆</div>
         <h2>${a === b ? "تعادل! 🤝" : `${a > b ? tname() : t2name()} كسب!`}</h2>
-        <div class="score-row${a > b ? " winner" : ""}"><span>${tname()}</span><span>${a} نقطة</span></div>
-        <div class="score-row${b > a ? " winner" : ""}"><span>${t2name()}</span><span>${b} نقطة</span></div>
+        <div class="score-row${a > b ? " winner" : ""}"><span>${tname()}</span><span>${U.pts(a)}</span></div>
+        <div class="score-row${b > a ? " winner" : ""}"><span>${t2name()}</span><span>${U.pts(b)}</span></div>
         <button class="btn" style="margin-top:14px">العبوا تاني 🔁</button>
         <button class="btn ghost">🏠 رجوع للشلة</button>
       </div>`);

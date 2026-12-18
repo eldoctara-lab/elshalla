@@ -29,7 +29,7 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("كلمة وكلمة")}
         <div class="center"><span class="pill">${alive.length} عايشين</span></div>
-        <div class="timer-pill" data-t>${t}</div>
+        <div class="timer-pill" data-t>${U.num(t)}</div>
         <h2>${U.pname(cur)} — كلمة تبدأ بحرف</h2>
         <div class="timer-big">${letter}</div>
         <input class="name-input" data-w placeholder="اكتب الكلمة اللي قلتها" maxlength="20" style="margin:10px 0">
@@ -37,7 +37,7 @@ Shalla.register({
         <button class="btn danger">مش عارف / وقت خلص ❌</button>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
-      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = t; if (t <= 0) fail(); }, 1000);
+      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = U.num(t); if (t <= 0) fail(); }, 1000);
       function norm(ch) { return { "ة": "ه", "ى": "ي", "أ": "ا", "إ": "ا", "آ": "ا", "ؤ": "و", "ئ": "ي" }[ch] || ch; }
       function ok() {
         if (finished) return;

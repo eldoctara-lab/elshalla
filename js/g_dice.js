@@ -46,7 +46,7 @@ Shalla.register({
         <h2>العرض الحالي</h2>
         <div class="card"><div class="word">${claim ? `${claim.count} من الرقم ${FACES[claim.face - 1]}` : "مفيش عرض لسه"}</div>
         <div class="hint">${claim ? "آخر واحد قاله: " + U.pname(claim.by) : "إنت أول واحد يقول عرض"}</div></div>
-        <p class="sub">مرّي الموبايل لـ ${U.pname(p)}</p>
+        <p class="sub">الموبايل مع ${U.pname(p)}</p>
         <button class="btn">أنا ${U.pname(p)} — هلعب دوري 🎲</button>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);

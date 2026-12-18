@@ -40,7 +40,7 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("حكاية من غير كلام")}
         <div class="center"><span class="pill">الكلمة ${wi + 1} من ${WORDS_PER_TURN}</span></div>
-        <div class="timer-pill" data-t>${t}</div>
+        <div class="timer-pill" data-t>${U.num(t)}</div>
         <div class="card"><div class="hint">الممثل بس اللي يشوف 🙈</div><div class="word">${word}</div></div>
         <div style="display:flex;gap:10px">
           <button class="btn good">فريقي خمّنها ✅</button>
@@ -48,7 +48,7 @@ Shalla.register({
         </div>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
-      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = t; if (t <= 0) next(false); }, 1000);
+      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = U.num(t); if (t <= 0) next(false); }, 1000);
       function next(got) {
         if (finished) return; finished = true;
         clearInterval(iv);
@@ -82,8 +82,8 @@ Shalla.register({
         ${U.backbar("حكاية من غير كلام")}
         <div class="logo">🏆</div>
         <h2>${a === b ? "تعادل! 🤝" : `فريق ${a > b ? 1 : 2} كسب!`}</h2>
-        <div class="score-row${a > b ? " winner" : ""}"><span>فريق ١</span><span>${a} نقطة</span></div>
-        <div class="score-row${b > a ? " winner" : ""}"><span>فريق ٢</span><span>${b} نقطة</span></div>
+        <div class="score-row${a > b ? " winner" : ""}"><span>فريق ١</span><span>${U.pts(a)}</span></div>
+        <div class="score-row${b > a ? " winner" : ""}"><span>فريق ٢</span><span>${U.pts(b)}</span></div>
         <button class="btn" style="margin-top:14px">العبوا تاني 🔁</button>
         <button class="btn ghost">🏠 رجوع للشلة</button>
       </div>`);

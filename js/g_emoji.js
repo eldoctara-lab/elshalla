@@ -49,13 +49,13 @@ Shalla.register({
         ${U.backbar("خمّن من الإيموجي")}
         <div class="center"><span class="pill">جولة ${round + 1} من ${total}</span></div>
         <div class="card"><div class="word" style="font-size:52px;line-height:1.4">${r.e}</div></div>
-        <div class="timer-pill" data-t>${secs}</div>
+        <div class="timer-pill" data-t>${U.num(secs)}</div>
         <button class="btn">شوف الإجابة 🔍</button>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
       let t = secs, done = false;
       const tEl = scr.querySelector("[data-t]");
-      const iv = setInterval(() => { t--; if (t <= 0) { clearInterval(iv); show(); return; } tEl.textContent = t; }, 1000);
+      const iv = setInterval(() => { t--; if (t <= 0) { clearInterval(iv); show(); return; } tEl.textContent = U.num(t); }, 1000);
       function show() { if (done) return; done = true; clearInterval(iv); scr.remove(); answer(r); }
       scr.querySelector(".btn").onclick = show;
       U.show(root, scr);

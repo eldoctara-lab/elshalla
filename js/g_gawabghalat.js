@@ -33,11 +33,11 @@ Shalla.register({
       if (timerId) clearInterval(timerId);
       const p = alive[turn];
       const q = nextQ();
-      const el = scr(`<p class="sub">فاضلين ${alive.length}: ${alive.map(i => esc(nm(i))).join(" · ")}</p>
+      const el = scr(`<p class="sub">فاضلين ${U.num(alive.length)}: ${alive.map(i => esc(nm(i))).join(" · ")}</p>
         <div class="logo">🙃</div>
         <h2>${esc(nm(p))}</h2>
         <div class="card"><div class="word" style="font-size:28px">${esc(q)}</div></div>
-        <div style="margin:14px auto 10px;max-width:260px;padding:12px 18px;border-radius:16px;background:linear-gradient(135deg,#7c2d12,#dc2626);color:#fff;font-size:22px;font-weight:900;text-align:center;box-shadow:0 0 22px #ef444477" role="timer" aria-live="off">⏱️ باقي <span data-timer style="font-size:32px">٥</span> ثواني</div>
+        <div class="timer-pill" data-t data-timer role="timer" aria-live="off">٥</div>
         <p class="sub">اقرا السؤال بصوت عالي… واللي بيجاوب لازم يغلط!</p>
         <div style="display:flex;gap:10px"><button class="btn good" data-right>جاوب صح ✅ (يخرج)</button><button class="btn danger" data-wrong>جاوب غلط ❌ (يكمل)</button></div>`);
       let secondsLeft = 5;
@@ -45,7 +45,7 @@ Shalla.register({
       timerId = setInterval(() => {
         if (!el.isConnected) { clearInterval(timerId); timerId = null; return; }
         secondsLeft--;
-        timerLabel.textContent = String(secondsLeft).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]);
+        timerLabel.textContent = U.num(secondsLeft);
         if (secondsLeft <= 0) {
           clearInterval(timerId); timerId = null;
           el.remove(); turn++; ask();
@@ -53,16 +53,19 @@ Shalla.register({
       }, 1000);
       el.querySelector("[data-right]").onclick = () => {
         clearInterval(timerId); timerId = null;
+        U.wrongFX(el);
+        setTimeout(() => {
         el.remove();
         const out = alive.splice(turn, 1)[0];
         const e2 = scr(`<div class="logo">😅</div><h2>${esc(nm(out))} طلع بره!</h2><p class="sub">جاوب صح… ودي غلطة هنا.</p><button class="btn">كمّل</button>`);
         e2.querySelector(".btn").onclick = () => { e2.remove(); ask(); };
+        }, 450);
       };
-      el.querySelector("[data-wrong]").onclick = () => { clearInterval(timerId); timerId = null; el.remove(); turn++; ask(); };
+      el.querySelector("[data-wrong]").onclick = () => { clearInterval(timerId); timerId = null; U.rightFX(el); setTimeout(() => { el.remove(); turn++; ask(); }, 450); };
     }
     function final() {
       const w = alive[0]; wins[w]++;
-      const rows = wins.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).map(([i, v]) => `<div class="score-row${i === w ? " winner" : ""}"><span>${esc(nm(i))}</span><span>${v} فوز</span></div>`).join("");
+      const rows = wins.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).map(([i, v]) => `<div class="score-row${i === w ? " winner" : ""}"><span>${esc(nm(i))}</span><span>${U.num(v)} فوز</span></div>`).join("");
       const el = scr(`<div class="logo">🏆</div><h2>${esc(nm(w))} كسب!</h2><p class="sub">آخر واحد فاضل.</p>${rows}
         <button class="btn" data-a>جولة تانية 🔁</button><button class="btn ghost" data-h>🏠 رجوع للشلة</button>`);
       el.querySelector("[data-a]").onclick = () => { el.remove(); newGame(); };

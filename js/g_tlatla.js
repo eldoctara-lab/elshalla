@@ -35,7 +35,7 @@ Shalla.register({
         <div class="logo">🗣️</div>
         <h2>${prompt}</h2>
         <p class="sub">قولهم بصوت عالي… والكدبة تخليها طبيعية أوي 😏</p>
-        <div class="timer-pill" data-t>${secs}</div>
+        <div class="timer-pill" data-t>${U.num(secs)}</div>
         <button class="btn">خلصت ✅</button>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
@@ -43,7 +43,7 @@ Shalla.register({
       const tEl = scr.querySelector("[data-t]");
       const iv = setInterval(() => {
         t--; if (t <= 0) { clearInterval(iv); go(); return; }
-        tEl.textContent = t;
+        tEl.textContent = U.num(t);
       }, 1000);
       function go() { if (done) return; done = true; clearInterval(iv); scr.remove(); pickLie(p, prompt); }
       scr.querySelector(".btn").onclick = go;
@@ -77,7 +77,7 @@ Shalla.register({
         <div class="center"><span class="pill">دور ${U.pname(v)} في التصويت</span></div>
         <div class="logo">🕵️</div>
         <h2>${U.pname(p)} كدب في أنهي رقم؟</h2>
-        <p class="sub">مرّي الموبايل لـ ${U.pname(v)} واختار</p>
+        <p class="sub">الموبايل مع ${U.pname(v)}… والاختيار ليه</p>
         <button class="btn ghost" data-n="1">١</button>
         <button class="btn ghost" data-n="2">٢</button>
         <button class="btn ghost" data-n="3">٣</button>

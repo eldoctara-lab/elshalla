@@ -74,6 +74,22 @@ window.Shalla = (() => {
   }
   const ARD = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
   function ar(n) { return String(n).replace(/\d/g, d => ARD[+d]); }
+  // أرقام عربية + جمع صح للكلام المصري
+  function pts(n) {
+    n = Math.round(Number(n) || 0);
+    if (n === 0) return "٠ نقط";
+    if (n === 1) return "نقطة واحدة";
+    if (n === 2) return "نقطتين";
+    if (n <= 10) return ar(n) + " نقط";
+    return ar(n) + " نقطة";
+  }
+  function gamesWord(n) {
+    n = Math.round(Number(n) || 0);
+    if (n === 1) return "لعبة واحدة";
+    if (n === 2) return "لعبتين";
+    if (n <= 10) return ar(n) + " ألعاب";
+    return ar(n) + " لعبة";
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) {
@@ -97,6 +113,7 @@ window.Shalla = (() => {
     root.querySelectorAll(".scr").forEach(s => s.classList.remove("on"));
     if (typeof el === "string") el = root.querySelector("#" + el);
     el.classList.add("on");
+    barify(el);
   }
   function backbar(title) {
     return `<div class="backbar">
@@ -196,7 +213,7 @@ window.Shalla = (() => {
       ${backbar(title)}
       <div class="center">${roundLabel ? `<span class="pill">${roundLabel}</span>` : ""}</div>
       <div class="logo">🤫</div>
-      <h2>مرّي الموبايل لـ</h2>
+      <h2>الموبايل مع</h2>
       <h1 class="title" data-who></h1>
       <p class="sub">تأكد إن محدش باصص على الشاشة غيره 👀</p>
       <button class="btn"></button>
@@ -242,7 +259,7 @@ window.Shalla = (() => {
     const passScr = h(`<div class="scr">
       ${backbar(title)}
       <div class="logo">🗳️</div>
-      <h2>يلا نصوّت — مرّي الموبايل لـ</h2>
+      <h2>يلا نصوّت — الموبايل مع</h2>
       <h1 class="title" data-who></h1>
       <button class="btn"></button>
     </div>`);
@@ -321,7 +338,7 @@ window.Shalla = (() => {
       <div class="logo">${emoji}</div>
       <h2>${heading}</h2>
       <p class="sub">${tip}</p>
-      <div class="timer-pill" data-t>${seconds}</div>
+      <div class="timer-pill" data-t>${ar(seconds)}</div>
       <button class="btn">${cta}</button>
     </div>`);
     root.appendChild(scr); wireHome(scr);
@@ -330,11 +347,60 @@ window.Shalla = (() => {
     const iv = setInterval(() => {
       t--;
       if (t <= 0) { clearInterval(iv); finish(); return; }
-      tEl.textContent = t;
+      tEl.textContent = ar(t);
     }, 1000);
     function finish() { clearInterval(iv); scr.remove(); onDone(); }
     scr.querySelector(".btn").onclick = finish;
     show(root, scr);
+  }
+
+  // ---------- شريط الوقت: يحوّل أي عدّاد لشريط عريض وواضح ----------
+  function parseNum(txt) {
+    const s2 = String(txt || "").replace(/[٠-٩]/g, d => String(ARD.indexOf(d))).replace(/[^0-9]/g, "");
+    return s2 ? parseInt(s2, 10) : 0;
+  }
+  function barify(scr) {
+    if (!scr || !scr.querySelectorAll) return;
+    scr.querySelectorAll(".timer-pill").forEach(pill => {
+      if (pill.dataset.barified) return;
+      const total = parseNum(pill.textContent);
+      if (!total) return;
+      pill.dataset.barified = "1";
+      const wrap = document.createElement("div");
+      wrap.className = "tbar";
+      const fill = document.createElement("div");
+      fill.className = "tbar-fill";
+      wrap.appendChild(fill);
+      pill.parentNode.insertBefore(wrap, pill);
+      wrap.appendChild(pill);
+      pill.classList.add("tbar-count");
+      const sync = () => {
+        const v = parseNum(pill.textContent);
+        const r = Math.max(0, Math.min(1, v / total));
+        fill.style.width = (r * 100) + "%";
+        wrap.classList.toggle("low", r <= 0.25);
+      };
+      sync();
+      try { new MutationObserver(sync).observe(pill, { childList: true, characterData: true, subtree: true }); } catch (e) {}
+    });
+  }
+
+  // ---------- رد فعل واضح للصح والغلط ----------
+  function flash(kind) {
+    const el = h(`<div class="fxflash ${kind}" aria-hidden="true"></div>`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 720);
+  }
+  function shake(el) {
+    if (!el) return;
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+  }
+  function rightFX(el) {
+    flash("good"); winSound(); buzz(26); sfx("correct");
+    if (el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  }
+  function wrongFX(el) {
+    flash("bad"); sfx("wrong"); beep(150, 0.2, "sawtooth"); buzz(110); shake(el);
   }
 
   // ---------- scoreboard ----------
@@ -342,7 +408,7 @@ window.Shalla = (() => {
     const order = scores.map((s, i) => i).sort((a, b) => scores[b] - scores[a]);
     return order.map(i => `<div class="score-row${i === winnerIdx ? " winner" : ""}${out.includes(i) ? " out" : ""}">
       <span>${pname(i)}${i === winnerIdx ? ' <span class="badge">👑</span>' : ""}</span>
-      <span>${scores[i]} نقطة</span>
+      <span>${pts(scores[i])}</span>
     </div>`).join("");
   }
 
@@ -497,7 +563,7 @@ window.Shalla = (() => {
         <div class="hero-logo">🎲</div>
         <h1>كركبة</h1>
         <p class="hero-tag">ألعاب سهرة مصرية… موبايل واحد ونس ما يتنساش</p>
-        <p class="hero-stats">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل ولا نت`}</p>
+        <p class="hero-stats">${stats.plays ? `لعبتوا ${gamesWord(stats.plays)} · آخر لعبة: ${esc(stats.last || "")}` : `${gamesWord(games.length)} جاهزة · من غير تسجيل ولا نت`}</p>
         <div class="hero-ctas">
           <button class="cta-main" data-play>🎲 ابدأوا اللعب</button>
           <button class="cta-main" data-invite style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff">💚 ادعي صحابك على واتساب</button>
@@ -512,13 +578,13 @@ window.Shalla = (() => {
       <section class="how">
         <h2>إزاي تلعب؟</h2>
         <div class="steps">
-          <div class="step"><span class="num">١</span><b>اختاروا لعبة</b><p>${games.length} لعبة سهرة: ألغاز وتمثيل وسرعة بديهة وكلام</p></div>
+          <div class="step"><span class="num">١</span><b>اختاروا لعبة</b><p>${ar(games.length)} لعبة سهرة: ألغاز وتمثيل وسرعة بديهة وكلام</p></div>
           <div class="step"><span class="num">٢</span><b>اكتبوا الأسماء</b><p>حددوا عدد اللاعبين… والموبايل يلف عليكم واحد واحد</p></div>
           <div class="step"><span class="num">٣</span><b>العبوا واضحكوا</b><p>نقط وجولات وتحديات… والفايز يتتوّج 👑</p></div>
         </div>
       </section>
       <section class="games-sec">
-        <h2>الألعاب <span class="cnt">${games.length} لعبة</span></h2>
+        <h2>الألعاب <span class="cnt">${ar(games.length)} لعبة</span></h2>
         <div class="cats"></div>
         <div class="games-grid"></div>
       </section>
@@ -592,7 +658,7 @@ window.Shalla = (() => {
     st.plays = (st.plays || 0) + 1; st.last = g.name;
     store.set("stats", st);
     const how = window.ShallaIntro && ShallaIntro.how[g.id];
-    const startNow = () => g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, modeChoice, goHome, settings, secs, packPool, sfx, musicStart, musicStop });
+    const startNow = () => g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, modeChoice, goHome, settings, secs, packPool, sfx, musicStart, musicStop, num: ar, pts, gamesWord, rightFX, wrongFX, flash, tap });
     if (!how) { startNow(); return; }
     const goals = how.map(x => `<li style="margin:8px 0">${x}</li>`).join("");
     const intro = h(`<div class="scr on">
