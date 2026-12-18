@@ -28,7 +28,7 @@ Shalla.register({
       const guesses = [];
       const scr = U.h(`<div class="scr">
         ${U.backbar("الأقرب يكسب")}
-        <div class="center"><span class="pill">سؤال ${round + 1} من ${total}</span></div>
+        <div class="center"><span class="pill">سؤال ${U.num(round + 1)} من ${U.num(total)}</span></div>
         <div class="logo">🎯</div>
         <h2 style="font-size:21px;line-height:1.9">${q.q}</h2>
         <p class="sub">كل واحد يكتب تخمينه… من غير ما حد يبص</p>

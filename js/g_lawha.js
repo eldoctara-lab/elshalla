@@ -37,7 +37,7 @@ Shalla.register({
           if (sel.has(n)) sel.delete(n); else if (sel.size < 6) sel.add(n); else return;
           b.style.outline = sel.has(n) ? "2px solid #22d3ee" : "none";
           b.style.background = sel.has(n) ? "rgba(34,211,238,.18)" : "";
-          scr.querySelector("[data-cnt]").textContent = "اختارتوا " + sel.size + " من ٦";
+          scr.querySelector("[data-cnt]").textContent = "اختارتوا " + U.num(sel.size) + " من ٦";
           go.disabled = sel.size !== 6; go.style.opacity = sel.size === 6 ? 1 : .5;
         };
         g.appendChild(b);

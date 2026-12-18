@@ -383,7 +383,7 @@
           const lines = votes.map((v, i) => v > 0 ? `${U.pname(i)}: ${v}` : null).filter(Boolean).join(" · ");
           const scr = U.h(`<div class="scr">
             ${U.backbar(name)}
-            <div class="center"><span class="pill">السؤال ${round} من ${rounds}</span></div>
+            <div class="center"><span class="pill">السؤال ${U.num(round)} من ${U.num(rounds)}</span></div>
             <img src="assets/cards/c_${id}_${(round % 12) + 1}.jpg" alt="" onerror="this.remove()"
                  style="width:100%;max-height:180px;object-fit:cover;border-radius:18px;margin-bottom:12px;display:block">
             <h1 class="title">${tops.map(U.pname).join(" و ")}</h1>
@@ -506,7 +506,7 @@
           onDone() {
             const scr = U.h(`<div class="scr">
               ${U.backbar("تحدي النظرات")}
-              <div class="center"><span class="pill">جولة ${round} من ${ROUNDS}</span></div>
+              <div class="center"><span class="pill">جولة ${U.num(round)} من ${U.num(ROUNDS)}</span></div>
               <div class="logo">👀</div>
               <h2>${q}</h2>
               <p class="sub">يلا… اللي خرج يقول اسمه بصوت عالي، والباقي يكمل.</p>

@@ -28,7 +28,7 @@ Shalla.register({
       const secs = U.secs(45);
       const scr = U.h(`<div class="scr">
         ${U.backbar("فوازير الشلة")}
-        <div class="center"><span class="pill">فزورة ${round + 1} من ${total}</span></div>
+        <div class="center"><span class="pill">فزورة ${U.num(round + 1)} من ${U.num(total)}</span></div>
         <div class="logo">🧩</div>
         <h2 style="font-size:21px;line-height:1.9">${r.q}</h2>
         <div class="timer-pill" data-t>${U.num(secs)}</div>

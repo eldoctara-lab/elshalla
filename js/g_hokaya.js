@@ -39,7 +39,7 @@ Shalla.register({
       let t = U.secs(45), finished = false;
       const scr = U.h(`<div class="scr">
         ${U.backbar("حكاية من غير كلام")}
-        <div class="center"><span class="pill">الكلمة ${wi + 1} من ${WORDS_PER_TURN}</span></div>
+        <div class="center"><span class="pill">الكلمة ${U.num(wi + 1)} من ${U.num(WORDS_PER_TURN)}</span></div>
         <div class="timer-pill" data-t>${U.num(t)}</div>
         <div class="card"><div class="hint">الممثل بس اللي يشوف 🙈</div><div class="word">${word}</div></div>
         <div style="display:flex;gap:10px">
@@ -68,7 +68,7 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("حكاية من غير كلام")}
         <div class="logo">👏</div>
-        <h2>فريق ${teamOf(turnNo)} جاب ${got} من ${WORDS_PER_TURN}</h2>
+        <h2>فريق ${teamOf(turnNo)} جاب ${U.num(got)} من ${U.num(WORDS_PER_TURN)}</h2>
         <p class="sub">فريق ١: ${teamScores[0]} · فريق ٢: ${teamScores[1]}</p>
         <button class="btn">${last ? "النتيجة 🏁" : "دور الفريق التاني ▶️"}</button>
       </div>`);

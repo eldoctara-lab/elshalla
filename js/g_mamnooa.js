@@ -30,7 +30,7 @@ Shalla.register({
     function pass() {
       const scr = U.h(`<div class="scr">
         ${U.backbar("الكلمة الممنوعة")}
-        <div class="center"><span class="pill">الجولة ${round} من ${totalRounds}</span></div>
+        <div class="center"><span class="pill">الجولة ${U.num(round)} من ${U.num(totalRounds)}</span></div>
         <div class="logo">🤫</div>
         <h2>الموبايل مع</h2>
         <h1 class="title">${U.pname(turn)}</h1>

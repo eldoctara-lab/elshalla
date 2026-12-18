@@ -36,7 +36,7 @@ Shalla.register({
       caught = false;
       U.dealFlow(root, {
         title: "مين برا الموضوع؟", players,
-        roundLabel: `الجولة ${round} من ${ROUNDS}`,
+        roundLabel: `الجولة ${U.num(round)} من ${U.num(ROUNDS)}`,
         makeCard(i) {
           if (i === spyIdx) return {
             secret: true,
@@ -138,7 +138,7 @@ Shalla.register({
       const last = round >= ROUNDS;
       const scr = U.h(`<div class="scr">
         ${U.backbar("مين برا الموضوع؟")}
-        <div class="center"><span class="pill">بعد الجولة ${round} من ${ROUNDS}</span></div>
+        <div class="center"><span class="pill">بعد الجولة ${U.num(round)} من ${U.num(ROUNDS)}</span></div>
         <h2>النتايج 📊</h2>
         <div>${U.scoreRows(scores)}</div>
         <button class="btn">${last ? "النتيجة النهائية 🏁" : "الجولة الجاية ▶️"}</button>

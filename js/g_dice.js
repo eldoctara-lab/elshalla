@@ -44,7 +44,7 @@ Shalla.register({
         ${U.backbar("كذّاب الزهر")}
         <div class="center"><span class="pill">${alive.length} لاعبين · الزهر المرمي: ${alive.length}</span></div>
         <h2>العرض الحالي</h2>
-        <div class="card"><div class="word">${claim ? `${claim.count} من الرقم ${FACES[claim.face - 1]}` : "مفيش عرض لسه"}</div>
+        <div class="card"><div class="word">${claim ? `${U.num(claim.count)} من الرقم ${U.num(FACES[claim.face - 1])}` : "مفيش عرض لسه"}</div>
         <div class="hint">${claim ? "آخر واحد قاله: " + U.pname(claim.by) : "إنت أول واحد يقول عرض"}</div></div>
         <p class="sub">الموبايل مع ${U.pname(p)}</p>
         <button class="btn">أنا ${U.pname(p)} — هلعب دوري 🎲</button>
@@ -58,7 +58,7 @@ Shalla.register({
       const scr = U.h(`<div class="scr">
         ${U.backbar("كذّاب الزهر")}
         <h2>${U.pname(p)}</h2>
-        <p class="sub">العرض الحالي: <b>${claim ? `${claim.count} من ${FACES[claim.face - 1]}` : "—"}</b> · زهرك إنت: <b>${FACES[dice[alive.indexOf(p)] - 1]}</b></p>
+        <p class="sub">العرض الحالي: <b>${claim ? `${U.num(claim.count)} من ${U.num(FACES[claim.face - 1])}` : "—"}</b> · زهرك إنت: <b>${FACES[dice[alive.indexOf(p)] - 1]}</b></p>
         <div class="optrow"><span>العدد:</span><button class="opt" data-cm>−</button><b data-c>${cnt}</b><button class="opt" data-cp>+</button></div>
         <div class="optrow"><span>الرقم:</span><button class="opt" data-fm>−</button><b data-f style="font-size:28px">${FACES[face - 1]}</b><button class="opt" data-fp>+</button></div>
         <button class="btn good">أزوّد العرض 🔼</button>
@@ -99,7 +99,7 @@ Shalla.register({
         <div class="logo">🎲</div>
         <h2>كشف الزهر!</h2>
         <div class="card"><div class="word" style="font-size:18px">${table}</div>
-        <div class="hint">العرض كان: ${claim.count} من ${FACES[claim.face - 1]} — الحقيقة: ${actual}</div></div>
+        <div class="hint">العرض كان: ${U.num(claim.count)} من ${U.num(FACES[claim.face - 1])} — الحقيقة: ${U.num(actual)}</div></div>
         <h2>${bidderWasRight ? `${U.pname(claim.by)} كان صادق!` : `${U.pname(claim.by)} كان بيكذب! 🚨`}</h2>
         <p class="sub">${U.pname(loser)} ${out ? "خسر كل أرواحه… خرج 😵" : `خسر روح 💔 — فاضل له ${lives[loser]}`}</p>
         <button class="btn">${alive.length === 1 ? "النتيجة 🏁" : "جولة جديدة 🎲"}</button>

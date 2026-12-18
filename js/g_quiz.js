@@ -26,8 +26,8 @@ Shalla.register({
       // فريقين: نستخدم أسماء ثابتة لو مدخلتش
       if (!U.names) return;
     }
-    const tname = t => (U.pname(0) !== "لاعب 1" ? `${U.pname(0)} (فريق ١)` : "فريق ١");
-    const t2name = () => (U.pname(1) !== "لاعب 2" ? `${U.pname(1)} (فريق ٢)` : "فريق ٢");
+    const tname = t => (U.pname(0) !== "لاعب ١" ? `${U.pname(0)} (فريق ١)` : "فريق ١");
+    const t2name = () => (U.pname(1) !== "لاعب ٢" ? `${U.pname(1)} (فريق ٢)` : "فريق ٢");
     function boardScreen() {
       const scr = U.h(`<div class="scr">
         ${U.backbar("سؤال وجواب")}
