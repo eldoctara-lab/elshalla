@@ -64,23 +64,19 @@
     </header>
 
     <div class="hero">
-      <button class="act" id="goSend">
+      <button class="act recv" id="goRecv">
         <span class="ring">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 12 20 4l-6 16-3-7-7-1Z"/>
-          </svg>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 9.5 5 5 5-5"/><path d="M5 20h14"/></svg>
+        </span>
+        <b>استلام</b>
+        <small>استلام الملفات من الموبايل</small>
+      </button>
+      <button class="act send" id="goSend">
+        <span class="ring">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-10"/><path d="m7 14.5 5-5 5 5"/><path d="M5 4h14"/></svg>
         </span>
         <b>إرسال</b>
         <small>إرسال الملفات للموبايل</small>
-      </button>
-      <button class="act recv" id="goRecv">
-        <span class="ring">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-          </svg>
-        </span>
-        <b>استقبال</b>
-        <small>استلام الملفات من الموبايل</small>
       </button>
     </div>
 
@@ -89,18 +85,33 @@
       <button class="btn small primary" id="updBtn">نزّلها</button>
     </div>
 
-    <div class="card near" id="connCard">
-      <div class="nearhead">
-        <div class="nh-txt">
-          <b>طريقة الاتصال</b>
-          <small id="nearSub">نفس الواي فاي — من غير نت</small>
-        </div>
-        <span class="wifi-pill">
-          <span class="ok">✓</span><b>واي فاي مباشر</b>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 19h2"/></svg>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M2 19h20"/></svg>
-        </span>
-      </div>
+    <div class="sect" id="waysSect">
+      <div class="secthead"><b>طرق الإرسال</b></div>
+      <ul class="ways" id="waysList">
+        <li class="way" data-way="p2p">
+          <span class="wico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5a14 14 0 0 1 19 0"/><path d="M6 12.2a9 9 0 0 1 12 0"/><path d="M9.5 15.8a4.2 4.2 0 0 1 5 0"/><path d="M12 19.5h.01"/></svg></span>
+          <span class="wtxt"><b>واي فاي مباشر</b><small>من غير راوتر ولا نت</small></span>
+          <span class="wstate" id="wayP2p">—</span>
+        </li>
+        <li class="way on" data-way="lan">
+          <span class="wico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <span class="wtxt"><b>نفس شبكة الواي فاي</b><small>انت واللي جنبك على نفس الشبكة</small></span>
+          <span class="wstate ok" id="wayLan">متاح</span>
+        </li>
+        <li class="way" data-way="hotspot">
+          <span class="wico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 18h.01"/><path d="M4 7a11 11 0 0 0 0 10M20 7a11 11 0 0 1 0 10"/></svg></span>
+          <span class="wtxt"><b>هوت سبوت من التطبيق</b><small>لما مفيش راوتر خالص</small></span>
+          <span class="wstate" id="wayHot">—</span>
+        </li>
+        <li class="way" data-way="qr">
+          <span class="wico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 20h.01M20 14v.01M14 20v.01"/></svg></span>
+          <span class="wtxt"><b>كود QR</b><small>امسح الكود واتوصل على طول</small></span>
+          <span class="wstate ok">متاح</span>
+        </li>
+      </ul>
+      <ul class="nearlist" id="nearbyHome"></ul>
+      <small id="nearSub" class="waysub">نفس الواي فاي — من غير نت</small>
+      <button class="btn ghost" id="findBtn">دوّر على اللي جنبك</button>
       <div class="visrow">
         <div class="vistxt">
           <b>خلّي غيرك يشوفك</b>
@@ -108,13 +119,11 @@
         </div>
         <button class="toggle on" id="visBtn" aria-label="خلّي غيرك يشوفك"><i></i></button>
       </div>
-      <ul class="nearlist" id="nearbyHome"></ul>
-      <button class="btn ghost" id="findBtn">دوّر على اللي جنبك</button>
       <button class="linkbtn wide" id="noRouterBtn">مفيش راوتر؟ شغّل شبكة من التطبيق</button>
     </div>
 
     <div class="sect">
-      <div class="secthead"><b>آخر النقلات</b><button class="linkbtn" id="clearHist">مسح</button></div>
+      <div class="secthead"><b>آخر العمليات</b><span class="sectchev">‹</span><button class="linkbtn hidden" id="clearHist">مسح</button></div>
       <ul class="hist" id="histList"></ul>
     </div>
 
@@ -124,7 +133,7 @@
 
   <section id="send" class="screen">
     <div class="pickersbar">
-      <button class="back" data-go="home" aria-label="رجوع">‹ رجوع</button>
+      <button class="back" data-go="home" aria-label="رجوع">‹</button>
       <h2 id="sendTitle">اختيار الملفات</h2>
       <div class="pickersacts">
         <button class="tb-gear" id="sendSearchBtn" aria-label="بحث">
@@ -145,27 +154,31 @@
     </div>
 
     <div id="stepPick">
-      <div class="mtabs srctabs" id="sendTabs">
-        <button class="mtab" data-sk="image">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
-          <b>الصور</b>
-        </button>
-        <button class="mtab" data-sk="video">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>
-          <b>الفيديوهات</b>
-        </button>
-        <button class="mtab" data-sk="apps">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-          <b>التطبيقات</b>
-        </button>
-        <button class="mtab" data-sk="audio">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
-          <b>الموسيقى</b>
-        </button>
-        <button class="mtab" data-sk="all">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
-          <b>كل الملفات</b>
-        </button>
+      <div class="skbox">
+        <button class="sknav" id="skA" aria-label="اللي بعده">‹</button>
+        <div class="mtabs srctabs" id="sendTabs">
+          <button class="mtab" data-sk="image">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+            <b>الصور</b>
+          </button>
+          <button class="mtab" data-sk="video">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            <b>الفيديوهات</b>
+          </button>
+          <button class="mtab" data-sk="apps">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            <b>التطبيقات</b>
+          </button>
+          <button class="mtab" data-sk="audio">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+            <b>الموسيقى</b>
+          </button>
+          <button class="mtab on" data-sk="all">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+            <b>كل الملفات</b>
+          </button>
+        </div>
+        <button class="sknav" id="skB" aria-label="اللي قبله">›</button>
       </div>
       <div class="placebar" id="placeBar">
         <span class="place">
@@ -175,28 +188,22 @@
         <span class="pcount" id="placeCount">—</span>
       </div>
       <ul class="files appslist" id="sendGrid"></ul>
-      <div class="pickbar hidden" id="sendPickBar">
-        <span id="sendPickCount">—</span>
-        <button class="btn primary small2" id="sendAdd">ضيف المختار للقايمة</button>
-      </div>
-      <p class="pickempty" id="pickEmpty">لسه ماختارتش حاجة — دوس على أي فئة فوق وهات اللي عايزه</p>
-      <ul class="files" id="hostFiles"></ul>
+      <ul class="files hidden" id="hostFiles"></ul>
       <div class="pickmore">
         <button class="btn ghost small2" id="pick">+ من كل الملفات</button>
         <button class="btn ghost small2" id="pickFolder">+ مجلد</button>
         <button class="btn ghost small2" id="clipBtn">+ نص من الحافظة</button>
-        <button class="btn ghost small2" id="pickApps">+ تطبيقات</button>
       </div>
     </div>
 
     <div id="stepDevice" class="hidden">
-      <div class="radar">
-        <span class="rring"></span><span class="rring"></span><span class="rring"></span>
-        <span class="rcore">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19.5a7.5 7.5 0 0 1 11 0"/></svg>
-        </span>
+      <div class="flowhero">
+        <div class="flowring"><span class="fring"></span><span class="fring d2"></span>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><circle cx="12" cy="10" r="3.2"/><path d="M6.5 19.5a7.5 7.5 0 0 1 11 0"/></svg>
+        </div>
+        <b>بيدور على أجهزة جنبك</b>
+        <small id="radarHint">سيب الشاشة مفتوحة — لازم تكونوا على نفس الواي فاي</small>
       </div>
-      <p class="radarhint" id="radarHint">بندوّر على الأجهزة اللي جنبك…</p>
       <ul class="nearlist devcards" id="deviceCards"></ul>
       <button class="btn primary hidden" id="sendAllBtn">ابعت للكل</button>
       <ul class="devprog" id="devProgress"></ul>
@@ -237,6 +244,43 @@
       </div>
     </div>
 
+    <div id="stepConnect" class="hidden">
+      <div class="flowhero">
+        <div class="flowring"><span class="fspin"></span>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5a4.5 4.5 0 0 1 0 11"/><path d="M14.5 6.5a4.5 4.5 0 0 1 0 11"/></svg>
+        </div>
+        <b>بيتصل بـ <span id="connName">الجهاز</span></b>
+        <small>ثانية واحدة…</small>
+      </div>
+    </div>
+
+    <div id="stepSending" class="hidden">
+      <div class="flowhero">
+        <div class="flowring ok2">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-9"/><path d="m7 14.5 5-5 5 5"/><path d="M5 4h14"/></svg>
+        </div>
+        <b id="sdName">الجهاز</b>
+        <small id="sdSub">—</small>
+      </div>
+      <div class="progwrap">
+        <div class="progbar"><i id="sdBar"></i></div>
+        <span class="progpct" id="sdPct">0%</span>
+      </div>
+      <div class="progmeta"><span id="sdSpeed">—</span><span id="sdNow">—</span></div>
+      <button class="btn ghost" id="sdCancel">إلغاء</button>
+    </div>
+
+    <div id="stepDone" class="hidden">
+      <div class="flowhero">
+        <div class="flowring ok">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 5 5L20 7"/></svg>
+        </div>
+        <b>تم الإرسال</b>
+        <small id="doneSub">—</small>
+      </div>
+      <button class="btn primary" id="doneBtn">تمم</button>
+    </div>
+
     <div id="qBox" class="qbox hidden">
       <div class="qhead"><b>الطابور</b><span id="qCount">—</span></div>
       <div class="bar big"><i id="qBar" style="width:0%"></i></div>
@@ -246,11 +290,8 @@
     <ul class="files" id="upList"></ul>
 
     <div class="sendbar" id="sendBar">
-      <div class="sbinfo">
-        <span class="sbcount" id="sbCount">0</span>
-        <small id="sbHint">مختار</small>
-      </div>
-      <button class="btn primary" id="sbNext">اختار الجهاز</button>
+      <span class="sbcount" id="sbCount">0</span>
+      <button class="btn primary" id="sbNext" disabled>إرسال</button>
     </div>
   </section>
 
@@ -284,27 +325,21 @@
   </section>
 
   <section id="recv" class="screen">
-    <button class="back" data-go="home">‹ رجوع</button>
-
-    <div id="offerCard" class="card offer hidden">
-      <div class="ofhead"><b id="ofFrom">—</b><span class="ofdot"></span></div>
-      <div class="ofbody">عايز يبعتلك <b id="ofCount">—</b> · <span id="ofSize">—</span></div>
-      <div class="ofnames" id="ofNames"></div>
-      <div class="ofacts">
-        <button class="btn primary small2" id="ofAccept">استلام</button>
-        <button class="btn ghost small2" id="ofReject">رفض</button>
-      </div>
+    <div class="pickersbar">
+      <button class="back" data-go="home" aria-label="رجوع">‹</button>
+      <h2>استلام</h2>
     </div>
 
-    <div class="waithero">
-      <div class="wh-ring">
-        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+    <div id="recvWait">
+      <div class="flowhero">
+        <div class="flowring">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 9.5 5 5 5-5"/><path d="M5 20h14"/></svg>
+        </div>
+        <b>مستني حد يبعتلك</b>
+        <small id="waitSub">سيب الشاشة دي مفتوحة، وصاحبك يدوّر عليك أو يمسح الكود</small>
       </div>
-      <b>في انتظار الاتصال…</b>
-      <small id="waitSub">سيب الشاشة دي مفتوحة، وصاحبك يدوّر عليك أو يمسح الكود</small>
-    </div>
 
-    <div class="card near" id="myCodeCard">
+      <div class="card near" id="myCodeCard">
       <div class="qrwrap big" id="myQr"></div>
       <div class="devchip"><span class="dot"></span><b id="myDevName">—</b></div>
       <div class="codebox"><span>الكود</span><b id="myPin">—</b></div>
@@ -315,26 +350,15 @@
       </div>
     </div>
 
-    <div id="scanBox">
+      <button class="advtoggle" id="recvTools">طرق تانية: مسح كود أو شبكة من التطبيق</button>
+      <div id="recvToolsBody" class="hidden">
+        <div id="scanBox">
       <button class="btn primary" id="scanBtn">امسح كود اللي بيبعت</button>
       <div class="or">أو</div>
       <input id="codeInput" class="input" placeholder="اكتب الكود اللي عند صاحبك" autocomplete="off" spellcheck="false">
       <button class="btn ghost" id="connectBtn">اتوصل</button>
     </div>
-
-    <div id="receipt" class="receipt hidden"></div>
-
-    <div id="remoteBox" class="hidden">
-      <div class="devrow">
-        <span class="dot"></span>
-        <div>متوصل بـ <b id="devName">—</b></div>
-      </div>
-      <ul class="files" id="remoteFiles"></ul>
-      <button class="btn primary" id="dlAll">نزّل الكل</button>
-      <p class="hint" id="recvHint">الملفات بتتحفظ في التنزيلات ← Wassalha</p>
-    </div>
-
-    <div class="card near" id="partyCard">
+        <div class="card near" id="partyCard">
       <div class="nearhead">
         <div class="nh-txt">
           <b>وضع الشلة</b>
@@ -344,7 +368,7 @@
       </div>
       <ul class="nearlist" id="partyList"></ul>
     </div>
-    <div class="card near" id="hsCard">
+        <div class="card near" id="hsCard">
       <div class="nearhead">
         <div class="nh-txt">
           <b>شبكة من التطبيق</b>
@@ -356,7 +380,56 @@
       </div>
       <p class="hint" id="hsHint">الشبكة دي بتشتغل من غير نت ومن غير راوتر. لو جهازك مش بيدعمها، استخدم واي فاي عادي.</p>
     </div>
+      </div>
+    </div>
 
+    <div id="offerCard" class="card offer hidden">
+      <div class="ofhead"><b id="ofFrom">—</b><span class="ofdot"></span></div>
+      <div class="ofbody">عايز يبعتلك <b id="ofCount">—</b> · <span id="ofSize">—</span></div>
+      <div class="ofnames" id="ofNames"></div>
+      <div class="ofacts">
+        <button class="btn primary small2" id="ofAccept">استلام</button>
+        <button class="btn ghost small2" id="ofReject">رفض</button>
+      </div>
+    </div>
+
+    <div id="recvRun" class="hidden">
+      <div class="flowhero">
+        <div class="flowring ok2">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 9.5 5 5 5-5"/><path d="M5 20h14"/></svg>
+        </div>
+        <b id="rvName">بيستقبل…</b>
+        <small id="rvSub">—</small>
+      </div>
+      <div class="progwrap">
+        <div class="progbar"><i id="rvBar"></i></div>
+        <span class="progpct" id="rvPct">0%</span>
+      </div>
+      <div class="progmeta"><span id="rvSpeed">—</span><span id="rvNow">—</span></div>
+      <button class="btn ghost" id="rvCancel">إلغاء</button>
+    </div>
+
+    <div id="recvDone" class="hidden">
+      <div class="flowhero">
+        <div class="flowring ok">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 5 5L20 7"/></svg>
+        </div>
+        <b>تم الاستلام</b>
+        <small id="rvDoneSub">—</small>
+      </div>
+      <button class="btn primary" id="rvDoneBtn">تمم</button>
+    </div>
+
+    <div id="receipt" class="receipt hidden"></div>
+    <div id="remoteBox" class="hidden">
+      <div class="devrow">
+        <span class="dot"></span>
+        <div>متوصل بـ <b id="devName">—</b></div>
+      </div>
+      <ul class="files" id="remoteFiles"></ul>
+      <button class="btn primary" id="dlAll">نزّل الكل</button>
+      <p class="hint" id="recvHint">الملفات بتتحفظ في التنزيلات ← Wassalha</p>
+    </div>
     <div class="camwrap hidden" id="camWrap">
       <video id="cam" playsinline muted></video>
       <div class="camframe"></div>
