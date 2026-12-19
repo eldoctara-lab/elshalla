@@ -1,15 +1,15 @@
 {
-"versionCode": 69,
-"versionName": "6.1.2",
-"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.2/wassalha/Wassalha.apk",
-"md5": "8ea54023f3686a4cd1efba4356ff3bf7",
-"size": 9237898,
-"notes": "6.1.2: شاشة الإرسال بترتيب ShareMax — تبويبات (الصور · الفيديوهات · الموسيقى · التطبيقات · كل الملفات) · شريط المكان وعدد الملفات · شبكة 3 أعمدة بصور مصغّرة والحجم تحت كل ملف · تبويب «كل الملفات» بيعرض كل الأنواع مع بعض",
-"mirrors": [
-"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.2/wassalha/Wassalha.apk",
-"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.2/Wassalha.apk",
-"https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
-],
-"winVersion": "6.1.1",
-"winUrl": "https://github.com/eldoctara-lab/elshalla/releases/tag/wassalha-win-6.1.1"
+ "versionCode": 71,
+ "versionName": "6.1.3",
+ "apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.3/wassalha/Wassalha.apk",
+ "md5": "d30bd0479accfe0f8468dc2fcf3acd2f",
+ "size": 9246090,
+ "notes": "6.1.3: واجهة زي ShareMax — الرئيسية في شاشة واحدة (كروت استلام/إرسال + طرق الإرسال كصف أفقي + آخر العمليات) · شبكة موحّدة بكل الأنواع بمصغّرات حقيقية وحجم لاتيني · أنيميشن طيران المصغّر للشريط · مسار كامل للبحث والإرسال والاستلام",
+ "mirrors": [
+  "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.3/wassalha/Wassalha.apk",
+  "https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.3/Wassalha.apk",
+  "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
+ ],
+ "winVersion": "6.1.1",
+ "winUrl": "https://github.com/eldoctara-lab/elshalla/releases/tag/wassalha-win-6.1.1"
 }
