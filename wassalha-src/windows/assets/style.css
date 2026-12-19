@@ -936,3 +936,27 @@ h1,h2,h3,.brand h1,.prevhead b,.lockbox b{font-family:'KufiAr','Cairo',system-ui
 #catRow .cnt{color:var(--muted);font-size:10.5px;line-height:1.2;min-height:12px}
 #catRow .cat.on{border-color:var(--acc);background:rgba(45,212,150,.14)}
 body.light #catRow .cat.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
+
+/* ===== شاشة الإرسال: تبويبات بأيقونة واسم + شريط المكان ===== */
+#sendTabs.srctabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:0 0 6px;margin:0 0 8px}
+#sendTabs.srctabs::-webkit-scrollbar{display:none}
+#sendTabs.srctabs .mtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:9px 2px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--muted);
+  font-size:11px;line-height:1.1}
+#sendTabs.srctabs .mtab svg{color:inherit}
+#sendTabs.srctabs .mtab b{font-size:11px;font-weight:600;white-space:nowrap}
+#sendTabs.srctabs .mtab.on{background:rgba(45,212,150,.14);border-color:var(--acc);color:var(--ink)}
+#sendTabs.srctabs .mtab.on svg{color:var(--acc)}
+body.light #sendTabs.srctabs .mtab.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
+body.light #sendTabs.srctabs .mtab.on svg{color:#2b8cf0}
+.placebar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:12.5px}
+.placebar .place{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placebar .pcount{color:var(--acc);font-weight:700;font-size:13px}
+/* الشبكة: صورة مصغّرة والحجم تحتها، من غير اسم الملف */
+#sendGrid .mname{display:none}
+#sendGrid .mcard small{display:block;color:var(--muted);font-size:10.5px;padding:5px 0 6px;text-align:center}
+#sendGrid .mcard{background:var(--card);border:2px solid transparent}
+
+/* الشريط التحتاني ثابت — نسيب مساحة تحته عشان آخر صف في الشبكة يبان */
+#stepPick{padding-bottom:132px}

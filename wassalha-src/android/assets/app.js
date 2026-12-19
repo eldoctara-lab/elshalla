@@ -84,8 +84,7 @@
     if (id === 'send') {
       sendStep(1);
       try { paintMediaCounts(); } catch (e) { }   // الأرقام من غير ما يدوس حاجة
-      var onCat = document.querySelector('#catRow .cat.on') || document.querySelector('#catRow .cat[data-pick="image"]');
-      if (onCat && !mState.grid) { markCat(onCat.getAttribute('data-pick')); }
+      if (!document.querySelector('#sendTabs .mtab.on')) markCat('image');
     }
   }
 
@@ -97,7 +96,7 @@
     if (p2) p2.classList.toggle('hidden', n !== 2);
     if (bar) bar.classList.toggle('hidden', n !== 1);
     var t = $('#sendTitle'), sub = $('#sendSub');
-    if (t) t.textContent = n === 1 ? 'ابعت ملفات' : (n === 2 ? 'اختار الجهاز' : 'بنبعت…');
+    if (t) t.textContent = n === 1 ? 'اختيار الملفات' : (n === 2 ? 'اختار الجهاز' : 'بنبعت…');
     if (sub) sub.textContent = n === 1 ? 'اختار الملفات اللي عايز تبعتها'
       : (n === 2 ? 'دوس على الجهاز اللي هيستقبل' : 'سيب الشاشة مفتوحة لحد ما يخلص');
     var pbtn = $('#pauseBtn');
@@ -119,10 +118,21 @@
     var list = st.hostFiles || [];
     var n = list.length, tot = 0;
     for (var i = 0; i < n; i++) tot += Number(list[i].size) || 0;
+    // المختار من الشبكة لسه مااتضافش للقايمة — بنحسبه في العدّاد برضه
+    var picked = (mState.order || []).length;
+    if (picked) {
+      n += picked;
+      mState.items.forEach(function (m) { if (mState.sel[m.id]) tot += Number(m.size) || 0; });
+    }
     var c = $('#sbCount'), h = $('#sbHint'), b = $('#sbNext'), pe = $('#pickEmpty');
-    if (c) c.textContent = n ? arCount(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') + ' · ' + fmt(tot) : 'مفيش ملفات';
-    if (h) h.textContent = n ? 'جاهز — دوس واختار الجهاز' : 'اختار من الفئات اللي فوق';
-    if (b) { if (n) b.removeAttribute('disabled'); else b.setAttribute('disabled', 'disabled'); }
+    if (c) c.textContent = String(n);
+    if (h) h.textContent = n ? fmt(tot) : 'مختار';
+    if (b) {
+      b.textContent = 'إرسال';
+      if (n) b.removeAttribute('disabled'); else b.setAttribute('disabled', 'disabled');
+    }
+    var bar = $('#sendBar');
+    if (bar) bar.classList.toggle('has', n > 0);
     if (pe) pe.classList.toggle('hidden', n > 0);
   }
 
@@ -1434,16 +1444,21 @@
       return;
     }
     paintBar();
+    paintPlaceBar();
     var html = '';
     if (mState.partial) {
       html += '<li class="needbox" style="grid-column:1/-1"><b>بتشوف جزء من ' + mediaNoun(mState.kind) + ' بس</b>' +
         '<small>الموبايل سامح لناولني باللي اخترته انت. دوس تحت عشان تشوف الكل.</small>' +
         '<button class="btn ghost small2" id="mediaAllPerm">سمّح بكل ' + mediaNoun(mState.kind) + '</button></li>';
     }
-    html += mState.items.map(function (m, i) {
+    var q = (document.getElementById('sendSearch') || {}).value || '';
+    q = String(q).trim().toLowerCase();
+    var src = mState.items;
+    if (q) src = src.filter(function (m) { return String(m.name || '').toLowerCase().indexOf(q) >= 0; });
+    html += src.map(function (m, i) {
       var on = !!mState.sel[m.id];
       var sel = on ? ' sel' : '';
-      var num = on ? '<span class="picknum">' + (mState.order.indexOf(m.id) + 1) + '</span>' : '';
+      var num = on ? '<span class="picknum">✓</span>' : '';
       var pic = '<span class="mthumb"><img loading="lazy" src="' + thumbUrl(m.id, m.kind) +
         '" alt="" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\');this.parentNode.setAttribute(\'data-k\',\'' + esc(m.kind) + '\')"></span>' + num;
       return '<li class="mcard' + sel + '" data-mid="' + m.id + '">' + pic +
@@ -1463,7 +1478,22 @@
   }
 
   // قراءة MediaStore على خيط خلفي: الشاشة بتفضل سلسة مهما كان عدد الصور
+  // تبويب «كل الملفات»: بنجيب أول صفحة من كل نوع وندمجهم بالتاريخ
+  var allBuf = null;
+  function loadAllMedia() {
+    mState.items = []; mState.sel = {}; mState.order = []; mState.off = 0;
+    mState.more = false; mState.need = ''; mState.loading = true;
+    allBuf = { image: [], video: [], audio: [] };
+    mState.allLeft = 3;
+    renderMedia();
+    if (!N || !N.mediaPageAsync) { mState.loading = false; renderMedia(); return; }
+    ['image', 'video', 'audio'].forEach(function (k) {
+      try { N.mediaPageAsync(k, 0, 40); } catch (e) { mState.allLeft--; }
+    });
+  }
+
   function loadMediaPage(more) {
+    if (mState.kind === 'all' && !more) { loadAllMedia(); return; }
     if (!N || (!N.mediaPageAsync && !N.mediaPage)) { mState.need = ''; mState.items = []; renderMedia(); return; }
     if (mState.loading) return;
     mState.loading = true;
@@ -1480,7 +1510,26 @@
     }, 20);
   }
   window.onMediaPage = function (kind, off, obj) {
+    if (mState.kind === 'all') {
+      var o2 = obj;
+      if (typeof o2 === 'string') { try { o2 = JSON.parse(o2); } catch (e) { o2 = {}; } }
+      o2 = o2 || {};
+      if (!allBuf) allBuf = { image: [], video: [], audio: [] };
+      if (kind && allBuf[kind]) allBuf[kind] = o2.items || [];
+      mState.allLeft = (typeof mState.allLeft === 'number' ? mState.allLeft : 1) - 1;
+      if (mState.allLeft > 0) return;
+      var merged = [].concat(allBuf.image || [], allBuf.video || [], allBuf.audio || []);
+      merged.sort(function (a, b) { return (Number(b.date) || 0) - (Number(a.date) || 0); });
+      mState.items = merged;
+      mState.loading = false;
+      mState.partial = false;
+      mState.need = '';
+      renderMedia();
+      return;
+    }
     if (kind && kind !== mState.kind) { mState.loading = false; return; }
+    // رد قديم من تبويب اتغيّر: لو الـoffset مش اللي مستنيينه منضيفهوش (كان بيكرر الملفات)
+    if (typeof off === 'number' && off !== mState.off) { return; }
     if (typeof obj === 'string') { try { obj = JSON.parse(obj); } catch (e) { obj = {}; } }
     obj = obj || {};
     if (obj.need) { mState.need = obj.need; mState.loading = false; renderMedia(); return; }
@@ -1517,8 +1566,7 @@
     Array.prototype.forEach.call(cards, function (c) {
       var b = c.querySelector('.picknum');
       if (!b) return;
-      var k = mState.order.indexOf(c.getAttribute('data-mid'));
-      b.textContent = k + 1;
+      b.textContent = '✓';
     });
   }
 
@@ -1542,10 +1590,11 @@
         card.classList.add('sel');
         var b = card.querySelector('.picknum');
         if (!b) { b = document.createElement('span'); b.className = 'picknum'; card.appendChild(b); }
-        b.textContent = mState.order.length;
+        b.textContent = '✓';
       }
     }
     renumber();
+    try { updateSendBar(); } catch (e) { }
     paintBar();
   }
 
@@ -1566,18 +1615,29 @@
     loadMediaPage(false);
   }
 
-  // الأرقام بتتحط تحت اسم كل زر في صف الفئات الكبير
+  // شريط المكان: اسم المكان اللي بنتصفح فيه + عدد الملفات في التصنيف المختار
+  var mediaCountsCache = { image: -1, video: -1, audio: -1 };
   function paintMediaCounts() {
-    if (!N || !N.mediaCounts) return;
-    var c;
-    try { c = JSON.parse(N.mediaCounts() || '{}'); } catch (e) { return; }
-    var map = { image: c.image, video: c.video, audio: c.audio };
-    document.querySelectorAll('#catRow .cnt').forEach(function (el) {
-      var k = el.getAttribute('data-cnt');
-      if (!k) { el.textContent = ''; return; }
-      var n = map[k];
-      el.textContent = (typeof n === 'number' && n >= 0) ? String(n) : '';
-    });
+    if (N && N.mediaCounts) {
+      try {
+        var c = JSON.parse(N.mediaCounts() || '{}');
+        mediaCountsCache = { image: c.image, video: c.video, audio: c.audio };
+      } catch (e) { }
+    }
+    paintPlaceBar();
+  }
+  function paintPlaceBar() {
+    var nm = document.getElementById('placeName'), ct = document.getElementById('placeCount');
+    if (!nm || !ct) return;
+    var k = mState.kind || 'image';
+    nm.textContent = (k === 'apps') ? 'التطبيقات المثبتة' : 'وحدة التخزين الداخلية';
+    var n = -1;
+    if (k === 'apps') n = (st.apps && st.apps.length) ? st.apps.length : -1;
+    else if (k === 'all') {
+      var a = mediaCountsCache.image, b = mediaCountsCache.video, d = mediaCountsCache.audio;
+      n = (a >= 0 || b >= 0 || d >= 0) ? (Math.max(a, 0) + Math.max(b, 0) + Math.max(d, 0)) : -1;
+    } else n = mediaCountsCache[k];
+    ct.textContent = (typeof n === 'number' && n >= 0) ? String(n) : '—';
   }
 
   // شاشة الإرسال بقت تابات: المحتوى بيظهر على طول من غير ما تدخل كل قسم
@@ -1748,7 +1808,10 @@
     var el = $('#histList'); if (!el) return;
     var l = hRead();
     if (!l.length) {
-      el.innerHTML = '<li class="empty">لسه مفيش نقل — أول ملف تبعته أو تستقبله هيظهر هنا</li>';
+      // حالة فاضية بأيقونة ساعة زي شاشة العمليات في ShareMax
+      el.innerHTML = '<li class="empty"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" ' +
+        'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>' +
+        '<span>مفيش عمليات سابقة — أول ملف تبعته أو تستقبله هيظهر هنا</span></li>';
       return;
     }
     el.innerHTML = l.slice(0, 5).map(function (h) {
@@ -2155,6 +2218,17 @@
   if (cc) cc.addEventListener('click', function () { stopScan(); });
   var sbn = $('#sbNext');
   if (sbn) sbn.addEventListener('click', function () {
+    var picked = (mState.order || []).length;
+    if (picked && N && N.addMedia) {
+      var pick = mState.items.filter(function (m) { return mState.sel[m.id]; });
+      if (pick.length) {
+        try { N.addMedia(JSON.stringify(pick)); } catch (e) { }
+        mState.sel = {}; mState.order = [];
+        renderMedia(); paintBar();
+        setTimeout(function () { updateSendBar(); sendStep(2); }, 60);
+        return;
+      }
+    }
     if (!st.hostFiles || !st.hostFiles.length) { toast('اختار ملف واحد على الأقل الأول'); return; }
     sendStep(2);
   });
@@ -2175,20 +2249,38 @@
     if (N && N.shareApp) { try { N.shareApp(); return; } catch (e) { } }
     copyWhat(link, 'لينك');
   });
-  // صف واحد: الأزرار الكبيرة هي اللي بتفلتر الشبكة، و«تطبيقات» بيفتح قايمة التطبيقات
-  var crow = $('#catRow');
+  // بحث وتبديل عرض في شاشة اختيار الملفات
+  var ssb = $('#sendSearchBtn'), sw = $('#sendSearchWrap'), si = $('#sendSearch'), svb = $('#sendViewBtn');
+  if (ssb) ssb.addEventListener('click', function () {
+    if (!sw) return;
+    var open = !sw.classList.toggle('hidden');
+    if (open && si) { try { si.focus(); } catch (e) { } }
+    else if (si) si.value = '';
+    renderMedia();
+  });
+  if (si) si.addEventListener('input', function () { renderMedia(); });
+  if (svb) svb.addEventListener('click', function () {
+    var g = document.getElementById('sendGrid');
+    if (!g) return;
+    var list = g.classList.toggle('listview');
+    svb.classList.toggle('on', list);
+    renderMedia();
+  });
+
+  // تبويبات شاشة الإرسال: الصور · الفيديوهات · التطبيقات · الموسيقى · كل الملفات
+  var crow = $('#sendTabs');
   if (crow) crow.addEventListener('click', function (ev) {
-    var b = ev.target.closest ? ev.target.closest('.cat') : null;
-    if (!b || b.id) return;
-    var k = b.getAttribute('data-pick');
+    var b = ev.target.closest ? ev.target.closest('.mtab') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-sk');
     if (!k) return;
-    if (k === 'apps') { openApps(); return; }
+    if (k === 'apps') { markCat('apps'); openApps(); return; }
     markCat(k);
     sendTab(k);
   });
   function markCat(kind) {
-    document.querySelectorAll('#catRow .cat').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-pick') === kind);
+    document.querySelectorAll('#sendTabs .mtab').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-sk') === kind);
     });
   }
   if (!isDesk()) {

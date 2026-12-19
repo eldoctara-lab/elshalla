@@ -71,7 +71,7 @@
           </svg>
         </span>
         <b>إرسال</b>
-        <small>ابعت ملفات</small>
+        <small>إرسال الملفات للموبايل</small>
       </button>
       <button class="act recv" id="goRecv">
         <span class="ring">
@@ -80,7 +80,7 @@
           </svg>
         </span>
         <b>استقبال</b>
-        <small>هات ملفات</small>
+        <small>استلام الملفات من الموبايل</small>
       </button>
     </div>
 
@@ -95,6 +95,11 @@
           <b>طريقة الاتصال</b>
           <small id="nearSub">نفس الواي فاي — من غير نت</small>
         </div>
+        <span class="wifi-pill">
+          <span class="ok">✓</span><b>واي فاي مباشر</b>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 19h2"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M2 19h20"/></svg>
+        </span>
       </div>
       <div class="visrow">
         <div class="vistxt">
@@ -118,9 +123,21 @@
   </section>
 
   <section id="send" class="screen">
-    <button class="back" data-go="home">‹ رجوع</button>
-    <h2 id="sendTitle">ابعت ملفات</h2>
-    <p class="sub" id="sendSub">اختار الملفات اللي عايز تبعتها</p>
+    <div class="pickersbar">
+      <button class="back" data-go="home" aria-label="رجوع">‹ رجوع</button>
+      <h2 id="sendTitle">اختيار الملفات</h2>
+      <div class="pickersacts">
+        <button class="tb-gear" id="sendSearchBtn" aria-label="بحث">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="tb-gear" id="sendViewBtn" aria-label="تبديل العرض">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="ssearch hidden" id="sendSearchWrap">
+      <input id="sendSearch" type="search" placeholder="دوّر على ملف بالاسم" autocomplete="off">
+    </div>
     <div id="waitBar" class="waitbar hidden">
       <span id="waitTxt">مستني موافقة الطرف التاني…</span>
       <button class="btn ghost small2 hidden" id="pauseBtn">إيقاف مؤقت</button>
@@ -128,27 +145,34 @@
     </div>
 
     <div id="stepPick">
-      <div class="cats" id="catRow">
-        <button class="cat" data-pick="apps">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-          <b>تطبيقات</b><small class="cnt"></small>
+      <div class="mtabs srctabs" id="sendTabs">
+        <button class="mtab" data-sk="image">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+          <b>الصور</b>
         </button>
-        <button class="cat" data-pick="image">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
-          <b>صور</b><small class="cnt" data-cnt="image"></small>
+        <button class="mtab" data-sk="video">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>
+          <b>الفيديوهات</b>
         </button>
-        <button class="cat" data-pick="video">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>
-          <b>فيديو</b><small class="cnt" data-cnt="video"></small>
+        <button class="mtab" data-sk="apps">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <b>التطبيقات</b>
         </button>
-        <button class="cat" data-pick="audio">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
-          <b>موسيقى</b><small class="cnt" data-cnt="audio"></small>
+        <button class="mtab" data-sk="audio">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+          <b>الموسيقى</b>
         </button>
-        <button class="cat" data-pick="files">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
-          <b>ملفات</b><small class="cnt"></small>
+        <button class="mtab" data-sk="all">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+          <b>كل الملفات</b>
         </button>
+      </div>
+      <div class="placebar" id="placeBar">
+        <span class="place">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+          <span id="placeName">وحدة التخزين الداخلية</span>
+        </span>
+        <span class="pcount" id="placeCount">—</span>
       </div>
       <ul class="files appslist" id="sendGrid"></ul>
       <div class="pickbar hidden" id="sendPickBar">
@@ -223,8 +247,8 @@
 
     <div class="sendbar" id="sendBar">
       <div class="sbinfo">
-        <b id="sbCount">مفيش ملفات</b>
-        <small id="sbHint">اختار من الفئات اللي فوق</small>
+        <span class="sbcount" id="sbCount">0</span>
+        <small id="sbHint">مختار</small>
       </div>
       <button class="btn primary" id="sbNext">اختار الجهاز</button>
     </div>

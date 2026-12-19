@@ -936,3 +936,115 @@ h1,h2,h3,.brand h1,.prevhead b,.lockbox b{font-family:'KufiAr','Cairo',system-ui
 #catRow .cnt{color:var(--muted);font-size:10.5px;line-height:1.2;min-height:12px}
 #catRow .cat.on{border-color:var(--acc);background:rgba(45,212,150,.14)}
 body.light #catRow .cat.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
+
+/* ===== شاشة الإرسال: تبويبات بأيقونة واسم + شريط المكان ===== */
+#sendTabs.srctabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:0 0 6px;margin:0 0 8px}
+#sendTabs.srctabs::-webkit-scrollbar{display:none}
+#sendTabs.srctabs .mtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:9px 2px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--muted);
+  font-size:11px;line-height:1.1}
+#sendTabs.srctabs .mtab svg{color:inherit}
+#sendTabs.srctabs .mtab b{font-size:11px;font-weight:600;white-space:nowrap}
+#sendTabs.srctabs .mtab.on{background:rgba(45,212,150,.14);border-color:var(--acc);color:var(--ink)}
+#sendTabs.srctabs .mtab.on svg{color:var(--acc)}
+body.light #sendTabs.srctabs .mtab.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
+body.light #sendTabs.srctabs .mtab.on svg{color:#2b8cf0}
+.placebar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:12.5px}
+.placebar .place{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placebar .pcount{color:var(--acc);font-weight:700;font-size:13px}
+/* الشبكة: صورة مصغّرة والحجم تحتها، من غير اسم الملف */
+#sendGrid .mname{display:none}
+#sendGrid .mcard small{display:block;color:var(--muted);font-size:10.5px;padding:5px 0 6px;text-align:center}
+#sendGrid .mcard{background:var(--card);border:2px solid transparent}
+
+/* الشريط التحتاني ثابت — نسيب مساحة تحته عشان آخر صف في الشبكة يبان */
+#stepPick{padding-bottom:132px}
+
+/* ===== الشريط السفلي: دايرة فيها العدد + زرار إرسال عريض ===== */
+.sendbar{display:flex;align-items:center;gap:10px}
+.sendbar .sbinfo{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;min-width:44px}
+.sendbar .sbcount{width:34px;height:34px;border-radius:50%;background:var(--card2,var(--card));border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--ink)}
+.sendbar.has .sbcount{background:var(--acc);border-color:var(--acc);color:#08210f}
+.sendbar .sbinfo small{font-size:9.5px;color:var(--muted);margin-top:2px}
+.sendbar #sbNext{flex:1 1 auto;min-width:0}
+.sendbar #sbNext[disabled]{opacity:.45}
+
+/* علامة الاختيار على الكارت */
+.picknum{font-size:14px;font-weight:700}
+.mcard.sel{border-color:var(--acc)!important;box-shadow:0 0 0 2px rgba(45,212,150,.25)}
+body.light .mcard.sel{box-shadow:0 0 0 2px rgba(43,140,240,.22)}
+
+/* التبويب المختار: خلفية واضحة مش إطار بس */
+#sendTabs.srctabs .mtab.on{background:rgba(45,212,150,.2);box-shadow:inset 0 0 0 1px var(--acc)}
+body.light #sendTabs.srctabs .mtab.on{background:rgba(43,140,240,.16);box-shadow:inset 0 0 0 1px #2b8cf0}
+
+/* الموسيقى من غير غلاف: نوتة كبيرة على خلفية لون موحّد بدل مربع أبيض */
+.mthumb.noimg[data-k="audio"]{background:linear-gradient(160deg,#2b3a6b,#1b2547)}
+.mthumb.noimg[data-k="audio"]::after{content:'\266A';font-size:40px;color:#9fb4ff}
+.mthumb.noimg[data-k="video"]{background:linear-gradient(160deg,#2b3a6b,#1b2547)}
+.mthumb.noimg[data-k="video"]::after{font-size:34px;color:#9fb4ff}
+body.light .mthumb.noimg[data-k="audio"]{background:linear-gradient(160deg,#e7ecfb,#d8e2f8)}
+body.light .mthumb.noimg[data-k="audio"]::after{color:#5b6cf0}
+body.light .mthumb.noimg[data-k="video"]{background:linear-gradient(160deg,#e7ecfb,#d8e2f8)}
+
+/* كروت الرئيسية: دايرة الأيقونة بخلفية متدرجة */
+body.light .act .ring{background:linear-gradient(160deg,rgba(43,140,240,.16),rgba(43,140,240,.06))!important;
+  border:1px solid rgba(43,140,240,.35)!important;color:#2b8cf0!important}
+body.light .act.recv .ring{background:linear-gradient(160deg,rgba(91,108,240,.16),rgba(91,108,240,.06))!important;
+  border:1px solid rgba(91,108,240,.35)!important;color:#5b6cf0!important}
+#histList li.empty{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);text-align:center}
+#histList li.empty svg{opacity:.55}
+
+/* ===== شاشة اختيار الملفات: هيدر + بحث + تبديل عرض ===== */
+.pickersbar{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.pickersbar .back{position:static;margin:0;flex:0 0 auto}
+.pickersbar h2{margin:0;flex:1 1 auto;font-size:17px}
+.pickersbar .pickersacts{display:flex;gap:6px;flex:0 0 auto}
+.pickersbar .tb-gear{width:34px;height:34px}
+.pickersbar .tb-gear.on{background:rgba(43,140,240,.16);color:#2b8cf0;border-color:rgba(43,140,240,.5)}
+.ssearch{margin:0 0 10px}
+.ssearch input{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-family:inherit;font-size:13px;color:var(--ink)}
+.placebar .place{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px}
+.placebar .pcount{background:rgba(43,140,240,.14);color:#2b8cf0;border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px}
+
+/* الكارت: صورة أو أيقونة نوع + الاسم + الحجم */
+#sendGrid .mname{display:block;padding:6px 6px 0;font-size:11px;text-align:center;color:var(--ink)}
+#sendGrid .mcard.sel .mname{color:#2b8cf0;font-weight:700}
+#sendGrid .mcard small{padding:1px 6px 7px}
+#sendGrid .mcard{border:2px solid transparent;border-radius:14px;overflow:hidden}
+#sendGrid .mcard.sel{border-color:#2b8cf0!important;box-shadow:none}
+#sendGrid .mcard .picknum{top:6px;inset-inline-end:6px;background:#2b8cf0;color:#fff;border:2px solid #fff;width:22px;height:22px;font-size:12px}
+/* عرض قائمة */
+#sendGrid.listview{grid-template-columns:1fr}
+#sendGrid.listview .mcard{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;padding:6px 10px}
+#sendGrid.listview .mthumb{width:56px;height:56px;border-radius:10px;aspect-ratio:auto}
+#sendGrid.listview .mname{text-align:start;padding:0;font-size:13px}
+#sendGrid.listview .mcard small{padding:0;font-size:11px}
+/* أنواع الملفات: موسيقى تركواز، ملفات/APK أخضر */
+.mthumb.noimg[data-k="audio"]{background:linear-gradient(160deg,#3fd0c9,#22a8a1)!important}
+.mthumb.noimg[data-k="audio"]::after{content:'\266B';font-size:30px;color:#fff!important}
+.mthumb.noimg[data-k="file"]{background:linear-gradient(160deg,#4bc98a,#2f9e6a)!important}
+.mthumb.noimg[data-k="file"]::after{content:'\1F4C4';font-size:26px;color:#fff!important}
+
+/* ===== الرئيسية: كروت متدرجة بأيقونة بيضا في دايرة ===== */
+.hero .act{color:#fff!important;border:0!important}
+.hero .act#goSend, .hero .act#goSend:hover{background:linear-gradient(150deg,#2fc7b4,#199b8b)!important}
+.hero .act.recv, .hero .act.recv:hover{background:linear-gradient(150deg,#3f7de0,#2a5cc0)!important}
+.hero .act b{color:#fff!important;font-size:18px}
+.hero .act small{color:rgba(255,255,255,.88)!important;font-size:11.5px}
+.hero .act .ring{background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.45)!important;
+  color:#fff!important;box-shadow:none!important;width:64px;height:64px}
+.hero .act .ring svg{stroke:#fff}
+.wifi-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(45,180,120,.14);color:#1f8a5f;
+  border:1px solid rgba(45,180,120,.35);border-radius:999px;padding:4px 10px;font-size:11px}
+.wifi-pill .ok{width:15px;height:15px;border-radius:50%;background:#2bb673;color:#fff;display:inline-flex;
+  align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.wifi-pill b{font-weight:600}
+.wifi-pill svg{opacity:.75}
+body.dark .wifi-pill{background:rgba(45,180,120,.18);color:#7fe0b0;border-color:rgba(45,180,120,.4)}
+.wifi-pill{white-space:nowrap;flex-wrap:nowrap;max-width:100%;overflow:hidden}
+.nearhead .wifi-pill{margin-inline-start:auto}
+@media (max-width:380px){.wifi-pill{font-size:10px;padding:3px 8px;gap:4px}}

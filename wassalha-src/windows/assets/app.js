@@ -84,8 +84,7 @@
     if (id === 'send') {
       sendStep(1);
       try { paintMediaCounts(); } catch (e) { }   // الأرقام من غير ما يدوس حاجة
-      var onCat = document.querySelector('#catRow .cat.on') || document.querySelector('#catRow .cat[data-pick="image"]');
-      if (onCat && !mState.grid) { markCat(onCat.getAttribute('data-pick')); }
+      if (!document.querySelector('#sendTabs .mtab.on')) markCat('image');
     }
   }
 
@@ -1434,6 +1433,7 @@
       return;
     }
     paintBar();
+    paintPlaceBar();
     var html = '';
     if (mState.partial) {
       html += '<li class="needbox" style="grid-column:1/-1"><b>بتشوف جزء من ' + mediaNoun(mState.kind) + ' بس</b>' +
@@ -1463,7 +1463,22 @@
   }
 
   // قراءة MediaStore على خيط خلفي: الشاشة بتفضل سلسة مهما كان عدد الصور
+  // تبويب «كل الملفات»: بنجيب أول صفحة من كل نوع وندمجهم بالتاريخ
+  var allBuf = null;
+  function loadAllMedia() {
+    mState.items = []; mState.sel = {}; mState.order = []; mState.off = 0;
+    mState.more = false; mState.need = ''; mState.loading = true;
+    allBuf = { image: [], video: [], audio: [] };
+    mState.allLeft = 3;
+    renderMedia();
+    if (!N || !N.mediaPageAsync) { mState.loading = false; renderMedia(); return; }
+    ['image', 'video', 'audio'].forEach(function (k) {
+      try { N.mediaPageAsync(k, 0, 40); } catch (e) { mState.allLeft--; }
+    });
+  }
+
   function loadMediaPage(more) {
+    if (mState.kind === 'all' && !more) { loadAllMedia(); return; }
     if (!N || (!N.mediaPageAsync && !N.mediaPage)) { mState.need = ''; mState.items = []; renderMedia(); return; }
     if (mState.loading) return;
     mState.loading = true;
@@ -1480,6 +1495,23 @@
     }, 20);
   }
   window.onMediaPage = function (kind, off, obj) {
+    if (mState.kind === 'all') {
+      var o2 = obj;
+      if (typeof o2 === 'string') { try { o2 = JSON.parse(o2); } catch (e) { o2 = {}; } }
+      o2 = o2 || {};
+      if (!allBuf) allBuf = { image: [], video: [], audio: [] };
+      if (kind && allBuf[kind]) allBuf[kind] = o2.items || [];
+      mState.allLeft = (typeof mState.allLeft === 'number' ? mState.allLeft : 1) - 1;
+      if (mState.allLeft > 0) return;
+      var merged = [].concat(allBuf.image || [], allBuf.video || [], allBuf.audio || []);
+      merged.sort(function (a, b) { return (Number(b.date) || 0) - (Number(a.date) || 0); });
+      mState.items = merged;
+      mState.loading = false;
+      mState.partial = false;
+      mState.need = '';
+      renderMedia();
+      return;
+    }
     if (kind && kind !== mState.kind) { mState.loading = false; return; }
     if (typeof obj === 'string') { try { obj = JSON.parse(obj); } catch (e) { obj = {}; } }
     obj = obj || {};
@@ -1566,18 +1598,29 @@
     loadMediaPage(false);
   }
 
-  // الأرقام بتتحط تحت اسم كل زر في صف الفئات الكبير
+  // شريط المكان: اسم المكان اللي بنتصفح فيه + عدد الملفات في التصنيف المختار
+  var mediaCountsCache = { image: -1, video: -1, audio: -1 };
   function paintMediaCounts() {
-    if (!N || !N.mediaCounts) return;
-    var c;
-    try { c = JSON.parse(N.mediaCounts() || '{}'); } catch (e) { return; }
-    var map = { image: c.image, video: c.video, audio: c.audio };
-    document.querySelectorAll('#catRow .cnt').forEach(function (el) {
-      var k = el.getAttribute('data-cnt');
-      if (!k) { el.textContent = ''; return; }
-      var n = map[k];
-      el.textContent = (typeof n === 'number' && n >= 0) ? String(n) : '';
-    });
+    if (N && N.mediaCounts) {
+      try {
+        var c = JSON.parse(N.mediaCounts() || '{}');
+        mediaCountsCache = { image: c.image, video: c.video, audio: c.audio };
+      } catch (e) { }
+    }
+    paintPlaceBar();
+  }
+  function paintPlaceBar() {
+    var nm = document.getElementById('placeName'), ct = document.getElementById('placeCount');
+    if (!nm || !ct) return;
+    var k = mState.kind || 'image';
+    nm.textContent = (k === 'apps') ? 'التطبيقات المثبتة' : 'وحدة التخزين الداخلية';
+    var n = -1;
+    if (k === 'apps') n = (st.apps && st.apps.length) ? st.apps.length : -1;
+    else if (k === 'all') {
+      var a = mediaCountsCache.image, b = mediaCountsCache.video, d = mediaCountsCache.audio;
+      n = (a >= 0 || b >= 0 || d >= 0) ? (Math.max(a, 0) + Math.max(b, 0) + Math.max(d, 0)) : -1;
+    } else n = mediaCountsCache[k];
+    ct.textContent = (typeof n === 'number' && n >= 0) ? String(n) : '—';
   }
 
   // شاشة الإرسال بقت تابات: المحتوى بيظهر على طول من غير ما تدخل كل قسم
@@ -2175,20 +2218,20 @@
     if (N && N.shareApp) { try { N.shareApp(); return; } catch (e) { } }
     copyWhat(link, 'لينك');
   });
-  // صف واحد: الأزرار الكبيرة هي اللي بتفلتر الشبكة، و«تطبيقات» بيفتح قايمة التطبيقات
-  var crow = $('#catRow');
+  // تبويبات شاشة الإرسال: الصور · الفيديوهات · الموسيقى · التطبيقات · كل الملفات
+  var crow = $('#sendTabs');
   if (crow) crow.addEventListener('click', function (ev) {
-    var b = ev.target.closest ? ev.target.closest('.cat') : null;
-    if (!b || b.id) return;
-    var k = b.getAttribute('data-pick');
+    var b = ev.target.closest ? ev.target.closest('.mtab') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-sk');
     if (!k) return;
-    if (k === 'apps') { openApps(); return; }
+    if (k === 'apps') { markCat('apps'); openApps(); return; }
     markCat(k);
     sendTab(k);
   });
   function markCat(kind) {
-    document.querySelectorAll('#catRow .cat').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-pick') === kind);
+    document.querySelectorAll('#sendTabs .mtab').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-sk') === kind);
     });
   }
   if (!isDesk()) {
