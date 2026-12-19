@@ -3041,6 +3041,7 @@
   function recvRunEnd() {
     if (!st.rv) return;
     var n = st.rv.count || 1;
+    var w1 = document.getElementById('recvWait'); if (w1) w1.classList.add('hidden');
     var r = document.getElementById('recvRun'); if (r) r.classList.add('hidden');
     var d = document.getElementById('recvDone');
     if (d) {
@@ -3065,6 +3066,8 @@
     if (ok) recvRunStart(curOffer);
     curOffer = null;
     offerShow(null);
+    // لو قبلنا، شاشة التقدم هي اللي تفضل — مش شاشة الانتظار
+    if (ok) { var w0 = document.getElementById('recvWait'); if (w0) w0.classList.add('hidden'); }
   }
 
   function offerTick() {
