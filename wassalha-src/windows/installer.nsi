@@ -14,7 +14,7 @@ VIProductVersion "5.4.0.0"
 VIAddVersionKey "ProductName" "Wassalha"
 VIAddVersionKey "CompanyName" "Dr Mohamed Hamada"
 VIAddVersionKey "FileDescription" "ناولني — نقل ملفات بين الموبايل والكمبيوتر"
-VIAddVersionKey "FileVersion" "6.0.9"
+VIAddVersionKey "FileVersion" "6.0.11"
 VIAddVersionKey "LegalCopyright" "Dr Mohamed Hamada"
 
 !define MUI_ABORTWARNING
@@ -41,7 +41,7 @@ Section "ناولني" SecMain
 
   WriteRegStr HKLM "Software\Wassalha" "InstallDir" "$INSTDIR"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Wassalha" "DisplayName" "ناولني"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Wassalha" "DisplayVersion" "6.0.9"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Wassalha" "DisplayVersion" "6.0.11"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Wassalha" "Publisher" "Dr Mohamed Hamada"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Wassalha" "DisplayIcon" "$INSTDIR\Wassalha.exe"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Wassalha" "UninstallString" "$INSTDIR\Uninstall.exe"

@@ -1399,16 +1399,18 @@
   window.openPreview = openPreview;
 
   // ---------------- media browsing ----------------
-  var mState = { kind: 'image', items: [], sel: {}, order: [], off: 0, more: true, loading: false, need: '' };
+  var mState = { kind: 'image', items: [], sel: {}, order: [], off: 0, more: true, loading: false, need: '', partial: false, asked: {} };
 
   function mediaTitle(k) { return k === 'video' ? 'فيديوهات' : k === 'audio' ? 'موسيقى' : 'صور'; }
+  // بالـ«ال» عشان الجملة تطلع مظبوطة: «محتاج إذن الصور» مش «إذن صور»
+  function mediaNoun(k) { return k === 'video' ? 'الفيديوهات' : k === 'audio' ? 'الموسيقى' : 'الصور'; }
 
   function renderMedia() {
     var gridId = mState.grid || 'mediaList';
     var ul = document.getElementById(gridId);
     if (!ul) return;
     if (mState.need) {
-      ul.innerHTML = '<li class="needbox"><b>محتاج إذن ' + mediaTitle(mState.kind) + '</b>' +
+      ul.innerHTML = '<li class="needbox"><b>محتاج إذن ' + mediaNoun(mState.kind) + '</b>' +
         '<small>من غير الإذن التطبيق مش شايف صورك وفيديوهاتك.</small>' +
         '<button class="btn primary small2" id="mediaPerm">سمّح بالوصول</button>' +
         '<button class="btn ghost small2" id="mediaPermSet">إعدادات التطبيق</button></li>';
@@ -1427,7 +1429,13 @@
       return;
     }
     paintBar();
-    var html = mState.items.map(function (m, i) {
+    var html = '';
+    if (mState.partial) {
+      html += '<li class="needbox" style="grid-column:1/-1"><b>بتشوف جزء من ' + mediaNoun(mState.kind) + ' بس</b>' +
+        '<small>الموبايل سامح لناولني باللي اخترته انت. دوس تحت عشان تشوف الكل.</small>' +
+        '<button class="btn ghost small2" id="mediaAllPerm">سمّح بكل ' + mediaNoun(mState.kind) + '</button></li>';
+    }
+    html += mState.items.map(function (m, i) {
       var on = !!mState.sel[m.id];
       var sel = on ? ' sel' : '';
       var num = on ? '<span class="picknum">' + (mState.order.indexOf(m.id) + 1) + '</span>' : '';
@@ -1441,6 +1449,12 @@
     ul.innerHTML = html;
     var more = document.getElementById(moreId);
     if (more) more.addEventListener('click', function () { loadMediaPage(true); });
+    var allp = document.getElementById('mediaAllPerm');
+    if (allp) allp.addEventListener('click', function () {
+      mState.asked[mState.kind] = 0;
+      if (N && N.askMediaPermission) { try { N.askMediaPermission(mState.kind); } catch (e) { } }
+      else toast('من التطبيق بس');
+    });
   }
 
   // قراءة MediaStore على خيط خلفي: الشاشة بتفضل سلسة مهما كان عدد الصور
@@ -1465,12 +1479,19 @@
     if (typeof obj === 'string') { try { obj = JSON.parse(obj); } catch (e) { obj = {}; } }
     obj = obj || {};
     if (obj.need) { mState.need = obj.need; mState.loading = false; renderMedia(); return; }
+    mState.partial = !!obj.partial;
     var got = obj.items || [];
     mState.off += got.length;
     mState.items = mState.items.concat(got);
     mState.more = got.length >= 60;
     mState.loading = false;
     renderMedia();
+  };
+
+  // رد إذن الميديا: لو اتقبل نعيد تحميل الشاشة، ولو اترفض نقول السبب وزرار الإعدادات
+  window.onMediaPerm = function (ok) {
+    if (ok) { mState.need = ''; loadMediaPage(false); return; }
+    mState.need = mState.kind; mState.loading = false; renderMedia();
   };
 
   function paintBar() {
@@ -1525,6 +1546,14 @@
 
   function loadMedia(kind) {
     paintMediaCounts();
+    // أول دخول للشاشة: نطلب إذن الصور/الفيديو/الموسيقى على طول بدل ما نسيبها فاضية
+    if (N && N.askMediaPermission && !mState.asked[kind || 'image']) {
+      mState.asked[kind || 'image'] = 1;
+      try { N.askMediaPermission(kind || 'image'); } catch (e) { }
+    }
+    // شبكة الإرسال بتسيب mState.grid على sendGrid؛ لو دخلنا شاشة المكتبة لازم نرجّعه،
+    // وإلا الصور تترسم في القايمة المخفية والشاشة تفضل فاضية.
+    mState.grid = 'mediaList';
     mState.kind = kind || 'image';
     document.querySelectorAll('.mtab[data-kind]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-kind') === mState.kind); });
     var t = document.getElementById('mediaTitle');

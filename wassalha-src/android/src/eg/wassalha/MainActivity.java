@@ -303,6 +303,11 @@ public class MainActivity extends Activity {
             }
             return;
         }
+        if (code == 9913) {
+            boolean ok = false;
+            for (int r : res) if (r == PackageManager.PERMISSION_GRANTED) ok = true;
+            js("window.onMediaPerm&&window.onMediaPerm(" + (ok ? "true" : "false") + ")");
+        }
         if (code == REQ_CAM && pendingCamRequest != null) {
             if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) pendingCamRequest.grant(pendingCamRequest.getResources());
             else pendingCamRequest.deny();
@@ -2081,7 +2086,11 @@ public class MainActivity extends Activity {
         try {
             if (Build.VERSION.SDK_INT < 23) return;
             String[] need;
-            if (Build.VERSION.SDK_INT >= 33) {
+            if (Build.VERSION.SDK_INT >= 34) {
+                // اندرويد 14 بيسال «كل الصور» او «صور مختارة»، فلازم نطلب اذن الاختيار الجزئي معاهم
+                need = new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO,
+                        Manifest.permission.READ_MEDIA_AUDIO, "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"};
+            } else if (Build.VERSION.SDK_INT >= 33) {
                 need = new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO, Manifest.permission.READ_MEDIA_AUDIO};
             } else {
                 need = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE};
@@ -2108,6 +2117,17 @@ public class MainActivity extends Activity {
         return Manifest.permission.READ_EXTERNAL_STORAGE;
     }
 
+    /** اندرويد 14+: المستخدم سمّح بصور مختارة بس، مش كل الصور. */
+    private boolean mediaPartial(String kind) {
+        try {
+            if (Build.VERSION.SDK_INT < 34) return false;
+            if (!("image".equals(kind) || "video".equals(kind))) return false;
+            return checkSelfPermission(mediaPermission(kind)) != PackageManager.PERMISSION_GRANTED
+                    && checkSelfPermission("android.permission.READ_MEDIA_VISUAL_USER_SELECTED")
+                        == PackageManager.PERMISSION_GRANTED;
+        } catch (Throwable t) { return false; }
+    }
+
     private boolean mediaAllowed(String kind) {
         try {
             if (Build.VERSION.SDK_INT >= 33) {
@@ -2132,6 +2152,7 @@ public class MainActivity extends Activity {
     /** Real MediaStore query: newest first, paged, with a clear answer when the permission is missing. */
     private String mediaList(String kind, int offset, int limit) {
         StringBuilder sb = new StringBuilder("{\"items\":[");
+        final boolean partial = mediaPartial(kind);
         if (!mediaAllowed(kind)) {
             return "{\"need\":\"" + kind + "\",\"perm\":\"" + esc(mediaPermission(kind)) + "\",\"items\":[]}";
         }
@@ -2169,7 +2190,8 @@ public class MainActivity extends Activity {
         } catch (Throwable t) {
             return "{\"items\":[],\"err\":\"" + esc(String.valueOf(t.getMessage())) + "\"}";
         } finally { if (c != null) try { c.close(); } catch (Throwable ignore) { } }
-        sb.append("],\"off\":").append(offset).append(",\"n\":").append(n).append("}");
+        sb.append("],\"off\":").append(offset).append(",\"n\":").append(n)
+          .append(partial ? ",\"partial\":true" : "").append("}");
         return sb.toString();
     }
 
@@ -2221,7 +2243,12 @@ public class MainActivity extends Activity {
     private void requestMediaPermission(final String kind) {
         runOnUiThread(new Runnable() {
             public void run() {
-                try { requestPermissions(new String[]{mediaPermission(kind)}, 9913); } catch (Throwable ignore) { }
+                try {
+                    String[] ask = (Build.VERSION.SDK_INT >= 34 && ("image".equals(kind) || "video".equals(kind)))
+                            ? new String[]{mediaPermission(kind), "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"}
+                            : new String[]{mediaPermission(kind)};
+                    requestPermissions(ask, 9913);
+                } catch (Throwable ignore) { }
             }
         });
     }

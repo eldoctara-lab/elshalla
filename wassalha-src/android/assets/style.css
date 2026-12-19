@@ -244,6 +244,10 @@ li.sel .chk{background:var(--acc);border-color:var(--acc)}
 .mname{display:block;font-size:11.5px;padding:6px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
 #mediaList .mcard small, #sendGrid .mcard small{display:block;color:var(--muted);font-size:10.5px;padding:0 8px 7px}
 .needbox{list-style:none;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+.needbox .btn{display:block;width:100%;margin:10px 0 0}
+/* .files li بيعملهم flex، فبنرجّع صندوق الإذن عمودي */
+#mediaList .needbox,#sendGrid .needbox{display:block}
+#mediaList .needbox b,#mediaList .needbox small,#sendGrid .needbox b,#sendGrid .needbox small{display:block}
 .morebox{list-style:none;text-align:center;padding:8px}
 #mediaList .needbox,#mediaList .morebox,#sendGrid .needbox,#sendGrid .morebox{grid-column:1/-1}
 
