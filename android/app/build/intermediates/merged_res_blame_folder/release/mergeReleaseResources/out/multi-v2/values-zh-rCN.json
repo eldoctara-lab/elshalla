@@ -1,8 +1,25 @@
 {
     "logs": [
         {
-            "outputFile": "com.eldara.elshalla.app-mergeReleaseResources-8:/values-zh-rCN/values-zh-rCN.xml",
+            "outputFile": "com.eldara.elshalla.app-mergeReleaseResources-16:/values-zh-rCN/values-zh-rCN.xml",
             "map": [
+                {
+                    "source": "/home/sandbox/.gradle/caches/transforms-4/8b681e2cff8da022842c625bbaf788be/transformed/browser-1.8.0/res/values-zh-rCN/values-zh-rCN.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,138,230,331",
+                        "endColumns": "82,91,100,92",
+                        "endOffsets": "133,225,326,419"
+                    },
+                    "to": {
+                        "startLines": "27,28,29,30",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "2533,2616,2708,2809",
+                        "endColumns": "82,91,100,92",
+                        "endOffsets": "2611,2703,2804,2897"
+                    }
+                },
                 {
                     "source": "/home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/res/values-zh-rCN/values-zh-rCN.xml",
                     "from": {
@@ -13,11 +30,11 @@
                         "endOffsets": "142,243,337,431,524,618,714,815"
                     },
                     "to": {
-                        "startLines": "2,3,4,5,6,7,8,27",
+                        "startLines": "2,3,4,5,6,7,8,52",
                         "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,147,248,342,436,529,623,2533",
+                        "startOffsets": "55,147,248,342,436,529,623,4062",
                         "endColumns": "91,100,93,93,92,93,95,100",
-                        "endOffsets": "142,243,337,431,524,618,714,2629"
+                        "endOffsets": "142,243,337,431,524,618,714,4158"
                     }
                 },
                 {
@@ -38,7 +55,24 @@
                     }
                 },
                 {
-                    "source": "/home/sandbox/.gradle/caches/transforms-4/a50926ca14cc22251310ece75824c7c9/transformed/play-services-base-18.5.0/res/values-zh-rCN/values.xml",
+                    "source": "/home/sandbox/.gradle/caches/transforms-4/73c952209bb92edab333a47986e5cb14/transformed/play-services-ads-23.6.0/res/values-zh-rCN/values.xml",
+                    "from": {
+                        "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25",
+                        "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+                        "startOffsets": "203,242,285,332,392,453,521,581,652,724,810,860,911,980,1038,1070,1113,1143,1173,1207,1247,1279",
+                        "endColumns": "38,42,46,59,60,67,59,70,71,85,49,50,68,57,31,42,29,29,33,39,31,55",
+                        "endOffsets": "241,284,331,391,452,520,580,651,723,809,859,910,979,1037,1069,1112,1142,1172,1206,1246,1278,1334"
+                    },
+                    "to": {
+                        "startLines": "31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,53",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "2902,2945,2992,3043,3107,3172,3244,3308,3383,3459,3549,3603,3658,3731,3793,3829,3876,3910,3944,3982,4026,4163",
+                        "endColumns": "42,46,50,63,64,71,63,74,75,89,53,54,72,61,35,46,33,33,37,43,35,59",
+                        "endOffsets": "2940,2987,3038,3102,3167,3239,3303,3378,3454,3544,3598,3653,3726,3788,3824,3871,3905,3939,3977,4021,4057,4218"
+                    }
+                },
+                {
+                    "source": "/home/sandbox/.gradle/caches/transforms-4/4d6c4c37d628169ed38190e9515b9d43/transformed/play-services-base-18.0.0/res/values-zh-rCN/values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",

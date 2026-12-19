@@ -48,20 +48,21 @@ Shalla.register({
         timerLabel.textContent = U.num(secondsLeft);
         if (secondsLeft <= 0) {
           clearInterval(timerId); timerId = null;
-          el.remove(); turn++; ask();
+          eliminateCurrent(el);
         }
       }, 1000);
       el.querySelector("[data-right]").onclick = () => {
         clearInterval(timerId); timerId = null;
         U.wrongFX(el);
-        setTimeout(() => {
-        el.remove();
-        const out = alive.splice(turn, 1)[0];
-        const e2 = scr(`<div class="logo">😅</div><h2>${esc(nm(out))} طلع بره!</h2><p class="sub">جاوب صح… ودي غلطة هنا.</p><button class="btn">كمّل</button>`);
-        e2.querySelector(".btn").onclick = () => { e2.remove(); ask(); };
-        }, 450);
+        setTimeout(() => eliminateCurrent(el, "جاوب صح… ودي غلطة هنا."), 450);
       };
       el.querySelector("[data-wrong]").onclick = () => { clearInterval(timerId); timerId = null; U.rightFX(el); setTimeout(() => { el.remove(); turn++; ask(); }, 450); };
+    }
+    function eliminateCurrent(el, reason = "الوقت خلص… ومجاوبش غلط، فطلع بره.") {
+      if (el) el.remove();
+      const out = alive.splice(turn, 1)[0];
+      const e2 = scr(`<div class="logo">😅</div><h2>${esc(nm(out))} طلع بره!</h2><p class="sub">${esc(reason)}</p><button class="btn">كمّل</button>`);
+      e2.querySelector(".btn").onclick = () => { e2.remove(); ask(); };
     }
     function final() {
       const w = alive[0]; wins[w]++;

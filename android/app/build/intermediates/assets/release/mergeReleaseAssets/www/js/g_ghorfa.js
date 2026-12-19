@@ -80,6 +80,7 @@ Shalla.register({
       const el = screen(`<div class="logo">🛜</div><h2>كود الغرفة</h2>
         <div class="card"><div class="word" style="font-size:44px;letter-spacing:8px">${code}</div></div>
         <p class="sub">قولوا للباقي يفتحوا «غرفة كركبة» ← «عندي كود» ويكتبوا الكود. لازم يكونوا على نفس الواي فاي أو متوصلين على هوتسبوتك.</p>
+        <button class="btn" data-invite style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff">💚 ادعي صحابك على واتساب</button>
         ${ips.length ? `<p class="sub" style="font-size:13px">عنوان جهازك: ${ips.map(esc).join(" · ")}</p>` : `<p class="sub" style="color:#fca5a5">مفيش شبكة واي فاي أو هوتسبوت شغالة على الموبايل ده.</p>`}
         <h3>اللي دخلوا (${n})</h3>${list}
         <h3>اختاروا اللعبة</h3>
@@ -88,6 +89,7 @@ Shalla.register({
         ${!presetGame || presetGame === "mafia" ? `<button class="btn" data-g="mafia" ${n < 5 ? "disabled" : ""}>🔪 المافيا (٥+)</button>` : ""}
         ${!presetGame || presetGame === "fina" ? `<button class="btn" data-g="fina" ${n < 2 ? "disabled" : ""}>👉 مين فينا؟ (٢+)</button>` : ""}
         ${presetGame ? "" : `<button class="btn" data-g="khayrouk" ${n < 2 ? "disabled" : ""}>🤔 لو خيروك (٢+)</button>`}`);
+      el.querySelector("[data-invite]").onclick = () => { if (window.karkabaInvite) window.karkabaInvite(code); };
       el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
       addMicBtn();
     }

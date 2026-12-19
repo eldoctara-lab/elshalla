@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.eldara.elshalla"
-4    android:versionCode="55"
-5    android:versionName="55.0" >
+4    android:versionCode="56"
+5    android:versionName="56.0" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="21"
@@ -23,183 +23,562 @@
 15    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 15-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:7:5-82
 15-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:7:22-80
-16    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-16-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:8:5-76
-16-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:8:22-73
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:8:5-76
+16-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:8:22-74
 17    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-17-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:10:5-81
-17-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:10:22-78
-18    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
-18-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:11:5-110
-18-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:11:22-107
-19    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
-19-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:12:5-79
-19-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:12:22-76
-20    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" />
-20-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:13:5-83
-20-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:13:22-80
-21
-22    <queries>
-22-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:15:5-19:15
-23        <intent>
-23-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:16:9-18:18
-24            <action android:name="android.intent.action.MAIN" />
-24-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:21:17-68
-24-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:21:25-66
-25        </intent>
-26    </queries>
-27
-28    <permission
-28-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
-29        android:name="com.eldara.elshalla.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-29-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
-30        android:protectionLevel="signature" />
-30-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
-31
-32    <uses-permission android:name="com.eldara.elshalla.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-32-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
-32-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
-33
-34    <application
-34-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:8:5-30:19
-35        android:allowBackup="true"
-35-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:11:9-35
-36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-36-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
-37        android:extractNativeLibs="true"
-38        android:hardwareAccelerated="true"
-38-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:12:9-43
-39        android:icon="@mipmap/ic_launcher"
-39-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:10:9-43
-40        android:label="@string/app_name"
-40-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:9:9-41
-41        android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
-41-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:14:9-71
-42        android:usesCleartextTraffic="true" >
-42-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:13:9-44
-43        <meta-data
-43-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:15:9-94
-44            android:name="com.startapp.sdk.APPLICATION_ID"
-44-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:15:20-66
-45            android:value="211393080" />
-45-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:15:67-92
-46        <meta-data
-46-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:16:9-94
-47            android:name="com.startapp.sdk.RETURN_ADS_ENABLED"
-47-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:16:20-70
-48            android:value="false" />
-48-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:16:71-92
-49
-50        <activity
-50-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:17:9-24:20
-51            android:name="com.eldara.elshalla.MainActivity"
-51-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:17:19-47
-52            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
-52-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:19:13-115
-53            android:exported="true"
-53-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:17:48-71
-54            android:screenOrientation="portrait" >
-54-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:18:13-49
-55            <intent-filter>
-55-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:20:13-23:29
-56                <action android:name="android.intent.action.MAIN" />
-56-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:21:17-68
-56-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:21:25-66
-57
-58                <category android:name="android.intent.category.LAUNCHER" />
-58-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:22:17-76
-58-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:22:27-74
-59            </intent-filter>
-60        </activity>
+17-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:9:5-80
+17-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:9:22-78
+18    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+18-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:8:5-76
+18-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:8:22-73
+19    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+19-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:11:5-110
+19-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:11:22-107
+20    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+20-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:12:5-79
+20-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:12:22-76
+21    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" />
+21-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:13:5-83
+21-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:13:22-80
+22
+23    <queries>
+23-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:15:5-19:15
+24        <intent>
+24-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:16:9-18:18
+25            <action android:name="android.intent.action.MAIN" />
+25-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:24:17-68
+25-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:24:25-66
+26        </intent>
+27        <!-- For browser content -->
+28        <intent>
+28-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:38:9-44:18
+29            <action android:name="android.intent.action.VIEW" />
+29-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:39:13-65
+29-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:39:21-62
+30
+31            <category android:name="android.intent.category.BROWSABLE" />
+31-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:41:13-74
+31-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:41:23-71
+32
+33            <data android:scheme="https" />
+33-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:43:13-44
+33-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:43:19-41
+34        </intent> <!-- End of browser content -->
+35        <!-- For CustomTabsService -->
+36        <intent>
+36-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:47:9-49:18
+37            <action android:name="android.support.customtabs.action.CustomTabsService" />
+37-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:48:13-90
+37-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:48:21-87
+38        </intent> <!-- End of CustomTabsService -->
+39        <!-- For MRAID capabilities -->
+40        <intent>
+40-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:52:9-56:18
+41            <action android:name="android.intent.action.INSERT" />
+41-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:53:13-67
+41-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:53:21-64
+42
+43            <data android:mimeType="vnd.android.cursor.dir/event" />
+43-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:43:13-44
+44        </intent>
+45        <intent>
+45-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:57:9-61:18
+46            <action android:name="android.intent.action.VIEW" />
+46-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:39:13-65
+46-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:39:21-62
+47
+48            <data android:scheme="sms" />
+48-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:43:13-44
+48-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:43:19-41
+49        </intent>
+50        <intent>
+50-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:62:9-66:18
+51            <action android:name="android.intent.action.DIAL" />
+51-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:63:13-65
+51-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:63:21-62
+52
+53            <data android:path="tel:" />
+53-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:43:13-44
+54        </intent>
+55    </queries>
+56
+57    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
+57-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:27:5-82
+57-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:27:22-79
+58    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+58-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:28:5-88
+58-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:28:22-85
+59    <uses-permission android:name="android.permission.WAKE_LOCK" />
+59-->[com.google.android.gms:play-services-measurement-sdk-api:20.1.2] /home/sandbox/.gradle/caches/transforms-4/645ab6c219f45ffb2fe021a4a109f021/transformed/play-services-measurement-sdk-api-20.1.2/AndroidManifest.xml:25:5-68
+59-->[com.google.android.gms:play-services-measurement-sdk-api:20.1.2] /home/sandbox/.gradle/caches/transforms-4/645ab6c219f45ffb2fe021a4a109f021/transformed/play-services-measurement-sdk-api-20.1.2/AndroidManifest.xml:25:22-65
+60    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+60-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:28:5-77
+60-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:28:22-74
 61
-62        <provider
-62-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:25:9-29:20
-63            android:name="androidx.core.content.FileProvider"
-63-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:25:19-68
-64            android:authorities="com.eldara.elshalla.updates"
-64-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:26:13-62
-65            android:exported="false"
-65-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:26:63-87
-66            android:grantUriPermissions="true" >
-66-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:27:13-47
-67            <meta-data
-67-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:28:13-111
-68                android:name="android.support.FILE_PROVIDER_PATHS"
-68-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:28:24-74
-69                android:resource="@xml/file_paths" />
-69-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:28:75-109
-70        </provider>
-71        <provider
-71-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:22:9-25:40
-72            android:name="com.startapp.sdk.adsbase.StartAppInitProvider"
-72-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:23:13-73
-73            android:authorities="com.eldara.elshalla.startappinitprovider"
-73-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:24:13-72
-74            android:exported="false" />
-74-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:25:13-37
-75
-76        <activity
-76-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:27:9-30:64
-77            android:name="com.startapp.sdk.adsbase.consent.ConsentActivity"
-77-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:28:13-76
-78            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-78-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:29:13-87
-79            android:theme="@android:style/Theme.Translucent" />
-79-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:30:13-61
-80        <activity
-80-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:31:9-33:52
-81            android:name="com.startapp.sdk.ads.list3d.List3DActivity"
-81-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:32:13-70
-82            android:theme="@android:style/Theme" />
-82-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:33:13-49
-83        <activity
-83-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:34:9-37:64
-84            android:name="com.startapp.sdk.ads.interstitials.OverlayActivity"
-84-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:35:13-78
-85            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-85-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:36:13-87
-86            android:theme="@android:style/Theme.Translucent" />
-86-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:37:13-61
-87
-88        <service android:name="com.startapp.sdk.cachedservice.BackgroundService" />
-88-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:39:9-84
-88-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:39:18-81
-89        <service
-89-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:40:9-42:72
-90            android:name="com.startapp.sdk.jobs.SchedulerService"
-90-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:41:13-66
-91            android:permission="android.permission.BIND_JOB_SERVICE" />
-91-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:42:13-69
+62    <permission
+62-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+63        android:name="com.eldara.elshalla.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+63-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+64        android:protectionLevel="signature" />
+64-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+65
+66    <uses-permission android:name="com.eldara.elshalla.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+66-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+66-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+67
+68    <application
+68-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:10:5-45:19
+69        android:allowBackup="true"
+69-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:14:9-35
+70        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+70-->[androidx.core:core:1.12.0] /home/sandbox/.gradle/caches/transforms-4/93ed7393a750459e2eb58479b8f2d294/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+71        android:extractNativeLibs="true"
+72        android:hardwareAccelerated="true"
+72-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:15:9-43
+73        android:icon="@mipmap/ic_launcher"
+73-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:12:9-43
+74        android:label="@string/app_name"
+74-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:11:9-41
+75        android:roundIcon="@mipmap/ic_launcher_round"
+75-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:13:9-54
+76        android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+76-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:17:9-71
+77        android:usesCleartextTraffic="true" >
+77-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:16:9-44
+78        <meta-data
+78-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:18:9-94
+79            android:name="com.startapp.sdk.APPLICATION_ID"
+79-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:18:20-66
+80            android:value="211393080" />
+80-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:18:67-92
+81        <meta-data
+81-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:19:9-94
+82            android:name="com.startapp.sdk.RETURN_ADS_ENABLED"
+82-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:19:20-70
+83            android:value="false" />
+83-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:19:71-92
+84
+85        <activity
+85-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:20:9-27:20
+86            android:name="com.eldara.elshalla.MainActivity"
+86-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:20:19-47
+87            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+87-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:22:13-115
+88            android:exported="true"
+88-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:20:48-71
+89            android:screenOrientation="portrait" >
+89-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:21:13-49
+90            <intent-filter>
+90-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:23:13-26:29
+91                <action android:name="android.intent.action.MAIN" />
+91-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:24:17-68
+91-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:24:25-66
 92
-93        <receiver
-93-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:44:9-50:20
-94            android:name="com.startapp.sdk.adsbase.remoteconfig.BootCompleteListener"
-94-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:45:13-86
-95            android:exported="true" >
-95-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:46:13-36
-96            <intent-filter>
-96-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:47:13-49:29
-97                <action android:name="android.intent.action.BOOT_COMPLETED" />
-97-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:48:17-79
-97-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:48:25-76
-98            </intent-filter>
-99        </receiver>
-100
-101        <activity
-101-->[com.google.android.gms:play-services-base:18.5.0] /home/sandbox/.gradle/caches/transforms-4/a50926ca14cc22251310ece75824c7c9/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
-102            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-102-->[com.google.android.gms:play-services-base:18.5.0] /home/sandbox/.gradle/caches/transforms-4/a50926ca14cc22251310ece75824c7c9/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
-103            android:exported="false"
-103-->[com.google.android.gms:play-services-base:18.5.0] /home/sandbox/.gradle/caches/transforms-4/a50926ca14cc22251310ece75824c7c9/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
-104            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-104-->[com.google.android.gms:play-services-base:18.5.0] /home/sandbox/.gradle/caches/transforms-4/a50926ca14cc22251310ece75824c7c9/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
-105
-106        <meta-data
-106-->[com.google.android.gms:play-services-basement:18.4.0] /home/sandbox/.gradle/caches/transforms-4/0404c6b996535772d00269f0c59d6869/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
-107            android:name="com.google.android.gms.version"
-107-->[com.google.android.gms:play-services-basement:18.4.0] /home/sandbox/.gradle/caches/transforms-4/0404c6b996535772d00269f0c59d6869/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
-108            android:value="@integer/google_play_services_version" />
-108-->[com.google.android.gms:play-services-basement:18.4.0] /home/sandbox/.gradle/caches/transforms-4/0404c6b996535772d00269f0c59d6869/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
-109    </application>
-110
-111</manifest>
+93                <category android:name="android.intent.category.LAUNCHER" />
+93-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:25:17-76
+93-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:25:27-74
+94            </intent-filter>
+95        </activity>
+96
+97        <provider
+97-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:28:9-32:20
+98            android:name="androidx.core.content.FileProvider"
+98-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:28:19-68
+99            android:authorities="com.eldara.elshalla.updates"
+99-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:29:13-62
+100            android:exported="false"
+100-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:29:63-87
+101            android:grantUriPermissions="true" >
+101-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:30:13-47
+102            <meta-data
+102-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:31:13-111
+103                android:name="android.support.FILE_PROVIDER_PATHS"
+103-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:31:24-74
+104                android:resource="@xml/file_paths" />
+104-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:31:75-109
+105        </provider>
+106
+107        <receiver
+107-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:33:9-37:20
+108            android:name="com.eldara.elshalla.ReminderReceiver"
+108-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:33:19-51
+109            android:exported="false" >
+109-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:33:52-76
+110            <intent-filter>
+110-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:34:13-36:29
+111                <action android:name="com.eldara.elshalla.REMIND" />
+111-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:35:17-68
+111-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:35:25-66
+112            </intent-filter>
+113        </receiver>
+114        <receiver
+114-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:38:9-43:20
+115            android:name="com.eldara.elshalla.BootReceiver"
+115-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:38:19-47
+116            android:exported="true" >
+116-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:38:48-71
+117            <intent-filter>
+117-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:39:13-42:29
+118                <action android:name="android.intent.action.BOOT_COMPLETED" />
+118-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:40:17-78
+118-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:40:25-76
+119                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+119-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:41:17-83
+119-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:41:25-81
+120            </intent-filter>
+121        </receiver>
+122
+123        <meta-data
+123-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:44:9-134
+124            android:name="com.google.android.gms.ads.APPLICATION_ID"
+124-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:44:20-76
+125            android:value="ca-app-pub-5454930127222527~1542578036" />
+125-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:44:77-131
+126
+127        <provider
+127-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:22:9-25:40
+128            android:name="com.startapp.sdk.adsbase.StartAppInitProvider"
+128-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:23:13-73
+129            android:authorities="com.eldara.elshalla.startappinitprovider"
+129-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:24:13-72
+130            android:exported="false" />
+130-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:25:13-37
+131
+132        <activity
+132-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:27:9-30:64
+133            android:name="com.startapp.sdk.adsbase.consent.ConsentActivity"
+133-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:28:13-76
+134            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+134-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:29:13-87
+135            android:theme="@android:style/Theme.Translucent" />
+135-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:30:13-61
+136        <activity
+136-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:31:9-33:52
+137            android:name="com.startapp.sdk.ads.list3d.List3DActivity"
+137-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:32:13-70
+138            android:theme="@android:style/Theme" />
+138-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:33:13-49
+139        <activity
+139-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:34:9-37:64
+140            android:name="com.startapp.sdk.ads.interstitials.OverlayActivity"
+140-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:35:13-78
+141            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+141-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:36:13-87
+142            android:theme="@android:style/Theme.Translucent" />
+142-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:37:13-61
+143
+144        <service android:name="com.startapp.sdk.cachedservice.BackgroundService" />
+144-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:39:9-84
+144-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:39:18-81
+145        <service
+145-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:40:9-42:72
+146            android:name="com.startapp.sdk.jobs.SchedulerService"
+146-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:41:13-66
+147            android:permission="android.permission.BIND_JOB_SERVICE" />
+147-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:42:13-69
+148
+149        <receiver
+149-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:44:9-50:20
+150            android:name="com.startapp.sdk.adsbase.remoteconfig.BootCompleteListener"
+150-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:45:13-86
+151            android:exported="true" >
+151-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:46:13-36
+152            <intent-filter>
+152-->[com.startapp:inapp-sdk:5.1.0] /home/sandbox/.gradle/caches/transforms-4/fce4949756f60133bd8cd4e3bf7541d9/transformed/inapp-sdk-5.1.0/AndroidManifest.xml:47:13-49:29
+153                <action android:name="android.intent.action.BOOT_COMPLETED" />
+153-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:40:17-78
+153-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:40:25-76
+154            </intent-filter>
+155        </receiver> <!-- Include the AdActivity and InAppPurchaseActivity configChanges and themes. -->
+156        <activity
+156-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:73:9-78:43
+157            android:name="com.google.android.gms.ads.AdActivity"
+157-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:74:13-65
+158            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+158-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:75:13-122
+159            android:exported="false"
+159-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:76:13-37
+160            android:theme="@android:style/Theme.Translucent" />
+160-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:77:13-61
+161
+162        <provider
+162-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:80:9-85:43
+163            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
+163-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:81:13-76
+164            android:authorities="com.eldara.elshalla.mobileadsinitprovider"
+164-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:82:13-73
+165            android:exported="false"
+165-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:83:13-37
+166            android:initOrder="100" />
+166-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:84:13-36
+167
+168        <service
+168-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:87:9-91:43
+169            android:name="com.google.android.gms.ads.AdService"
+169-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:88:13-64
+170            android:enabled="true"
+170-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:89:13-35
+171            android:exported="false" />
+171-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:90:13-37
+172
+173        <activity
+173-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:93:9-97:43
+174            android:name="com.google.android.gms.ads.OutOfContextTestingActivity"
+174-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:94:13-82
+175            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+175-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:95:13-122
+176            android:exported="false" />
+176-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:96:13-37
+177        <activity
+177-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:98:9-105:43
+178            android:name="com.google.android.gms.ads.NotificationHandlerActivity"
+178-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:99:13-82
+179            android:excludeFromRecents="true"
+179-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:100:13-46
+180            android:exported="false"
+180-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:101:13-37
+181            android:launchMode="singleTask"
+181-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:102:13-44
+182            android:taskAffinity=""
+182-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:103:13-36
+183            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+183-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:104:13-72
+184
+185        <property
+185-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:107:9-109:62
+186            android:name="android.adservices.AD_SERVICES_CONFIG"
+186-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:108:13-65
+187            android:resource="@xml/gma_ad_services_config" />
+187-->[com.google.android.gms:play-services-ads-lite:23.6.0] /home/sandbox/.gradle/caches/transforms-4/57f59020f2044a4969164a8c7ce90cbd/transformed/play-services-ads-lite-23.6.0/AndroidManifest.xml:109:13-59
+188
+189        <activity
+189-->[com.google.android.gms:play-services-base:18.0.0] /home/sandbox/.gradle/caches/transforms-4/4d6c4c37d628169ed38190e9515b9d43/transformed/play-services-base-18.0.0/AndroidManifest.xml:20:9-22:45
+190            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+190-->[com.google.android.gms:play-services-base:18.0.0] /home/sandbox/.gradle/caches/transforms-4/4d6c4c37d628169ed38190e9515b9d43/transformed/play-services-base-18.0.0/AndroidManifest.xml:20:19-85
+191            android:exported="false"
+191-->[com.google.android.gms:play-services-base:18.0.0] /home/sandbox/.gradle/caches/transforms-4/4d6c4c37d628169ed38190e9515b9d43/transformed/play-services-base-18.0.0/AndroidManifest.xml:22:19-43
+192            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+192-->[com.google.android.gms:play-services-base:18.0.0] /home/sandbox/.gradle/caches/transforms-4/4d6c4c37d628169ed38190e9515b9d43/transformed/play-services-base-18.0.0/AndroidManifest.xml:21:19-78
+193
+194        <meta-data
+194-->[com.google.android.gms:play-services-basement:18.4.0] /home/sandbox/.gradle/caches/transforms-4/0404c6b996535772d00269f0c59d6869/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+195            android:name="com.google.android.gms.version"
+195-->[com.google.android.gms:play-services-basement:18.4.0] /home/sandbox/.gradle/caches/transforms-4/0404c6b996535772d00269f0c59d6869/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+196            android:value="@integer/google_play_services_version" />
+196-->[com.google.android.gms:play-services-basement:18.4.0] /home/sandbox/.gradle/caches/transforms-4/0404c6b996535772d00269f0c59d6869/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+197
+198        <provider
+198-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:31:9-39:20
+199            android:name="androidx.startup.InitializationProvider"
+199-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:32:13-67
+200            android:authorities="com.eldara.elshalla.androidx-startup"
+200-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:33:13-68
+201            android:exported="false" >
+201-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:34:13-37
+202            <meta-data
+202-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:36:13-38:52
+203                android:name="androidx.work.WorkManagerInitializer"
+203-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:37:17-68
+204                android:value="androidx.startup" />
+204-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:38:17-49
+205        </provider>
+206
+207        <service
+207-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:41:9-46:35
+208            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+208-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:42:13-88
+209            android:directBootAware="false"
+209-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:43:13-44
+210            android:enabled="@bool/enable_system_alarm_service_default"
+210-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:44:13-72
+211            android:exported="false" />
+211-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:45:13-37
+212        <service
+212-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:47:9-53:35
+213            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+213-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:48:13-84
+214            android:directBootAware="false"
+214-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:49:13-44
+215            android:enabled="@bool/enable_system_job_service_default"
+215-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:50:13-70
+216            android:exported="true"
+216-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:51:13-36
+217            android:permission="android.permission.BIND_JOB_SERVICE" />
+217-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:52:13-69
+218        <service
+218-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:54:9-59:35
+219            android:name="androidx.work.impl.foreground.SystemForegroundService"
+219-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:55:13-81
+220            android:directBootAware="false"
+220-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:56:13-44
+221            android:enabled="@bool/enable_system_foreground_service_default"
+221-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:57:13-77
+222            android:exported="false" />
+222-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:58:13-37
+223
+224        <receiver
+224-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:61:9-66:35
+225            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+225-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:62:13-88
+226            android:directBootAware="false"
+226-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:63:13-44
+227            android:enabled="true"
+227-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:64:13-35
+228            android:exported="false" />
+228-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:65:13-37
+229        <receiver
+229-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:67:9-77:20
+230            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+230-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:68:13-106
+231            android:directBootAware="false"
+231-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:69:13-44
+232            android:enabled="false"
+232-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:70:13-36
+233            android:exported="false" >
+233-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:71:13-37
+234            <intent-filter>
+234-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:73:13-76:29
+235                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+235-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:74:17-87
+235-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:74:25-84
+236                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+236-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:75:17-90
+236-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:75:25-87
+237            </intent-filter>
+238        </receiver>
+239        <receiver
+239-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:78:9-88:20
+240            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+240-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:79:13-104
+241            android:directBootAware="false"
+241-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:80:13-44
+242            android:enabled="false"
+242-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:81:13-36
+243            android:exported="false" >
+243-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:82:13-37
+244            <intent-filter>
+244-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:84:13-87:29
+245                <action android:name="android.intent.action.BATTERY_OKAY" />
+245-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:85:17-77
+245-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:85:25-74
+246                <action android:name="android.intent.action.BATTERY_LOW" />
+246-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:86:17-76
+246-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:86:25-73
+247            </intent-filter>
+248        </receiver>
+249        <receiver
+249-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:89:9-99:20
+250            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+250-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:90:13-104
+251            android:directBootAware="false"
+251-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:91:13-44
+252            android:enabled="false"
+252-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:92:13-36
+253            android:exported="false" >
+253-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:93:13-37
+254            <intent-filter>
+254-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:95:13-98:29
+255                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+255-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:96:17-83
+255-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:96:25-80
+256                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+256-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:97:17-82
+256-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:97:25-79
+257            </intent-filter>
+258        </receiver>
+259        <receiver
+259-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:100:9-109:20
+260            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+260-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:101:13-103
+261            android:directBootAware="false"
+261-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:102:13-44
+262            android:enabled="false"
+262-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:103:13-36
+263            android:exported="false" >
+263-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:104:13-37
+264            <intent-filter>
+264-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:106:13-108:29
+265                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+265-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:107:17-79
+265-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:107:25-76
+266            </intent-filter>
+267        </receiver>
+268        <receiver
+268-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:110:9-121:20
+269            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+269-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:111:13-88
+270            android:directBootAware="false"
+270-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:112:13-44
+271            android:enabled="false"
+271-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:113:13-36
+272            android:exported="false" >
+272-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:114:13-37
+273            <intent-filter>
+273-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:116:13-120:29
+274                <action android:name="android.intent.action.BOOT_COMPLETED" />
+274-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:40:17-78
+274-->/tmp/elshalla/android/app/src/main/AndroidManifest.xml:40:25-76
+275                <action android:name="android.intent.action.TIME_SET" />
+275-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:118:17-73
+275-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:118:25-70
+276                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+276-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:119:17-81
+276-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:119:25-78
+277            </intent-filter>
+278        </receiver>
+279        <receiver
+279-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:122:9-131:20
+280            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+280-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:123:13-99
+281            android:directBootAware="false"
+281-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:124:13-44
+282            android:enabled="@bool/enable_system_alarm_service_default"
+282-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:125:13-72
+283            android:exported="false" >
+283-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:126:13-37
+284            <intent-filter>
+284-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:128:13-130:29
+285                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+285-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:129:17-98
+285-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:129:25-95
+286            </intent-filter>
+287        </receiver>
+288        <receiver
+288-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:132:9-142:20
+289            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+289-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:133:13-78
+290            android:directBootAware="false"
+290-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:134:13-44
+291            android:enabled="true"
+291-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:135:13-35
+292            android:exported="true"
+292-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:136:13-36
+293            android:permission="android.permission.DUMP" >
+293-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:137:13-57
+294            <intent-filter>
+294-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:139:13-141:29
+295                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+295-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:140:17-88
+295-->[androidx.work:work-runtime:2.7.0] /home/sandbox/.gradle/caches/transforms-4/f3d6b7050890faca2d93f3efba6df0ba/transformed/work-runtime-2.7.0/AndroidManifest.xml:140:25-85
+296            </intent-filter>
+297        </receiver>
+298
+299        <uses-library
+299-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] /home/sandbox/.gradle/caches/transforms-4/70197be6f42f79dfb07ed83aa2c256ea/transformed/ads-adservices-1.0.0-beta05/AndroidManifest.xml:23:9-25:40
+300            android:name="android.ext.adservices"
+300-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] /home/sandbox/.gradle/caches/transforms-4/70197be6f42f79dfb07ed83aa2c256ea/transformed/ads-adservices-1.0.0-beta05/AndroidManifest.xml:24:13-50
+301            android:required="false" />
+301-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] /home/sandbox/.gradle/caches/transforms-4/70197be6f42f79dfb07ed83aa2c256ea/transformed/ads-adservices-1.0.0-beta05/AndroidManifest.xml:25:13-37
+302
+303        <service
+303-->[androidx.room:room-runtime:2.2.5] /home/sandbox/.gradle/caches/transforms-4/5682d363349187502c77235dbbd48cbf/transformed/room-runtime-2.2.5/AndroidManifest.xml:25:9-28:40
+304            android:name="androidx.room.MultiInstanceInvalidationService"
+304-->[androidx.room:room-runtime:2.2.5] /home/sandbox/.gradle/caches/transforms-4/5682d363349187502c77235dbbd48cbf/transformed/room-runtime-2.2.5/AndroidManifest.xml:26:13-74
+305            android:directBootAware="true"
+305-->[androidx.room:room-runtime:2.2.5] /home/sandbox/.gradle/caches/transforms-4/5682d363349187502c77235dbbd48cbf/transformed/room-runtime-2.2.5/AndroidManifest.xml:27:13-43
+306            android:exported="false" />
+306-->[androidx.room:room-runtime:2.2.5] /home/sandbox/.gradle/caches/transforms-4/5682d363349187502c77235dbbd48cbf/transformed/room-runtime-2.2.5/AndroidManifest.xml:28:13-37
+307    </application>
+308
+309</manifest>

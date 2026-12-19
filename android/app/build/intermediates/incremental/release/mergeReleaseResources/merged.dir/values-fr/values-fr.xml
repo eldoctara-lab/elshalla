@@ -25,5 +25,31 @@
     <string name="common_open_on_phone">Ouvrir sur le téléphone</string>
     <string name="common_signin_button_text">Se connecter</string>
     <string name="common_signin_button_text_long">Se connecter avec Google</string>
+    <string msgid="3260749812566568062" name="copy_toast_msg">"Lien copié dans le presse-papiers"</string>
+    <string msgid="4566929209979330987" name="fallback_menu_item_copy_link">"Copier le lien"</string>
+    <string msgid="3413186855122069269" name="fallback_menu_item_open_in_browser">"Ouvrir dans un navigateur"</string>
+    <string msgid="7145444925855055364" name="fallback_menu_item_share_link">"Partager le lien"</string>
+    <string name="native_body">Corps</string>
+    <string name="native_headline">Titre</string>
+    <string name="native_media_view">Vue multimédia</string>
+    <string name="notifications_permission_confirm">Autoriser</string>
+    <string name="notifications_permission_decline">Ne pas autoriser</string>
+    <string name="notifications_permission_title">Autoriser l\'appli à vous envoyer des notifications ?</string>
+    <string name="offline_dialog_image_description">Icône</string>
+    <string name="offline_dialog_text">Merci de votre intérêt.\nNous partagerons plus d\'informations quand vous serez de nouveau en ligne.</string>
+    <string name="offline_notification_title">Connexion Internet rétablie ! Reprenez là où vous vous êtes arrêté</string>
+    <string name="offline_notification_title_with_advertiser">Connexion Internet rétablie ! Continuez à découvrir %s</string>
+    <string name="offline_opt_in_confirm">OK</string>
+    <string name="offline_opt_in_decline">Non, merci</string>
+    <string name="offline_opt_in_message">Nous vous enverrons une notification contenant un lien vers le site de l\'annonceur.</string>
+    <string name="offline_opt_in_title">Ouvrez l\'annonce lorsque vous serez à nouveau en ligne.</string>
+    <string name="s1">Enregistrer l\'image</string>
+    <string name="s2">Autoriser l\'annonce à stocker l\'image dans la galerie d\'images ?</string>
+    <string name="s3">Accepter</string>
+    <string name="s4">Refuser</string>
+    <string name="s5">Créer un événement d\'agenda</string>
+    <string name="s6">Autoriser l\'annonce à créer un événement d\'agenda ?</string>
+    <string name="s7">Annonce test</string>
     <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string name="watermark_label_prefix">AdMob - </string>
 </resources>

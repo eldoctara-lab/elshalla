@@ -1,4 +1,7 @@
 com.eldara.elshalla
+attr adSize
+attr adSizes
+attr adUnitId
 attr alpha
 attr buttonSize
 attr circleCrop
@@ -22,8 +25,16 @@ attr queryPatterns
 attr scopeUris
 attr shortcutMatchRequired
 attr ttcIndex
+bool enable_system_alarm_service_default
+bool enable_system_foreground_service_default
+bool enable_system_job_service_default
+bool workmanager_test_configuration
 color androidx_core_ripple_material_light
 color androidx_core_secondary_text_default_material_light
+color browser_actions_bg_grey
+color browser_actions_divider_color
+color browser_actions_text_color
+color browser_actions_title_color
 color call_notification_answer_color
 color call_notification_decline_color
 color common_google_signin_btn_text_dark
@@ -39,6 +50,8 @@ color common_google_signin_btn_text_light_pressed
 color common_google_signin_btn_tint
 color notification_action_color_filter
 color notification_icon_bg_color
+dimen browser_actions_context_menu_max_width
+dimen browser_actions_context_menu_min_padding
 dimen compat_button_inset_horizontal_material
 dimen compat_button_inset_vertical_material
 dimen compat_button_padding_horizontal_material
@@ -61,6 +74,9 @@ dimen notification_small_icon_size_as_large
 dimen notification_subtext_size
 dimen notification_top_pad
 dimen notification_top_pad_large_text
+drawable admob_close_button_black_circle_white_cross
+drawable admob_close_button_white_circle_black_cross
+drawable admob_close_button_white_cross
 drawable common_full_open_on_phone
 drawable common_google_signin_btn_icon_dark
 drawable common_google_signin_btn_icon_dark_focused
@@ -90,6 +106,7 @@ drawable ic_call_decline
 drawable ic_call_decline_low
 drawable ic_launcher_bg
 drawable ic_launcher_fg
+drawable ic_notif
 drawable notification_action_background
 drawable notification_bg
 drawable notification_bg_low
@@ -103,6 +120,8 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable offline_dialog_background
+drawable offline_dialog_default_icon_42dp
 id accessibility_action_clickable_span
 id accessibility_custom_action_0
 id accessibility_custom_action_1
@@ -146,6 +165,11 @@ id adjust_width
 id async
 id auto
 id blocking
+id browser_actions_header_text
+id browser_actions_menu_item_icon
+id browser_actions_menu_item_text
+id browser_actions_menu_items
+id browser_actions_menu_view
 id chronometer
 id dark
 id dialog_button
@@ -157,6 +181,7 @@ id icon_group
 id icon_only
 id info
 id italic
+id layout
 id light
 id line1
 id line3
@@ -165,6 +190,9 @@ id normal
 id notification_background
 id notification_main_column
 id notification_main_column_container
+id offline_dialog_advertiser_name
+id offline_dialog_image
+id offline_dialog_text
 id right_icon
 id right_side
 id standard
@@ -189,6 +217,9 @@ id view_tree_lifecycle_owner
 id wide
 integer google_play_services_version
 integer status_bar_notification_info_maxnum
+layout admob_empty_layout
+layout browser_actions_context_menu_page
+layout browser_actions_context_menu_row
 layout custom_dialog
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
@@ -198,8 +229,10 @@ layout notification_template_custom_big
 layout notification_template_icon_group
 layout notification_template_part_chronometer
 layout notification_template_part_time
+layout offline_ads_dialog
 mipmap ic_launcher
 mipmap ic_launcher_round
+string androidx_startup
 string app_name
 string call_notification_answer_action
 string call_notification_answer_video_action
@@ -226,14 +259,42 @@ string common_google_play_services_wear_update_text
 string common_open_on_phone
 string common_signin_button_text
 string common_signin_button_text_long
+string copy_toast_msg
+string fallback_menu_item_copy_link
+string fallback_menu_item_open_in_browser
+string fallback_menu_item_share_link
+string native_body
+string native_headline
+string native_media_view
+string notifications_permission_confirm
+string notifications_permission_decline
+string notifications_permission_title
+string offline_dialog_image_description
+string offline_dialog_text
+string offline_notification_title
+string offline_notification_title_with_advertiser
+string offline_opt_in_confirm
+string offline_opt_in_decline
+string offline_opt_in_message
+string offline_opt_in_title
+string s1
+string s2
+string s3
+string s4
+string s5
+string s6
+string s7
 string status_bar_notification_info_overflow
+string watermark_label_prefix
 style TextAppearance_Compat_Notification
 style TextAppearance_Compat_Notification_Info
 style TextAppearance_Compat_Notification_Line2
 style TextAppearance_Compat_Notification_Time
 style TextAppearance_Compat_Notification_Title
+style Theme_IAPTheme
 style Widget_Compat_NotificationActionContainer
 style Widget_Compat_NotificationActionText
+styleable AdsAttrs adSize adSizes adUnitId
 styleable Capability queryPatterns shortcutMatchRequired
 styleable ColorStateListItem android_color android_alpha android_lStar alpha lStar
 styleable FontFamily fontProviderAuthority fontProviderCerts fontProviderFetchStrategy fontProviderFetchTimeout fontProviderPackage fontProviderQuery fontProviderSystemFontFamily
@@ -243,3 +304,5 @@ styleable GradientColorItem android_color android_offset
 styleable LoadingImageView circleCrop imageAspectRatio imageAspectRatioAdjust
 styleable SignInButton buttonSize colorScheme scopeUris
 xml file_paths
+xml gma_ad_services_config
+xml image_share_filepaths

@@ -1,4 +1,10 @@
-#Sat Dec 19 05:36:24 EET 2026
+#Sat Dec 19 06:42:28 EET 2026
+base.2=/tmp/elshalla/android/app/build/intermediates/dex/release/mergeDexRelease/classes2.dex
+path.2=classes2.dex
+base.1=/tmp/elshalla/android/app/build/intermediates/global_synthetics_dex/release/mergeReleaseGlobalSynthetics/classes.dex
+path.1=classes.dex
 base.0=/tmp/elshalla/android/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
+renamed.2=classes3.dex
+renamed.1=classes2.dex
 renamed.0=classes.dex
 path.0=classes.dex

@@ -13,7 +13,20 @@ import org.json.JSONObject;
 public class UpdateChecker {
     public static final String FEED = "https://api.github.com/repos/eldoctara-lab/elshalla/releases/latest";
     public static final String PAGES_APK = "https://eldoctara-lab.github.io/elshalla/Karkaba.apk";
+    public static final String LATEST_PAGE = "https://github.com/eldoctara-lab/elshalla/releases/latest";
     public static final String ASSET_NAME = "Karkaba.apk";
+
+    /** Mutable only so tests can point the checker at a local server. */
+    static String feedUrl = FEED;
+    static String pagesApkUrl = PAGES_APK;
+    static String latestPageUrl = LATEST_PAGE;
+
+    /** Timeouts for the check that runs at launch: short, so a slow network cannot hold the game back. */
+    static int connectTimeoutMs = 8000;
+    static int readTimeoutMs = 10000;
+
+    static void useShortTimeouts() { connectTimeoutMs = 3500; readTimeoutMs = 4500; }
+    static void useLongTimeouts() { connectTimeoutMs = 8000; readTimeoutMs = 10000; }
 
     public static class Info {
         public int versionCode;
@@ -60,16 +73,14 @@ public class UpdateChecker {
         return i;
     }
 
-    public static final String LATEST_PAGE = "https://github.com/eldoctara-lab/elshalla/releases/latest";
-
     /** API feed first; if it fails (rate limit, parse), read the tag from the releases/latest redirect. */
     public static Info fetchLatestRobust() throws Exception {
         String e1;
-        try { return fetchLatest(FEED); } catch (Exception e) { e1 = String.valueOf(e.getMessage()); }
+        try { return fetchLatest(feedUrl); } catch (Exception e) { e1 = String.valueOf(e.getMessage()); }
         try {
-            HttpURLConnection c = (HttpURLConnection) new URL(LATEST_PAGE).openConnection();
+            HttpURLConnection c = (HttpURLConnection) new URL(latestPageUrl).openConnection();
             c.setInstanceFollowRedirects(false);
-            c.setConnectTimeout(8000); c.setReadTimeout(10000);
+            c.setConnectTimeout(connectTimeoutMs); c.setReadTimeout(readTimeoutMs);
             c.setRequestProperty("User-Agent", "Karkaba-App");
             int code = c.getResponseCode();
             String loc = c.getHeaderField("Location");
@@ -86,9 +97,9 @@ public class UpdateChecker {
         }
     }
 
-    public static Info fetchLatest(String feedUrl) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(feedUrl).openConnection();
-        c.setConnectTimeout(8000); c.setReadTimeout(10000);
+    public static Info fetchLatest(String url) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(connectTimeoutMs); c.setReadTimeout(readTimeoutMs);
         c.setRequestProperty("Accept", "application/vnd.github+json");
         c.setRequestProperty("User-Agent", "Karkaba-App");
         try {
@@ -126,16 +137,25 @@ public class UpdateChecker {
 
     /** Downloads the APK (Pages copy first, then the release asset) and checks size and sha256. */
     public static File download(Info info, File dir, Progress p) throws Exception {
-        dir.mkdirs();
-        File out = new File(dir, "Karkaba-" + info.versionCode + ".apk");
-        String[] urls = new String[] { PAGES_APK, info.assetUrl };
+        Exception last = null;
+        String[] urls = new String[] { pagesApkUrl, info.assetUrl };
         for (String u : urls) {
             if (u == null || u.isEmpty()) continue;
-            if (out.exists()) out.delete();
-            if (!tryDownload(u, out, info.size, p)) continue;
-            if (info.sha256 != null && !info.sha256.equals(sha256(out))) { out.delete(); continue; }
-            return out;
+            try { return downloadOne(info, u, dir, p); } catch (Exception e) { last = e; }
         }
-        throw new Exception("download failed or checksum mismatch");
+        throw last != null ? last : new Exception("no download url");
+    }
+
+    /** Downloads from one specific url, verifying size and sha256 when they are known. */
+    public static File downloadOne(Info info, String url, File dir, Progress p) throws Exception {
+        dir.mkdirs();
+        File out = new File(dir, "Karkaba-" + info.versionCode + ".apk");
+        if (out.exists()) out.delete();
+        if (!tryDownload(url, out, info.size, p)) throw new Exception("download failed: " + url);
+        if (info.sha256 != null && !info.sha256.equals(sha256(out))) {
+            out.delete();
+            throw new Exception("checksum mismatch: " + url);
+        }
+        return out;
     }
 }

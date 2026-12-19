@@ -25,5 +25,31 @@
     <string name="common_open_on_phone">פתח בטלפון</string>
     <string name="common_signin_button_text">כניסה</string>
     <string name="common_signin_button_text_long">‏היכנס באמצעות Google</string>
+    <string msgid="3260749812566568062" name="copy_toast_msg">"הקישור הועתק ללוח"</string>
+    <string msgid="4566929209979330987" name="fallback_menu_item_copy_link">"העתקת הקישור"</string>
+    <string msgid="3413186855122069269" name="fallback_menu_item_open_in_browser">"פתיחה בדפדפן"</string>
+    <string msgid="7145444925855055364" name="fallback_menu_item_share_link">"לשיתוף הקישור"</string>
+    <string name="native_body">גוף המודעה</string>
+    <string name="native_headline">כותרת</string>
+    <string name="native_media_view">תצוגת המדיה</string>
+    <string name="notifications_permission_confirm">אישור</string>
+    <string name="notifications_permission_decline">אין אישור</string>
+    <string name="notifications_permission_title">לאפשר לאפליקציה לשלוח לך התראות?</string>
+    <string name="offline_dialog_image_description">סמל</string>
+    <string name="offline_dialog_text">‏תודה על ההתעניינות.\nנשתף עוד מידע ברגע שיהיה שוב חיבור לאינטרנט.</string>
+    <string name="offline_notification_title">החיבור לאינטרנט חזר. נמשיך בדיוק מאיפה שהפסקנו</string>
+    <string name="offline_notification_title_with_advertiser">החיבור לאינטרנט חזר. עכשיו אפשר להמשיך לקרוא על %s</string>
+    <string name="offline_opt_in_confirm">אישור</string>
+    <string name="offline_opt_in_decline">לא תודה</string>
+    <string name="offline_opt_in_message">נשלח לך התראה עם קישור לאתר המפרסם.</string>
+    <string name="offline_opt_in_title">יש לפתוח את המודעה כשיתחדש החיבור לאינטרנט.</string>
+    <string name="s1">שמור את התמונה</string>
+    <string name="s2">האם לאפשר למודעה לאחסן תמונה בגלריית התמונות?</string>
+    <string name="s3">קבל</string>
+    <string name="s4">דחה</string>
+    <string name="s5">צור אירוע ביומן</string>
+    <string name="s6">האם לאפשר למודעה ליצור אירוע ביומן?</string>
+    <string name="s7">מודעת בדיקה</string>
     <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string name="watermark_label_prefix">AdMob – </string>
 </resources>

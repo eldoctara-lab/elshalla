@@ -4,6 +4,7 @@ window.Shalla = (() => {
   const app = () => document.getElementById("app");
   const games = [];
   let current = null;
+  let matchActive = false;
   let playerNames = [];
   const settings = { rounds: 0, level: "هادي", pack: "" };
 
@@ -14,41 +15,81 @@ window.Shalla = (() => {
   };
   settings.sound = store.get("sound", true);
   let audioCtx = null;
+  const AU = { music: null, effects: new Set(), oscillators: new Set(), timers: new Set() };
   function beep(freq, dur, type) {
-    if (!settings.sound) return;
+    if (!settings.sound || document.hidden) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = type || "sine"; o.frequency.value = freq;
       g.gain.value = 0.05;
       o.connect(g); g.connect(audioCtx.destination);
+      AU.oscillators.add(o);
+      o.addEventListener("ended", () => AU.oscillators.delete(o), { once: true });
       o.start(); o.stop(audioCtx.currentTime + (dur || 0.08));
     } catch (e) {}
   }
   // ---------- صوت ومؤثرات (ملفات محلية جوه التطبيق، وبنسكت لو مش موجودة) ----------
-  const AU = { music: null };
   function sfx(name) {
-    if (!settings.sound) return;
+    if (!settings.sound || document.hidden) return;
     try {
       const a = new Audio("assets/audio/sfx_" + name + ".ogg");
       a.volume = 0.6;
+      AU.effects.add(a);
+      const clear = () => AU.effects.delete(a);
+      a.addEventListener("ended", clear, { once: true });
+      a.addEventListener("error", clear, { once: true });
       const pr = a.play();
-      if (pr && pr.catch) pr.catch(() => {});
+      if (pr && pr.catch) pr.catch(clear);
     } catch (e) {}
   }
   function musicStart() {
-    if (AU.music || !settings.sound) return;
+    if (AU.music || !settings.sound || document.hidden || matchActive) return;
     try {
-      const m = new Audio("assets/audio/music_" + (1 + Math.floor(Math.random() * 20)) + ".ogg");
+      const m = new Audio("assets/audio/monkeys-spinning-monkeys.mp3");
       m.loop = true; m.volume = 0.16;
+      AU.music = m;
       const pr = m.play();
-      if (pr && pr.then) pr.then(() => { AU.music = m; }).catch(() => {});
+      if (pr && pr.then) pr.then(() => {
+        if (document.hidden || !settings.sound) { m.pause(); if (AU.music === m) AU.music = null; }
+      }).catch(() => { if (AU.music === m) AU.music = null; });
     } catch (e) {}
   }
-  function musicStop() { if (AU.music) { try { AU.music.pause(); } catch (e) {} AU.music = null; } }
-  function buzz(ms) { if (settings.sound && navigator.vibrate) { try { navigator.vibrate(ms || 14); } catch (e) {} } }
+  function musicPause() {
+    if (AU.music) { try { AU.music.pause(); } catch (e) {} }
+  }
+  function musicResume() {
+    if (!settings.sound || document.hidden || matchActive) return;
+    if (!AU.music) { musicStart(); return; }
+    try {
+      const pr = AU.music.play();
+      if (pr && pr.catch) pr.catch(() => { if (!matchActive && settings.sound) { AU.music = null; musicStart(); } });
+    } catch (e) {}
+  }
+  function musicStop() {
+    if (AU.music) { try { AU.music.pause(); AU.music.currentTime = 0; } catch (e) {} AU.music = null; }
+  }
+  function setMatchActive(active) {
+    matchActive = !!active;
+    if (matchActive) musicPause(); else musicResume();
+    try { if (window.KarkabaApp && window.KarkabaApp.setMatchActive) window.KarkabaApp.setMatchActive(matchActive); } catch (e) {}
+  }
+  function stopAllAudio() {
+    musicStop();
+    AU.effects.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (e) {} });
+    AU.effects.clear();
+    AU.oscillators.forEach(o => { try { o.stop(); } catch (e) {} });
+    AU.oscillators.clear();
+    AU.timers.forEach(id => clearTimeout(id));
+    AU.timers.clear();
+  }
+  function delayedBeep(freq, dur, delay) {
+    const id = setTimeout(() => { AU.timers.delete(id); beep(freq, dur); }, delay);
+    AU.timers.add(id);
+  }
+  function buzz(ms) { if (settings.sound && !document.hidden && navigator.vibrate) { try { navigator.vibrate(ms || 14); } catch (e) {} } }
   function tap() { beep(640, 0.05, "triangle"); buzz(12); sfx("tap"); }
-  function winSound() { sfx("win"); beep(660, 0.12); setTimeout(() => beep(880, 0.16), 130); setTimeout(() => beep(1100, 0.2), 280); }
+  function winSound() { sfx("win"); beep(660, 0.12); delayedBeep(880, 0.16, 130); delayedBeep(1100, 0.2, 280); }
 
   // تصنيف الألعاب في الصفحة الرئيسية
   const CATS = {
@@ -66,7 +107,7 @@ window.Shalla = (() => {
 
   // الإيموجي اللي شغال كأيقونة/زرار/صورة لعبة بيتحول لـ SVG.
   // إيموجي محتوى اللعبة نفسه (زي «خمّن من الإيموجي» أو حزم الكروت) مش بيتلمس.
-  const ICON_SLOT = ".btn,.mini,.cta-main,.cta-apk,.icbtn,.backbtn,.logo,.em,.hero-logo,.dice,.brand,.foot-brand,.foot-links,.chip,.opt,.pill,.soon-tag,.vote-btn,.stepper button,.pl,.gametitle,.topbar button,.optrow,.step b,.badge,.tagline,.bomb,.sub,.step p,.bombwrap,.center,.card li,.card ol li";
+  const ICON_SLOT = ".btn,.mini,.cta-main,.cta-apk,.icbtn,.backbtn,.logo,.em,.hero-logo,.dice,.brand,.foot-brand,.foot-links,.chip,.opt,.pill,.soon-tag,.vote-btn,.stepper button,.pl,.gametitle,.topbar button,.optrow,.step b,.step p,.badge,.tagline,.bomb,.sub,.bombwrap,.center,.card li,.card ol li";
   const CONTENT_KEEP = ".word,.big,.bigemoji,.hint,.qcell,[data-keep],input,textarea,.names,.votelist .vote-btn span";
   const EMO_SEQ = /([\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}])\uFE0F?/gu;
 
@@ -124,7 +165,6 @@ window.Shalla = (() => {
   }
   const ARD = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
   function ar(n) { return String(n).replace(/\d/g, d => ARD[+d]); }
-  // أرقام عربية + جمع صح للكلام المصري
   function pts(n) {
     n = Math.round(Number(n) || 0);
     if (n === 0) return "٠ نقط";
@@ -245,6 +285,7 @@ window.Shalla = (() => {
       playerNames = [...box.querySelectorAll("input")].map((inp, i) => inp.value.trim() || ("لاعب " + ar(i + 1)));
       store.set("names", playerNames);
       scr.remove();
+      setMatchActive(true);
       onStart(n);
     };
     root.appendChild(scr);
@@ -405,7 +446,7 @@ window.Shalla = (() => {
     show(root, scr);
   }
 
-  // ---------- شريط الوقت: يحوّل أي عدّاد لشريط عريض وواضح ----------
+  // ---------- شريط الوقت ----------
   function parseNum(txt) {
     const s2 = String(txt || "").replace(/[٠-٩]/g, d => String(ARD.indexOf(d))).replace(/[^0-9]/g, "");
     return s2 ? parseInt(s2, 10) : 0;
@@ -436,7 +477,7 @@ window.Shalla = (() => {
     });
   }
 
-  // ---------- رد فعل واضح للصح والغلط ----------
+  // ---------- رد فعل الصح والغلط ----------
   function flash(kind) {
     const el = h(`<div class="fxflash ${kind}" aria-hidden="true"></div>`);
     document.body.appendChild(el);
@@ -469,18 +510,10 @@ window.Shalla = (() => {
   }
 
   // ---------- confetti burst ----------
-  // ---------- إعلانات Monetag (بعد جولة، مش في نص اللعب) ----------
-  function isOwner() {
-    try {
-      if (location.search.indexOf("owner=1") >= 0) store.set("owner", true);
-      return store.get("owner", false) === true;
-    } catch (e) { return false; }
-  }
-  const AD_VIG_ZONE = "12411038";
-  let vigLoaded = false;
+  // ---------- Native in-app interstitials (Android bridge only) ----------
   function maybeAd() {
-    if (isOwner()) return;
     if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    if (!window.KarkabaApp || !window.KarkabaApp.interstitial) return;
     const now = Date.now();
     const st = store.get("ads", { plays: 0, last: 0, hour: 0, hourStart: 0 });
     st.plays = (st.plays || 0) + 1;
@@ -490,18 +523,57 @@ window.Shalla = (() => {
     if (!due) return;
     st.last = now; st.hour = (st.hour || 0) + 1;
     store.set("ads", st);
-    try {
-      const v = document.createElement("script");
-      v.id = "shallaVig";
-      v.dataset.zone = AD_VIG_ZONE;
-      v.src = "https://n6wxm.com/vignette.min.js";
-      v.async = true;
-      document.body.appendChild(v);
-      vigLoaded = true;
-    } catch (e) {}
+    try { window.KarkabaApp.interstitial(); } catch (e) {}
+  }
+
+  (function () {
+    var taps = 0, tt = 0;
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains("credit")) return;
+      var n = Date.now(); if (n - tt > 2500) taps = 0; tt = n; taps++;
+      if (taps >= 7) { taps = 0; try { if (window.KarkabaApp && window.KarkabaApp.showLog) window.KarkabaApp.showLog(); } catch (e) {} }
+    }, true);
+  })();
+
+  (function () {
+    var n1 = 0, t1 = 0;
+    function setVer() {
+      var el = document.querySelector(".ver");
+      if (!el) return;
+      var txt = "نسخة ويب";
+      try { if (window.KarkabaApp && window.KarkabaApp.versionCode) txt = "نسخة " + window.KarkabaApp.versionCode() + " (" + window.KarkabaApp.versionName() + ")"; } catch (e) {}
+      if (el.textContent !== txt) el.textContent = txt;
+    }
+    new MutationObserver(setVer).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains("ver")) return;
+      var n = Date.now(); if (n - t1 > 2000) n1 = 0; t1 = n; n1++;
+      if (!window.KarkabaApp) return;
+      if (n1 === 3) { try { window.KarkabaApp.checkUpdate(); } catch (x) {} }
+      if (n1 >= 5) { n1 = 0; try { window.KarkabaApp.testAd(); } catch (x) {} }
+    }, true);
+  })();
+
+  function addSmartlinkButton(root) {
+    if (!window.KarkabaApp || typeof window.KarkabaApp.openSmartlink !== "function") return;
+    const screens = root.querySelectorAll(".scr");
+    const resultScreen = screens[screens.length - 1];
+    if (!resultScreen || resultScreen.querySelector("[data-smartlink]")) return;
+    const button = h(`<button class="btn ghost" type="button" data-smartlink>شاهد إعلان</button>`);
+    const navButtons = resultScreen.querySelectorAll(".btn");
+    if (navButtons.length) resultScreen.insertBefore(button, navButtons[navButtons.length - 1]);
+    else resultScreen.appendChild(button);
+    button.addEventListener("click", () => {
+      tap();
+      try { window.KarkabaApp.openSmartlink(); } catch (e) {}
+    });
   }
 
   function celebrate(root) {
+    setMatchActive(false);
+    addSmartlinkButton(root);
     winSound();
     maybeAd();
     const wrap = h(`<div class="confetti-wrap"></div>`);
@@ -514,7 +586,7 @@ window.Shalla = (() => {
       p.style.right = (Math.random() * 96) + "%";
       p.style.animationDuration = (1.5 + Math.random() * 1.3) + "s";
       p.style.animationDelay = (Math.random() * 0.35) + "s";
-      p.style.fontSize = (18 + Math.random() * 20) + "px";
+      p.style.fontSize = (18 + Math.random() * 8) + "px";
       wrap.appendChild(p);
     }
     const burst = h(`<div style="position:fixed;inset:0;pointer-events:none;font-size:52px;display:flex;align-items:center;justify-content:center">
@@ -543,7 +615,7 @@ window.Shalla = (() => {
       const el2 = h(`<div class="scr">${backbar(title)}
         <div class="logo">🛜</div><h2>اللعب المحلي في التطبيق بس</h2>
         <p class="sub">اللعب على أكتر من موبايل بواي فاي أو هوتسبوت (من غير إنترنت) شغال في نسخة الأندرويد بس. على الموقع العب «نفس الموبايل».</p>
-        <a class="btn" href="download/" style="text-decoration:none;text-align:center">📲 حمّل نسخة أندرويد</a>
+        <a class="btn" href="apk.html" style="text-decoration:none;text-align:center">📲 حمّل نسخة أندرويد</a>
         <button class="btn ghost" data-back>رجوع</button></div>`);
       root.appendChild(el2); wireHome(el2); show(root, el2);
       el2.querySelector("[data-back]").onclick = () => { el2.remove(); show(root, el); };
@@ -597,7 +669,7 @@ window.Shalla = (() => {
     setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 300); }, 2200);
   }
 
-  const INVITE_URL = "https://eldoctara-lab.github.io/elshalla/download/";
+  const INVITE_URL = "https://eldoctara-lab.github.io/elshalla/apk.html";
   window.karkabaInvite = function (roomCode) {
     let msg = "يا شباب! نزّلت كركبة 🎲 ألعاب سهرة مصرية بموبايل واحد، من غير نت ولا تسجيل. حمّلوها من هنا 👇\n" + INVITE_URL;
     if (roomCode) msg += "\nوبعدين ادخلوا «غرفة كركبة» واكتبوا كود الغرفة: " + roomCode + " (على نفس الواي فاي)";
@@ -605,6 +677,23 @@ window.Shalla = (() => {
     try { window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank"); }
     catch (e) { try { if (navigator.share) navigator.share({ text: msg }); } catch (x) {} }
   };
+
+  function showCredits() {
+    if (document.querySelector("[data-credits-screen]")) return;
+    const screen = h(`<div data-credits-screen role="dialog" aria-modal="true" aria-labelledby="credits-title" style="position:fixed;inset:0;z-index:300;background:rgba(5,6,15,.96);overflow:auto;padding:20px;color:#f4f7ff">
+      <div class="backbar"><button type="button" class="backbtn" data-close-credits>🏠 كركبة</button><span class="gametitle">الحقوق</span></div>
+      <div class="card" style="max-width:640px;margin:20px auto;padding:24px">
+        <h2 id="credits-title">موسيقى الخلفية</h2>
+        <p dir="ltr" style="text-align:left;word-break:break-word">"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com)</p>
+        <p dir="ltr" style="text-align:left">Licensed under Creative Commons: By Attribution 4.0 License</p>
+        <p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#8be9ff">Creative Commons Attribution 4.0</a></p>
+        <p><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011" target="_blank" rel="noopener" style="color:#8be9ff">Incompetech track page</a></p>
+      </div>
+    </div>`);
+    screen.querySelector("[data-close-credits]").onclick = () => screen.remove();
+    screen.addEventListener("click", e => { if (e.target === screen) screen.remove(); });
+    app().appendChild(screen);
+  }
 
   function renderHome() {
     app().innerHTML = "";
@@ -623,7 +712,7 @@ window.Shalla = (() => {
         <div class="hero-ctas">
           <button class="cta-main" data-play>🎲 ابدأوا اللعب</button>
           <button class="cta-main" data-invite style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff">💚 ادعي صحابك على واتساب</button>
-          <a class="cta-apk" href="download/">📲 حمّل نسخة أندرويد</a>
+          <a class="cta-apk" href="apk.html">📲 حمّل نسخة أندرويد</a>
         </div>
         <div class="hero-sub">
           <button class="mini" data-random>🎯 لعبة عشوائية</button>
@@ -648,8 +737,10 @@ window.Shalla = (() => {
       <footer class="foot">
         <div class="foot-brand">🎲 كركبة</div>
         <p>ألعاب سهرة مصرية · من غير تسجيل ولا حساب</p>
-        <div class="foot-links"><button data-share2>📤 ابعت اللينك</button><a href="download/">📲 نسخة أندرويد</a></div>
+        <div class="foot-links"><button data-share2>📤 ابعت اللينك</button><a href="apk.html">📲 نسخة أندرويد</a></div>
+        <button class="mini" type="button" data-credits>📜 الحقوق والموسيقى</button>
         <p class="credit">من تطوير Dr Mohamed Hamada</p>
+        <p class="ver" style="margin-top:6px;font-size:12px;color:#5f7c93;padding:8px;user-select:none"></p>
       </footer>
     </div>`);
     const catsBox = home.querySelector(".cats");
@@ -691,6 +782,7 @@ window.Shalla = (() => {
     home.querySelector("[data-invite]").onclick = () => { tap(); window.karkabaInvite(); };
     home.querySelector("[data-play]").onclick = () => { tap(); home.querySelector(".games-sec").scrollIntoView({ behavior: "smooth" }); };
     home.querySelector("[data-share2]").onclick = home.querySelector("[data-share]").onclick;
+    home.querySelector("[data-credits]").onclick = showCredits;
     const inst = home.querySelector("[data-install]");
     if (installEvt) inst.style.display = "block";
     inst.onclick = async () => {
@@ -731,15 +823,19 @@ window.Shalla = (() => {
     intro.querySelector(".btn").onclick = () => { intro.remove(); startNow(); };
   }
   function goHome() {
+    setMatchActive(false);
     location.hash = "";
     current = null;
     renderHome();
   }
   function boot() {
     watchIcons();
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopAllAudio(); });
+    window.addEventListener("pagehide", stopAllAudio);
+    window.addEventListener("blur", stopAllAudio);
     document.addEventListener("click", e => { if (e.target.closest(".btn, .gcard, .opt, .chip, .vote-btn, .mini, .qcell, .stepper button")) tap(); }, true);
-    document.addEventListener("click", () => musicStart(), { once: true });
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    document.addEventListener("click", () => musicStart());
+    if ("serviceWorker" in navigator && false) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
     window.addEventListener("hashchange", () => {
@@ -768,5 +864,5 @@ window.Shalla = (() => {
     ov.querySelector(".btn").onclick = () => { store.set("introSeen", true); ov.remove(); };
   }
 
-  return { register, boot, goHome };
+  return { register, boot, goHome, stopAudio: stopAllAudio };
 })();

@@ -1,62 +1,66 @@
 [
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-mdpi_ic_launcher.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-mdpi/ic_launcher.png"
+        "merged": "com.eldara.elshalla.app-release-18:/drawable_ic_notif.xml.flat",
+        "source": "com.eldara.elshalla.app-main-19:/drawable/ic_notif.xml"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-mdpi_ic_launcher_round.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-mdpi/ic_launcher_round.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-hdpi/ic_launcher.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-hdpi_ic_launcher.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-hdpi/ic_launcher.png"
+        "merged": "com.eldara.elshalla.app-release-18:/drawable-nodpi_ic_launcher_fg.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/drawable-nodpi/ic_launcher_fg.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-xhdpi/ic_launcher.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-xhdpi/ic_launcher.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/drawable-nodpi_ic_launcher_fg.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/drawable-nodpi/ic_launcher_fg.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-xxxhdpi/ic_launcher.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-xxhdpi_ic_launcher.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-xxhdpi/ic_launcher.png"
+        "merged": "com.eldara.elshalla.app-release-18:/xml_file_paths.xml.flat",
+        "source": "com.eldara.elshalla.app-main-19:/xml/file_paths.xml"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-xxxhdpi/ic_launcher_round.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-xhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-xxhdpi_ic_launcher_round.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-xxhdpi/ic_launcher_round.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-xxhdpi/ic_launcher.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/drawable-nodpi_ic_launcher_bg.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/drawable-nodpi/ic_launcher_bg.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-mdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-xxxhdpi/ic_launcher.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-xxxhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/xml_file_paths.xml.flat",
-        "source": "com.eldara.elshalla.app-main-11:/xml/file_paths.xml"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-xxhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-xhdpi_ic_launcher_round.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-xhdpi/ic_launcher_round.png"
+        "merged": "com.eldara.elshalla.app-release-18:/drawable-nodpi_ic_launcher_bg.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/drawable-nodpi/ic_launcher_bg.png"
     },
     {
-        "merged": "com.eldara.elshalla.app-release-10:/mipmap-hdpi_ic_launcher_round.png.flat",
-        "source": "com.eldara.elshalla.app-main-11:/mipmap-hdpi/ic_launcher_round.png"
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.eldara.elshalla.app-release-18:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.eldara.elshalla.app-main-19:/mipmap-mdpi/ic_launcher.png"
     }
 ]

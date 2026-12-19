@@ -330,7 +330,7 @@
       const scr = U.h(`<div class="scr">
         ${U.backbar(name)}
         <div class="center"><span class="pill">${U.num(i)} من ${U.num(rounds)}</span></div>
-        <img src="assets/cards/c_${id}_${(i % 12) + 1}.jpg" alt="" onerror="this.remove()"
+        <img src="assets/cards/c_${id}_${(i % 12) + 1}.webp" alt="" onerror="this.remove()"
              style="width:100%;max-height:186px;object-fit:cover;border-radius:18px;margin:2px 0 14px;display:block">
         ${cardHTML(item, n)}
         <button class="btn">${last ? "خلصنا 🏁" : "اللي بعده ▶️"}</button>
@@ -384,7 +384,7 @@
           const scr = U.h(`<div class="scr">
             ${U.backbar(name)}
             <div class="center"><span class="pill">السؤال ${U.num(round)} من ${U.num(rounds)}</span></div>
-            <img src="assets/cards/c_${id}_${(round % 12) + 1}.jpg" alt="" onerror="this.remove()"
+            <img src="assets/cards/c_${id}_${(round % 12) + 1}.webp" alt="" onerror="this.remove()"
                  style="width:100%;max-height:180px;object-fit:cover;border-radius:18px;margin-bottom:12px;display:block">
             <h1 class="title">${tops.map(U.pname).join(" و ")}</h1>
             <p class="sub">${lines}</p>
