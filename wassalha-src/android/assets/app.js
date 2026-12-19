@@ -17,6 +17,7 @@
     i: { name: 'فحمي وذهبي', light: false, bg: '#17150F', card: '#221F16', line: '#302B1F', ink: '#F2ECDD', muted: '#A99C82', acc: '#C9A227' },
     j: { name: 'وردي مطفي', light: true, bg: '#F7EDEA', card: '#FFFFFF', line: '#EAD6D0', ink: '#2F2220', muted: '#7E6660', acc: '#B5675C' },
     k: { name: 'زيتوني غامق', light: false, bg: '#12160F', card: '#1B2117', line: '#283020', ink: '#E9F0E1', muted: '#94A085', acc: '#7FA05A' },
+    sm: { name: 'ShareMax غامق', light: false, bg: '#0B0B0F', card: '#14161C', line: '#23252E', ink: '#FFFFFF', muted: '#98A2B3', acc: '#2FD4BF' },
     l: { name: 'أزرق فاتح هادي', light: true, bg: '#EEF2F5', card: '#FFFFFF', line: '#D9E1E8', ink: '#1C2429', muted: '#64757F', acc: '#4E7A9B' },
   };
 
@@ -27,7 +28,7 @@
       if (!N || !N.getSettings) return;
       var s0 = JSON.parse(N.getSettings() || '{}') || {};
       applyTheme(s0.theme || 'dark', s0.fontScale || '1');
-      applyPalette(s0.palette || 'a');
+      applyPalette(!s0.palette || s0.palette === 'a' ? 'sm' : s0.palette);
     } catch (e) { }
   })();
   var CID = (function () {
@@ -2109,6 +2110,14 @@
   }
 
   // طرق الإرسال على الرئيسية: متاح / مش متاح على الجهاز ده / متصل
+  // «للكمبيوتر»: مسار حقيقي — بنوديه على تحميل نسخة الويندوز بدل ما نسيبه في طريق مسدود
+  function pcWayInfo() {
+    var url = (st.update && st.update.winUrl) || 'https://github.com/eldoctara-lab/elshalla/releases/latest';
+    var sub = document.getElementById('nearSub');
+    if (sub) sub.textContent = 'للكمبيوتر: نزّل نسخة الويندوز من ناولني وسيبها مفتوحة على نفس الشبكة';
+    toast('للكمبيوتر — بنفتح صفحة تحميل نسخة الويندوز');
+    try { window.open(url, '_blank'); } catch (e) { }
+  }
   function paintWays() {
     var p2pOk = false, hotOk = false;
     try { p2pOk = !!(N && N.p2pSupported && N.p2pSupported()); } catch (e) { p2pOk = false; }
@@ -2119,8 +2128,8 @@
       } else hotOk = !!(N && N.startHotspot);
     } catch (e) { hotOk = !!(N && N.startHotspot); }
     var sel = st.way || 'lan';
-    var rows = { p2p: p2pOk, lan: true, hotspot: hotOk, qr: true };
-    var names = { p2p: 'واي فاي مباشر', lan: 'نفس شبكة الواي فاي', hotspot: 'هوت سبوت من التطبيق', qr: 'كود QR' };
+    var rows = { p2p: p2pOk, lan: true, hotspot: hotOk, pc: true, qr: true };
+    var names = { p2p: 'Wi-Fi Direct', lan: 'عبر الراوتر', hotspot: 'نقطة الاتصال', pc: 'للكمبيوتر', qr: 'كود QR' };
     document.querySelectorAll('#waysList .way').forEach(function (li) {
       var k = li.getAttribute('data-way');
       var on = rows[k] !== false;
@@ -2145,6 +2154,7 @@
       st.way = li.getAttribute('data-way');
       paintWays();
       if (st.way === 'hotspot' && N && N.startHotspot) { try { N.startHotspot(); } catch (e) { } }
+      if (st.way === 'pc') pcWayInfo();
     });
     paintWays();
   })();
@@ -2703,7 +2713,7 @@
     var v = {};
     try { v = JSON.parse(N.getSettings()) || {}; } catch (e) { v = {}; }
     applyTheme(v.theme || 'dark', v.fontScale || '1');
-    applyPalette(v.palette || 'a');
+    applyPalette(!v.palette || v.palette === 'a' ? 'sm' : v.palette);
     var pr = document.querySelectorAll('#palRow .pcard');
     Array.prototype.forEach.call(pr, function (b) {
       var nm = b.getAttribute('data-pal');

@@ -1199,3 +1199,90 @@ body.light #catRow .cat.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
 /* قواعد أقوى: قواعد #sendGrid كانت بتغلب الـflex فالاتجاه يرجع RTL */
 #sendGrid .mname,#ofNames .fname,.mname,.fname{display:inline-flex!important;flex-direction:row!important;
   direction:ltr!important;unicode-bidi:isolate!important;align-items:baseline}
+
+/* ---------- شريط طرق الاتصال المدمج (segmented) زي ShareMax ---------- */
+#waysSect .ways{display:flex!important;flex-direction:row!important;gap:4px!important;background:#E9E2D8;
+  border-radius:999px!important;padding:4px!important;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;margin:0 0 10px!important}
+#waysSect .ways::-webkit-scrollbar{display:none}
+#waysSect .way{flex:0 0 auto!important;width:auto!important;min-height:0!important;display:flex!important;
+  flex-direction:row!important;align-items:center!important;gap:6px!important;padding:8px 11px!important;
+  border:0!important;background:transparent!important;border-radius:999px!important;box-shadow:none!important;
+  opacity:.5;transition:background .18s ease,opacity .18s ease}
+#waysSect .way .wico{background:transparent!important;color:var(--ink)!important;width:20px!important;
+  height:20px!important;flex:0 0 20px!important;border-radius:0!important}
+#waysSect .way .wtxt,#waysSect .way .wstate{display:none!important}
+#waysSect .way.on{background:#2FD4BF!important;opacity:1;box-shadow:0 4px 12px rgba(15,165,148,.30)!important}
+#waysSect .way.on .wico{color:#fff!important}
+#waysSect .way.on .wtxt{display:block!important}
+#waysSect .way.on .wtxt b{color:#fff!important;font-size:12.5px!important;font-weight:700;
+  white-space:nowrap;max-height:none!important}
+#waysSect .way.off{opacity:.26}
+
+/* ---------- كارتي استلام/إرسال: حدود + خطوط سرعة ---------- */
+.hero .act{position:relative;overflow:hidden;border:1.5px solid rgba(255,255,255,.5)!important}
+.hero .act.recv{border-color:rgba(62,134,247,.9)!important}
+.hero .act.send{border-color:rgba(15,165,148,.9)!important}
+.hero .act .spd{position:absolute;inset-inline:12px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:8px;pointer-events:none;z-index:0}
+.hero .act .spd i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.42)}
+.hero .act .spd i:nth-child(2){opacity:.75}
+.hero .act .ring{position:relative;z-index:1}
+.hero .act b,.hero .act small{position:relative;z-index:1}
+
+/* ---------- آخر العمليات: سهم صغير على الشمال ---------- */
+.secthead .sectchev{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-size:15px;line-height:1;margin-inline-start:auto}
+/* الشريط المدمج: يخلي الأربعة على الشاشة */
+#waysSect .ways{gap:2px!important;padding:3px!important;justify-content:space-between}
+#waysSect .way{padding:7px 9px!important;gap:5px!important}
+#waysSect .way .wico{width:18px!important;height:18px!important;flex:0 0 18px!important}
+#waysSect .way .wico svg{width:18px;height:18px}
+#waysSect .way.on .wtxt b{font-size:11.5px!important}
+.hero .act .spd i{background:rgba(255,255,255,.32)}
+#waysSect .ways{justify-content:flex-start!important}
+#waysSect .way{flex:0 0 auto!important;white-space:nowrap}
+#waysSect .way.on{padding:7px 10px!important;gap:6px!important}
+#waysSect .way.on .wtxt b{font-size:11.5px!important;line-height:1;display:block}
+#waysSect .way .wtxt{overflow:visible!important}
+#waysSect .way .wtxt{width:auto!important;flex:0 0 auto!important;display:flex!important;
+  flex-direction:row!important;align-items:center!important;min-width:0!important}
+#waysSect .way.on .wtxt{display:flex!important}
+
+/* ================= الثيم الغامق (ShareMax) — تغطية كل الشاشات ================= */
+body{background:radial-gradient(120% 70% at 50% 0%,#14161C 0%,#0B0B0F 60%,#08080B 100%)!important}
+#waysSect .ways{background:#17191F!important}
+#waysSect .way .wico{color:#C8CFDB!important}
+#waysSect .way.on{background:#2FD4BF!important;box-shadow:0 6px 16px rgba(47,212,191,.35)!important}
+.way .wstate{background:#20232B!important;color:#98A2B3!important}
+.way .wstate.ok{background:rgba(47,212,191,.16)!important;color:#4FE3CB!important}
+.way .wstate.off{background:#1B1E25!important;color:#6B7280!important}
+#sendGrid .mcard{background:#14161C!important;border-color:#23252E!important}
+#sendGrid .mcard.sel{background:rgba(47,107,246,.14)!important;border-color:#2F6BF6!important}
+#sendGrid .mcard[data-k="app"] .mthumb{background:#1E222B!important}
+.placebar,.skbox,.sendbar{background:#14161C!important;border-color:#23252E!important}
+.sendbar:not(.has) #sbNext{background:#1E222B!important;color:#6B7280!important}
+.mtab{background:#14161C!important;border-color:#23252E!important;color:#98A2B3!important}
+.mtab.on{background:rgba(47,107,246,.18)!important;color:#7FA8FF!important;border-color:rgba(47,107,246,.5)!important}
+.flowhero .flowring,.flowring{background:#14161C!important;border-color:#23252E!important}
+#offerCard,.offerCard,.card,.tile,.files li,.qbox,.hist li,.setrow{background:#14161C!important;border-color:#23252E!important}
+.hist .empty,#histList .empty{border-color:#2A2E37!important}
+.ad{background:#0E1014!important;color:#4B5563!important;border-color:#23252E!important}
+html{background:#08080B!important}
+body.light{background:#0B0B0F!important;color:#fff!important}
+body.light .visrow,body.light .way,body.light .mcard,body.light .card,body.light .tile,
+body.light .approw,body.light .files li,body.light .qbox,body.light .upbar,body.light .mtab,
+body.light .hist li,body.light #offerCard,body.light .setrow{background:#14161C!important;border-color:#23252E!important;color:#fff!important}
+body.light .secthead b,body.light h2,body.light b{color:#fff!important}
+/* الأيقونة بس لغير المختار — الاسم للمختار وحده */
+#waysSect .way:not(.on) .wtxt{display:none!important}
+#waysSect .way.on .wtxt{display:flex!important}
+#waysSect .way.on .wtxt b{color:#062A26!important}
+/* تصفية نهائية: النص جنب الأيقونة مش فوقها */
+#waysSect .way{position:relative}
+#waysSect .way.on .wtxt{position:static!important;width:auto!important;flex:0 0 auto!important;
+  margin:0!important;padding:0!important;background:none!important;border:0!important;
+  display:flex!important;align-items:center!important;line-height:1}
+#waysSect .way.on .wtxt b{margin:0!important;padding:0!important;white-space:nowrap}
+#waysSect .way .wico{margin:0!important}
