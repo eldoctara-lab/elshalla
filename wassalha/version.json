@@ -1,13 +1,13 @@
 {
-"versionCode": 63,
-"versionName": "6.0.8",
-"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.8/wassalha/Wassalha.apk",
-"md5": "a14542246b9a357fbc79a00447225379",
+"versionCode": 64,
+"versionName": "6.0.9",
+"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.9/wassalha/Wassalha.apk",
+"md5": "cafcd8adb243bd1c4377f32b6c3618ed",
 "size": 9237898,
-"notes": "المُحدِّث بيقرا النسخة من 3 سيرفرات وياخد الأعلى (jsDelivr الأول) · بينزّل من jsDelivr وبعده release وبعده GitHub Pages، وكلهم بنفس الـmd5 · قايمة التطبيقات بقت بخطة تانية لو الموبايل مخبّيها، ولو فاضية بتقول السبب",
+"notes": "صف «تطبيقات/صور/فيديو/موسيقى/ملفات» بقى أول حاجة في شاشة الإرسال · المُحدِّث بيقرا النسخة من 3 سيرفرات وياخد الأعلى وينزّل من jsDelivr الأول · قايمة التطبيقات بخطة تانية لو الموبايل مخبّيها وبتقول السبب لو فاضية",
 "mirrors": [
-"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.8/wassalha/Wassalha.apk",
-"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.0.8/Wassalha.apk",
+"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.9/wassalha/Wassalha.apk",
+"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.0.9/Wassalha.apk",
 "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
 ],
 "winVersion": "6.0.3",
