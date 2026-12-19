@@ -2718,7 +2718,9 @@
     var n = $('#ofNames');
     if (n) {
       var names = String(o.names || '').split(',').filter(Boolean);
-      n.textContent = names.slice(0, 3).join('، ') + (names.length > 3 ? '…' : '');
+      // bdi لكل اسم: أسماء زي «صورة.jpg» كانت بتتقلب في السطر بسبب الاتجاه
+      n.innerHTML = names.slice(0, 3).map(function (x) { return '<bdi>' + esc(x) + '</bdi>'; }).join('، ')
+        + (names.length > 3 ? '…' : '');
     }
     card.classList.remove('hidden');
   }
