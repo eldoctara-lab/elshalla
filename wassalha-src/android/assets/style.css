@@ -1196,3 +1196,6 @@ body.light #catRow .cat.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
 .mname .fnbase,.mname .fnext,.fname .fnbase,.fname .fnext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mname .fnext,.fname .fnext{flex:0 0 auto}
 .mname .fnbase,.fname .fnbase{min-width:0}
+/* قواعد أقوى: قواعد #sendGrid كانت بتغلب الـflex فالاتجاه يرجع RTL */
+#sendGrid .mname,#ofNames .fname,.mname,.fname{display:inline-flex!important;flex-direction:row!important;
+  direction:ltr!important;unicode-bidi:isolate!important;align-items:baseline}
