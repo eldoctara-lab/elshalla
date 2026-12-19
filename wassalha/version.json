@@ -1,15 +1,15 @@
 {
-"versionCode": 62,
-"versionName": "6.0.7",
-"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.7/wassalha/Wassalha.apk",
-"md5": "0abe644ef90f1f5d931223baf1236b1c",
+"versionCode": 63,
+"versionName": "6.0.8",
+"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.8/wassalha/Wassalha.apk",
+"md5": "a14542246b9a357fbc79a00447225379",
 "size": 9237898,
-"notes": "المُحدِّث بينزّل من jsDelivr الأول (لو جيت هَب محجوب عندك) وبعده سيرفر تاني وبعده GitHub Pages · ولو كل السيرفرات فشلت الرسالة بتقول السبب: مفيش نت / السيرفر مش راد / الملف مش مطابق",
+"notes": "المُحدِّث بيقرا النسخة من 3 سيرفرات وياخد الأعلى (jsDelivr الأول) · بينزّل من jsDelivr وبعده release وبعده GitHub Pages، وكلهم بنفس الـmd5 · قايمة التطبيقات بقت بخطة تانية لو الموبايل مخبّيها، ولو فاضية بتقول السبب",
 "mirrors": [
-"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.7/wassalha/Wassalha.apk",
-"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.0.7/Wassalha.apk",
+"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.8/wassalha/Wassalha.apk",
+"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.0.8/Wassalha.apk",
 "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
 ],
-"winVersion": "6.0.7",
-"winUrl": "https://github.com/eldoctara-lab/elshalla/releases/tag/wassalha-win-6.0.7"
+"winVersion": "6.0.3",
+"winUrl": "https://github.com/eldoctara-lab/elshalla/releases/tag/wassalha-win-6.0.3"
 }
