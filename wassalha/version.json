@@ -1,13 +1,13 @@
 {
-"versionCode": 65,
-"versionName": "6.0.10",
-"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.10/wassalha/Wassalha.apk",
-"md5": "5a69249efcc8b62cfb2518f60c77dc40",
+"versionCode": 66,
+"versionName": "6.0.11",
+"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.11/wassalha/Wassalha.apk",
+"md5": "8f28bf1da116b660b60d2628b4905fde",
 "size": 9237898,
-"notes": "شاشة الصور/الفيديو/الموسيقى بقت بتعرض الملفات فعلاً (كانت فاضية لو دخلت من شاشة الإرسال) · صف «تطبيقات» أول شاشة الإرسال · المُحدِّث من jsDelivr الأول بثلاث مرايا وmd5 واحد",
+"notes": "إذن الصور على أندرويد 13+ و14 بيتطلب لوحده أول ما تفتح شاشة الصور · لو اخترت «صور مختارة» بيقولك إن فيه صور تانية ويوريك زرار لكل الصور · صف «تطبيقات» أول شاشة الإرسال · المُحدِّث من jsDelivr الأول بثلاث مرايا",
 "mirrors": [
-"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.10/wassalha/Wassalha.apk",
-"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.0.10/Wassalha.apk",
+"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.0.11/wassalha/Wassalha.apk",
+"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.0.11/Wassalha.apk",
 "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
 ],
 "winVersion": "6.0.10",
