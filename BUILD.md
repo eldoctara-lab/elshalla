@@ -11,7 +11,7 @@ Repo: https://github.com/eldoctara-lab/elshalla (public). This file never holds 
 
 ## Where the pieces live
 - Source of the Android project: asset `karkaba-android-src-v39.zip` on the v39 GitHub Release (build.gradle files, app/src with Java, res, and the bundled web game in assets/www). For later versions, zip the same files again and attach the zip to that release.
-- Keystore and its password: PRIVATE repo `eldoctara-lab/karkaba-keys`, file `KEYSTORE-BACKUP.txt` (password line plus the base64 keystore). To restore: copy the block between BEGIN and END into a file and run `base64 -d file > karkaba.jks`. Never put the keystore or password in this public repo.
+- Keystore and its password: Google Drive, private folder «Karkaba backup (private)»: `karkaba-signing-key.jks` plus `KEYSTORE-BACKUP.txt` (password line and the base64 backup). Cert SHA-256 must match the line above. (The old private repo `eldoctara-lab/karkaba-keys` no longer exists; the Drive copy is the source of truth.) Never put the keystore or password in this public repo.
 - APKs: GitHub Releases (one asset named `Karkaba.apk` per tag, v33 onward). The newest copy is also committed here as `Karkaba.apk` (served by Pages).
 - Website (games, `apk.html`, icons): files in this repo's `main` branch, served at https://eldoctara-lab.github.io/elshalla/
 - Update feed the app reads: `https://api.github.com/repos/eldoctara-lab/elshalla/releases/latest` (tag name `vNN` is the version; the app compares NN with its versionCode and downloads the `Karkaba.apk` asset). Fallback: the redirect of `https://github.com/eldoctara-lab/elshalla/releases/latest`. See `UpdateChecker.java`.
