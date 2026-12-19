@@ -1787,7 +1787,7 @@
     var tabs = document.querySelectorAll('#sendTabs .mtab');
     Array.prototype.forEach.call(tabs, function (b) {
       b.addEventListener('click', function () {
-        if (b.getAttribute('data-sk') === 'apps') { openApps(); return; }
+        // التطبيقات في نفس الجريد — مفيش شاشة تانية ولا أي تنقّل
         sendTab(b.getAttribute('data-sk'));
       });
     });
@@ -1811,7 +1811,7 @@
       updateSendBar();
     });
     var pa = document.getElementById('pickApps');
-    if (pa) pa.addEventListener('click', function () { openApps(); });
+    if (pa) pa.addEventListener('click', function () { sendTab('apps'); });
   }
 
   if (document.getElementById('sendTabs')) { try { initSendTabs(); } catch (e) { } }
@@ -2075,7 +2075,7 @@
     Array.prototype.forEach.call(tiles, function (t) {
       t.addEventListener('click', function () {
         var k = t.getAttribute('data-kind');
-        if (k === 'apps') { openApps(); }
+        if (k === 'apps') { sendTab('apps'); }
         else if (k === 'image' || k === 'video' || k === 'audio') { show('media'); loadMedia(k); }
         else if (k === 'code') { show('recv'); renderMyCode(); }
         else pickKind(k);
@@ -2288,7 +2288,7 @@
   });
 
     $('#goRecv').addEventListener('click', function () { show('recv'); renderMyCode(); refreshHotspot(); autoDiscover(); });
-  var goApps = $('#goApps'); if (goApps) goApps.addEventListener('click', openApps);
+  var goApps = $('#goApps'); if (goApps) goApps.addEventListener('click', function () { show('send'); sendTab('apps'); });
   var goSet = $('#goSettings'); if (goSet) goSet.addEventListener('click', openSettings);
   var goHp = $('#goHelp'); if (goHp) goHp.addEventListener('click', function () { show('help'); });
   var appSearch = $('#appSearch'); if (appSearch) appSearch.addEventListener('input', renderApps);
@@ -2296,16 +2296,8 @@
     var li = e.target.closest ? e.target.closest('.approw') : null;
     if (!li) return;
     var pkg = li.getAttribute('data-pkg');
-    if (!N || !N.addApps) { toast('من التطبيق بس'); return; }
-    if (li.classList.contains('sel')) {
-      li.classList.remove('sel');
-      if (N.removeApp) N.removeApp(pkg);
-      toast('اتشال من الإرسال');
-      return;
-    }
-    li.classList.add('sel');
-    N.addApps(JSON.stringify([{ pkg: pkg }]));
-    toast('اتضاف للشير');
+    // الضغط = تحديد بس، زي الصور — مفيش أي نداء للجسر ولا Intent
+    mediaToggle('app:' + pkg);
   });
   var addAppsBtn = $('#addAppsBtn');
   if (addAppsBtn) addAppsBtn.addEventListener('click', function () {
@@ -2459,7 +2451,7 @@
     if (!b) return;
     var k = b.getAttribute('data-sk');
     if (!k) return;
-    if (k === 'apps') { markCat('apps'); openApps(); return; }
+    if (k === 'apps') { markCat('apps'); sendTab('apps'); return; }
     markCat(k);
     sendTab(k);
   });

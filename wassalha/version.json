@@ -1,13 +1,13 @@
 {
- "versionCode": 71,
- "versionName": "6.1.3",
- "apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.3/wassalha/Wassalha.apk",
- "md5": "d30bd0479accfe0f8468dc2fcf3acd2f",
+ "versionCode": 72,
+ "versionName": "6.1.4",
+ "apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.4/wassalha/Wassalha.apk",
+ "md5": "c41708afaabf55cdc07deb1bc980cf9f",
  "size": 9246090,
- "notes": "6.1.3: واجهة زي ShareMax — الرئيسية في شاشة واحدة (كروت استلام/إرسال + طرق الإرسال كصف أفقي + آخر العمليات) · شبكة موحّدة بكل الأنواع بمصغّرات حقيقية وحجم لاتيني · أنيميشن طيران المصغّر للشريط · مسار كامل للبحث والإرسال والاستلام",
+ "notes": "6.1.4: الضغط على تطبيق = تحديد بس زي الصور (إطار أزرق + ✓ + العداد) — مفيش خروج من التطبيق ولا Intent · الرئيسية في شاشة واحدة · شبكة موحّدة بمصغّرات حقيقية · مسار كامل للبحث والإرسال والاستلام",
  "mirrors": [
-  "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.3/wassalha/Wassalha.apk",
-  "https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.3/Wassalha.apk",
+  "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.4/wassalha/Wassalha.apk",
+  "https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.4/Wassalha.apk",
   "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
  ],
  "winVersion": "6.1.1",
