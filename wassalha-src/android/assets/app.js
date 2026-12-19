@@ -2241,6 +2241,12 @@
 
   $('#goSend').addEventListener('click', function () {
     if (!N) { toast('الإرسال من التطبيق بس. نزّل التطبيق وابعت من موبايلك'); return; }
+    // كل دخول لشاشة الإرسال يبدأ من خطوة الاختيار — مش من «تم الإرسال» اللي فاضلة من المرة اللي فاتت
+    try { sendStep(1); } catch (e) { }
+    try {
+      var cur = document.querySelector('#sendTabs .mtab.on');
+      sendTab(cur ? cur.getAttribute('data-sk') : 'all');
+    } catch (e) { }
     show('send');
   });
   // ---------------- network without a router ----------------
@@ -2408,11 +2414,12 @@
       else pick.push(it);
     }
     if ((pick.length || apps.length) && N) {
+      // الشاشة تتقدّم الأول — لو الجسر رمى استثناء مش هنعلّق المستخدم في مكانه
+      try { sendStep(2); } catch (e) { }
       if (pick.length && N.addMedia) { try { N.addMedia(JSON.stringify(pick)); } catch (e) { } }
       if (apps.length && N.addApps) { try { N.addApps(JSON.stringify(apps)); } catch (e) { } }
       mState.sel = {}; mState.picked = {}; mState.order = [];
-      renderMedia(); paintBar();
-      setTimeout(function () { updateSendBar(); sendStep(2); }, 80);
+      try { renderMedia(); paintBar(); updateSendBar(); } catch (e) { }
       return;
     }
     if (!st.hostFiles || !st.hostFiles.length) { toast('اختار ملف واحد على الأقل الأول'); return; }
