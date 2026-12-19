@@ -329,7 +329,7 @@
       const last = (i >= rounds);
       const scr = U.h(`<div class="scr">
         ${U.backbar(name)}
-        <div class="center"><span class="pill">${i} من ${rounds}</span></div>
+        <div class="center"><span class="pill">${U.num(i)} من ${U.num(rounds)}</span></div>
         <img src="assets/cards/c_${id}_${(i % 12) + 1}.jpg" alt="" onerror="this.remove()"
              style="width:100%;max-height:186px;object-fit:cover;border-radius:18px;margin:2px 0 14px;display:block">
         ${cardHTML(item, n)}
@@ -337,6 +337,15 @@
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
       scr.querySelector(".btn").onclick = () => { scr.remove(); if (last) done(); else step(); };
+      scr.querySelectorAll("[data-pick]").forEach(pickBtn => {
+        pickBtn.onclick = () => {
+          scr.querySelectorAll("[data-pick]").forEach(x => x.classList.remove("sel"));
+          pickBtn.classList.add("sel");
+          const note = scr.querySelector("[data-picknote]");
+          if (note) note.textContent = "اختار «" + pickBtn.dataset.pick + "» — قول ليه في سطر 👇";
+          U.tap();
+        };
+      });
       U.show(root, scr);
     }
     function done() {
@@ -374,7 +383,7 @@
           const lines = votes.map((v, i) => v > 0 ? `${U.pname(i)}: ${v}` : null).filter(Boolean).join(" · ");
           const scr = U.h(`<div class="scr">
             ${U.backbar(name)}
-            <div class="center"><span class="pill">السؤال ${round} من ${rounds}</span></div>
+            <div class="center"><span class="pill">السؤال ${U.num(round)} من ${U.num(rounds)}</span></div>
             <img src="assets/cards/c_${id}_${(round % 12) + 1}.jpg" alt="" onerror="this.remove()"
                  style="width:100%;max-height:180px;object-fit:cover;border-radius:18px;margin-bottom:12px;display:block">
             <h1 class="title">${tops.map(U.pname).join(" و ")}</h1>
@@ -446,11 +455,11 @@
         name: "لو خيروك", emoji: "🤔", data: D.khayarak, rounds: 12, min: 2,
         note: "كارت بيطلع فيه اختيارين. الكارت بيلف على الشلة، وكل واحد يختار واحد بصوت عالي ويقول ليه في سطر. ١٢ كارت.",
         cardHTML(item) {
-          return `<div class="card" style="padding-top:24px">
-            <div class="big">أ) ${item[0]}</div>
-            <div class="word" style="font-size:17px;margin:12px 0">أو</div>
-            <div class="big">ب) ${item[1]}</div>
-            <div class="hint" style="margin-top:18px">اختار واحد… وقول ليه في سطر 👇</div></div>`;
+          return `<div class="pickwrap">
+            <button class="pick-btn" data-pick="أ) ${item[0]}">${item[0]}</button>
+            <div class="pick-or">أو</div>
+            <button class="pick-btn" data-pick="ب) ${item[1]}">${item[1]}</button>
+            <div class="hint" data-picknote style="margin-top:14px">دوس على اختيارك… وقول ليه في سطر 👇</div></div>`;
         }
       });
     }
@@ -497,7 +506,7 @@
           onDone() {
             const scr = U.h(`<div class="scr">
               ${U.backbar("تحدي النظرات")}
-              <div class="center"><span class="pill">جولة ${round} من ${ROUNDS}</span></div>
+              <div class="center"><span class="pill">جولة ${U.num(round)} من ${U.num(ROUNDS)}</span></div>
               <div class="logo">👀</div>
               <h2>${q}</h2>
               <p class="sub">يلا… اللي خرج يقول اسمه بصوت عالي، والباقي يكمل.</p>

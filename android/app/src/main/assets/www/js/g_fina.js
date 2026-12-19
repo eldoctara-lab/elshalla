@@ -34,7 +34,7 @@ Shalla.register({
       const lines = votes.map((v, i) => v > 0 ? `${U.pname(i)}: ${v} ${v === 1 ? "صوت" : "أصوات"}` : null).filter(Boolean);
       const scr = U.h(`<div class="scr">
         ${U.backbar("مين فينا")}
-        <div class="center"><span class="pill">السؤال ${round} من ${ROUNDS}</span></div>
+        <div class="center"><span class="pill">السؤال ${U.num(round)} من ${U.num(ROUNDS)}</span></div>
         <h2>${q}</h2>
         <div class="logo">👉</div>
         <h1 class="title">${tops.map(U.pname).join(" و ")}</h1>

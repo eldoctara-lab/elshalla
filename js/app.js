@@ -59,13 +59,63 @@ window.Shalla = (() => {
     roulette: "حركة", lawha: "أسئلة", ghorfa: "غرفة", bakas: "تخمين", gawabghalat: "سرعة", emoji: "تخمين"
   };
 
-  const CARD_ICONS = {
-    gabein: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 20h5m6 0h5M14 16l5-3m10 0 5 3M13 38c2-6 7-9 11-9s9 3 11 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M15 17c5-5 13-5 18 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
-    mafia: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 32 16m-5-6 11-3-3 11M10 38l4-2-2-2-2 4Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 31 13 26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`,
-    gawabghalat: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="m16 18 5 4m0-4-5 4m11-4 5 4m0-4-5 4M16 31c4-4 10-5 16-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
-    bakas: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="m30 30 10 10M17 21h8m-4-4v8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`
-  };
-  function cardIcon(g) { return CARD_ICONS[g.id] || g.emoji; }
+  // ---------- أيقونات SVG بدل الإيموجي في الواجهة (js/icons.js) ----------
+  const ICO = () => (window.KarkabaIcons || null);
+  function ico(name, cls) { const k = ICO(); return k ? k.ico(name, cls) : ""; }
+  function cardIcon(g) { const k = ICO(); return k ? (k.game(g.id, g.emoji) || g.emoji) : g.emoji; }
+
+  // الإيموجي اللي شغال كأيقونة/زرار/صورة لعبة بيتحول لـ SVG.
+  // إيموجي محتوى اللعبة نفسه (زي «خمّن من الإيموجي» أو حزم الكروت) مش بيتلمس.
+  const ICON_SLOT = ".btn,.mini,.cta-main,.cta-apk,.icbtn,.backbtn,.logo,.em,.hero-logo,.dice,.brand,.foot-brand,.foot-links,.chip,.opt,.pill,.soon-tag,.vote-btn,.stepper button,.pl,.gametitle,.topbar button,.optrow,.step b,.badge,.tagline,.bomb,.sub,.step p,.bombwrap,.center,.card li,.card ol li";
+  const CONTENT_KEEP = ".word,.big,.bigemoji,.hint,.qcell,[data-keep],input,textarea,.names,.votelist .vote-btn span";
+  const EMO_SEQ = /([\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}])\uFE0F?/gu;
+
+  function swapEmojiNode(node) {
+    const k = ICO(); if (!k) return;
+    const t = node.nodeValue; if (!t) return;
+    EMO_SEQ.lastIndex = 0;
+    let frag = null, last = 0, m;
+    while ((m = EMO_SEQ.exec(t))) {
+      const name = k.EMOJI[m[1]]; if (!name) continue;
+      if (!frag) frag = document.createDocumentFragment();
+      if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      const w = document.createElement("span");
+      w.className = "icw";
+      w.innerHTML = k.ico(name);
+      frag.appendChild(w);
+      last = m.index + m[0].length;
+    }
+    if (!frag) return;
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function iconify(root) {
+    if (!root || !ICO() || !root.querySelectorAll) return;
+    const list = [];
+    if (root.nodeType === 1 && root.matches && root.matches(ICON_SLOT)) list.push(root);
+    root.querySelectorAll(ICON_SLOT).forEach(el => list.push(el));
+    list.forEach(el => {
+      if (el.dataset && el.dataset.iconified) return;
+      if (el.closest && el.closest(CONTENT_KEEP)) return;
+      [...el.childNodes].forEach(n => { if (n.nodeType === 3) swapEmojiNode(n); });
+      if (el.dataset) el.dataset.iconified = "1";
+    });
+  }
+  let iconMO = null;
+  function watchIcons() {
+    const host = app();
+    if (iconMO || !host || !window.MutationObserver) return;
+    iconMO = new MutationObserver(muts => {
+      for (const m of muts) {
+        if (m.type === "characterData") { if (m.target && m.target.nodeType === 3) swapEmojiNode(m.target); continue; }
+        m.addedNodes.forEach(n => {
+          if (n.nodeType === 1) iconify(n);
+          else if (n.nodeType === 3 && n.parentNode) swapEmojiNode(n);
+        });
+      }
+    });
+    iconMO.observe(host, { childList: true, subtree: true, characterData: true });
+  }
 
   function h(html) {
     const t = document.createElement("template");
@@ -114,6 +164,7 @@ window.Shalla = (() => {
     if (typeof el === "string") el = root.querySelector("#" + el);
     el.classList.add("on");
     barify(el);
+    iconify(el);
   }
   function backbar(title) {
     return `<div class="backbar">
@@ -627,7 +678,7 @@ window.Shalla = (() => {
       settings.sound = !settings.sound;
       store.set("sound", settings.sound);
       if (settings.sound) { tap(); musicStart(); } else { musicStop(); }
-      e.currentTarget.textContent = settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول";
+      e.currentTarget.innerHTML = settings.sound ? ico("soundOn") + " الصوت شغال" : ico("soundOff") + " الصوت مقفول";
     };
     home.querySelector("[data-share]").onclick = async () => {
       const url = "https://eldoctara-lab.github.io/elshalla/";
@@ -650,6 +701,7 @@ window.Shalla = (() => {
     };
     home.querySelectorAll(".step").forEach((s, si) => s.style.setProperty("--i", si));
     app().appendChild(home);
+    iconify(home);
   }
 
   function mount(id) {
@@ -675,6 +727,7 @@ window.Shalla = (() => {
       <button class="btn">فهمت، يلا نلعب 🚀</button>
     </div>`);
     root.appendChild(intro); wireHome(intro);
+    iconify(intro);
     intro.querySelector(".btn").onclick = () => { intro.remove(); startNow(); };
   }
   function goHome() {
@@ -683,6 +736,7 @@ window.Shalla = (() => {
     renderHome();
   }
   function boot() {
+    watchIcons();
     document.addEventListener("click", e => { if (e.target.closest(".btn, .gcard, .opt, .chip, .vote-btn, .mini, .qcell, .stepper button")) tap(); }, true);
     document.addEventListener("click", () => musicStart(), { once: true });
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
@@ -710,6 +764,7 @@ window.Shalla = (() => {
       <p class="sub" style="text-align:center;margin-top:14px;font-size:13px;opacity:.7">من تطوير Dr Mohamed Hamada</p>
     </div>`);
     document.body.appendChild(ov);
+    iconify(ov);
     ov.querySelector(".btn").onclick = () => { store.set("introSeen", true); ov.remove(); };
   }
 

@@ -6,8 +6,8 @@ android {
         applicationId 'com.eldara.elshalla'
         minSdk 21
         targetSdk 34
-        versionCode 39
-        versionName '39.0'
+        versionCode 55
+        versionName '55.0'
     }
     signingConfigs {
         release {

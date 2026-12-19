@@ -30,9 +30,9 @@ Shalla.register({
     function pass() {
       const scr = U.h(`<div class="scr">
         ${U.backbar("الكلمة الممنوعة")}
-        <div class="center"><span class="pill">الجولة ${round} من ${totalRounds}</span></div>
+        <div class="center"><span class="pill">الجولة ${U.num(round)} من ${U.num(totalRounds)}</span></div>
         <div class="logo">🤫</div>
-        <h2>مرّي الموبايل لـ</h2>
+        <h2>الموبايل مع</h2>
         <h1 class="title">${U.pname(turn)}</h1>
         <p class="sub">إنت اللي هتوصف… والباقي يحزروا</p>
         <button class="btn">أنا ${U.pname(turn)} — ابدأ</button>
@@ -47,7 +47,7 @@ Shalla.register({
       let t = secs, got = 0, done = false;
       const scr = U.h(`<div class="scr">
         ${U.backbar("الكلمة الممنوعة")}
-        <div class="timer-pill" data-t>${secs}</div>
+        <div class="timer-pill" data-t>${U.num(secs)}</div>
         <div class="card" data-card></div>
         <button class="btn good" data-got>جابوها ✅ (+١)</button>
         <button class="btn ghost" data-skip>عدّي ➡️</button>
@@ -62,7 +62,7 @@ Shalla.register({
       }
       draw();
       const tEl = scr.querySelector("[data-t]");
-      const iv = setInterval(() => { t--; tEl.textContent = t; if (t <= 0) end(); }, 1000);
+      const iv = setInterval(() => { t--; tEl.textContent = U.num(t); if (t <= 0) end(); }, 1000);
       function end() {
         if (done) return; done = true; clearInterval(iv);
         scores[turn] += got;

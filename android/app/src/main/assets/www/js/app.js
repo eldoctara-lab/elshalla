@@ -39,7 +39,7 @@ window.Shalla = (() => {
   function musicStart() {
     if (AU.music || !settings.sound) return;
     try {
-      const m = new Audio("assets/audio/music_" + (1 + Math.floor(Math.random() * 8)) + ".ogg");
+      const m = new Audio("assets/audio/music_" + (1 + Math.floor(Math.random() * 20)) + ".ogg");
       m.loop = true; m.volume = 0.16;
       const pr = m.play();
       if (pr && pr.then) pr.then(() => { AU.music = m; }).catch(() => {});
@@ -59,6 +59,64 @@ window.Shalla = (() => {
     roulette: "حركة", lawha: "أسئلة", ghorfa: "غرفة", bakas: "تخمين", gawabghalat: "سرعة", emoji: "تخمين"
   };
 
+  // ---------- أيقونات SVG بدل الإيموجي في الواجهة (js/icons.js) ----------
+  const ICO = () => (window.KarkabaIcons || null);
+  function ico(name, cls) { const k = ICO(); return k ? k.ico(name, cls) : ""; }
+  function cardIcon(g) { const k = ICO(); return k ? (k.game(g.id, g.emoji) || g.emoji) : g.emoji; }
+
+  // الإيموجي اللي شغال كأيقونة/زرار/صورة لعبة بيتحول لـ SVG.
+  // إيموجي محتوى اللعبة نفسه (زي «خمّن من الإيموجي» أو حزم الكروت) مش بيتلمس.
+  const ICON_SLOT = ".btn,.mini,.cta-main,.cta-apk,.icbtn,.backbtn,.logo,.em,.hero-logo,.dice,.brand,.foot-brand,.foot-links,.chip,.opt,.pill,.soon-tag,.vote-btn,.stepper button,.pl,.gametitle,.topbar button,.optrow,.step b,.badge,.tagline,.bomb,.sub,.step p,.bombwrap,.center,.card li,.card ol li";
+  const CONTENT_KEEP = ".word,.big,.bigemoji,.hint,.qcell,[data-keep],input,textarea,.names,.votelist .vote-btn span";
+  const EMO_SEQ = /([\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}])\uFE0F?/gu;
+
+  function swapEmojiNode(node) {
+    const k = ICO(); if (!k) return;
+    const t = node.nodeValue; if (!t) return;
+    EMO_SEQ.lastIndex = 0;
+    let frag = null, last = 0, m;
+    while ((m = EMO_SEQ.exec(t))) {
+      const name = k.EMOJI[m[1]]; if (!name) continue;
+      if (!frag) frag = document.createDocumentFragment();
+      if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      const w = document.createElement("span");
+      w.className = "icw";
+      w.innerHTML = k.ico(name);
+      frag.appendChild(w);
+      last = m.index + m[0].length;
+    }
+    if (!frag) return;
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function iconify(root) {
+    if (!root || !ICO() || !root.querySelectorAll) return;
+    const list = [];
+    if (root.nodeType === 1 && root.matches && root.matches(ICON_SLOT)) list.push(root);
+    root.querySelectorAll(ICON_SLOT).forEach(el => list.push(el));
+    list.forEach(el => {
+      if (el.dataset && el.dataset.iconified) return;
+      if (el.closest && el.closest(CONTENT_KEEP)) return;
+      [...el.childNodes].forEach(n => { if (n.nodeType === 3) swapEmojiNode(n); });
+      if (el.dataset) el.dataset.iconified = "1";
+    });
+  }
+  let iconMO = null;
+  function watchIcons() {
+    const host = app();
+    if (iconMO || !host || !window.MutationObserver) return;
+    iconMO = new MutationObserver(muts => {
+      for (const m of muts) {
+        if (m.type === "characterData") { if (m.target && m.target.nodeType === 3) swapEmojiNode(m.target); continue; }
+        m.addedNodes.forEach(n => {
+          if (n.nodeType === 1) iconify(n);
+          else if (n.nodeType === 3 && n.parentNode) swapEmojiNode(n);
+        });
+      }
+    });
+    iconMO.observe(host, { childList: true, subtree: true, characterData: true });
+  }
+
   function h(html) {
     const t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -66,6 +124,22 @@ window.Shalla = (() => {
   }
   const ARD = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
   function ar(n) { return String(n).replace(/\d/g, d => ARD[+d]); }
+  // أرقام عربية + جمع صح للكلام المصري
+  function pts(n) {
+    n = Math.round(Number(n) || 0);
+    if (n === 0) return "٠ نقط";
+    if (n === 1) return "نقطة واحدة";
+    if (n === 2) return "نقطتين";
+    if (n <= 10) return ar(n) + " نقط";
+    return ar(n) + " نقطة";
+  }
+  function gamesWord(n) {
+    n = Math.round(Number(n) || 0);
+    if (n === 1) return "لعبة واحدة";
+    if (n === 2) return "لعبتين";
+    if (n <= 10) return ar(n) + " ألعاب";
+    return ar(n) + " لعبة";
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) {
@@ -89,6 +163,8 @@ window.Shalla = (() => {
     root.querySelectorAll(".scr").forEach(s => s.classList.remove("on"));
     if (typeof el === "string") el = root.querySelector("#" + el);
     el.classList.add("on");
+    barify(el);
+    iconify(el);
   }
   function backbar(title) {
     return `<div class="backbar">
@@ -188,7 +264,7 @@ window.Shalla = (() => {
       ${backbar(title)}
       <div class="center">${roundLabel ? `<span class="pill">${roundLabel}</span>` : ""}</div>
       <div class="logo">🤫</div>
-      <h2>مرّي الموبايل لـ</h2>
+      <h2>الموبايل مع</h2>
       <h1 class="title" data-who></h1>
       <p class="sub">تأكد إن محدش باصص على الشاشة غيره 👀</p>
       <button class="btn"></button>
@@ -234,7 +310,7 @@ window.Shalla = (() => {
     const passScr = h(`<div class="scr">
       ${backbar(title)}
       <div class="logo">🗳️</div>
-      <h2>يلا نصوّت — مرّي الموبايل لـ</h2>
+      <h2>يلا نصوّت — الموبايل مع</h2>
       <h1 class="title" data-who></h1>
       <button class="btn"></button>
     </div>`);
@@ -313,7 +389,7 @@ window.Shalla = (() => {
       <div class="logo">${emoji}</div>
       <h2>${heading}</h2>
       <p class="sub">${tip}</p>
-      <div class="timer-pill" data-t>${seconds}</div>
+      <div class="timer-pill" data-t>${ar(seconds)}</div>
       <button class="btn">${cta}</button>
     </div>`);
     root.appendChild(scr); wireHome(scr);
@@ -322,11 +398,65 @@ window.Shalla = (() => {
     const iv = setInterval(() => {
       t--;
       if (t <= 0) { clearInterval(iv); finish(); return; }
-      tEl.textContent = t;
+      tEl.textContent = ar(t);
     }, 1000);
     function finish() { clearInterval(iv); scr.remove(); onDone(); }
     scr.querySelector(".btn").onclick = finish;
     show(root, scr);
+  }
+
+  // ---------- شريط الوقت: يحوّل أي عدّاد لشريط عريض وواضح ----------
+  function parseNum(txt) {
+    const s2 = String(txt || "").replace(/[٠-٩]/g, d => String(ARD.indexOf(d))).replace(/[^0-9]/g, "");
+    return s2 ? parseInt(s2, 10) : 0;
+  }
+  function barify(scr) {
+    if (!scr || !scr.querySelectorAll) return;
+    scr.querySelectorAll(".timer-pill").forEach(pill => {
+      if (pill.dataset.barified) return;
+      const total = parseNum(pill.textContent);
+      if (!total) return;
+      pill.dataset.barified = "1";
+      const wrap = document.createElement("div");
+      wrap.className = "tbar";
+      const fill = document.createElement("div");
+      fill.className = "tbar-fill";
+      wrap.appendChild(fill);
+      pill.parentNode.insertBefore(wrap, pill);
+      wrap.appendChild(pill);
+      pill.classList.add("tbar-count");
+      const sync = () => {
+        const v = parseNum(pill.textContent);
+        const r = Math.max(0, Math.min(1, v / total));
+        fill.style.width = (r * 100) + "%";
+        wrap.classList.toggle("low", r <= 0.25);
+      };
+      sync();
+      try { new MutationObserver(sync).observe(pill, { childList: true, characterData: true, subtree: true }); } catch (e) {}
+    });
+  }
+
+  // ---------- رد فعل واضح للصح والغلط ----------
+  function flash(kind) {
+    const el = h(`<div class="fxflash ${kind}" aria-hidden="true"></div>`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 720);
+  }
+  function shake(el) {
+    if (!el) return;
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+  }
+  function floatLabel(text, kind) {
+    const el = h(`<div class="fxlabel ${kind}" aria-hidden="true">${text}</div>`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1250);
+  }
+  function rightFX(el) {
+    flash("good"); winSound(); buzz(26); sfx("correct"); floatLabel("صح! ✅ +١", "good");
+    if (el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  }
+  function wrongFX(el) {
+    flash("bad"); sfx("wrong"); beep(150, 0.2, "sawtooth"); buzz(110); shake(el); floatLabel("غلط ❌ −١ قلب", "bad");
   }
 
   // ---------- scoreboard ----------
@@ -334,7 +464,7 @@ window.Shalla = (() => {
     const order = scores.map((s, i) => i).sort((a, b) => scores[b] - scores[a]);
     return order.map(i => `<div class="score-row${i === winnerIdx ? " winner" : ""}${out.includes(i) ? " out" : ""}">
       <span>${pname(i)}${i === winnerIdx ? ' <span class="badge">👑</span>' : ""}</span>
-      <span>${scores[i]} نقطة</span>
+      <span>${pts(scores[i])}</span>
     </div>`).join("");
   }
 
@@ -342,14 +472,14 @@ window.Shalla = (() => {
   // ---------- إعلانات Monetag (بعد جولة، مش في نص اللعب) ----------
   function isOwner() {
     try {
-      if (store.get("owner", false)) store.set("owner", false);
-      return false;
+      if (location.search.indexOf("owner=1") >= 0) store.set("owner", true);
+      return store.get("owner", false) === true;
     } catch (e) { return false; }
   }
   const AD_VIG_ZONE = "12411038";
   let vigLoaded = false;
   function maybeAd() {
-    if (isOwner()) { try { if (window.KarkabaApp && window.KarkabaApp.diag) window.KarkabaApp.diag(); } catch (e) {} return; }
+    if (isOwner()) return;
     if (typeof navigator !== "undefined" && navigator.onLine === false) return;
     const now = Date.now();
     const st = store.get("ads", { plays: 0, last: 0, hour: 0, hourStart: 0 });
@@ -360,11 +490,6 @@ window.Shalla = (() => {
     if (!due) return;
     st.last = now; st.hour = (st.hour || 0) + 1;
     store.set("ads", st);
-    if (window.KarkabaApp && window.KarkabaApp.interstitial) {
-      try { window.KarkabaApp.interstitial(); } catch (e) {}
-      try { if (window.KarkabaApp.webAd) window.KarkabaApp.webAd(false); } catch (e) {}
-      return;
-    }
     try {
       const v = document.createElement("script");
       v.id = "shallaVig";
@@ -375,36 +500,6 @@ window.Shalla = (() => {
       vigLoaded = true;
     } catch (e) {}
   }
-
-  (function () {
-    var taps = 0, tt = 0;
-    document.addEventListener("click", function (e) {
-      var t = e.target;
-      if (!t || !t.classList || !t.classList.contains("credit")) return;
-      var n = Date.now(); if (n - tt > 2500) taps = 0; tt = n; taps++;
-      if (taps >= 7) { taps = 0; try { if (window.KarkabaApp && window.KarkabaApp.showLog) window.KarkabaApp.showLog(); } catch (e) {} }
-    }, true);
-  })();
-
-  (function () {
-    var n1 = 0, t1 = 0;
-    function setVer() {
-      var el = document.querySelector(".ver");
-      if (!el) return;
-      var txt = "نسخة ويب";
-      try { if (window.KarkabaApp && window.KarkabaApp.versionCode) txt = "نسخة " + window.KarkabaApp.versionCode() + " (" + window.KarkabaApp.versionName() + ")"; } catch (e) {}
-      if (el.textContent !== txt) el.textContent = txt;
-    }
-    new MutationObserver(setVer).observe(document.body, { childList: true, subtree: true });
-    document.addEventListener("click", function (e) {
-      var t = e.target;
-      if (!t || !t.classList || !t.classList.contains("ver")) return;
-      var n = Date.now(); if (n - t1 > 2000) n1 = 0; t1 = n; n1++;
-      if (!window.KarkabaApp) return;
-      if (n1 === 3) { try { window.KarkabaApp.checkUpdate(); } catch (x) {} }
-      if (n1 >= 5) { n1 = 0; try { window.KarkabaApp.testAd(); } catch (x) {} }
-    }, true);
-  })();
 
   function celebrate(root) {
     winSound();
@@ -419,7 +514,7 @@ window.Shalla = (() => {
       p.style.right = (Math.random() * 96) + "%";
       p.style.animationDuration = (1.5 + Math.random() * 1.3) + "s";
       p.style.animationDelay = (Math.random() * 0.35) + "s";
-      p.style.fontSize = (18 + Math.random() * 8) + "px";
+      p.style.fontSize = (18 + Math.random() * 20) + "px";
       wrap.appendChild(p);
     }
     const burst = h(`<div style="position:fixed;inset:0;pointer-events:none;font-size:52px;display:flex;align-items:center;justify-content:center">
@@ -448,7 +543,7 @@ window.Shalla = (() => {
       const el2 = h(`<div class="scr">${backbar(title)}
         <div class="logo">🛜</div><h2>اللعب المحلي في التطبيق بس</h2>
         <p class="sub">اللعب على أكتر من موبايل بواي فاي أو هوتسبوت (من غير إنترنت) شغال في نسخة الأندرويد بس. على الموقع العب «نفس الموبايل».</p>
-        <a class="btn" href="apk.html" style="text-decoration:none;text-align:center">📲 حمّل نسخة أندرويد</a>
+        <a class="btn" href="download/" style="text-decoration:none;text-align:center">📲 حمّل نسخة أندرويد</a>
         <button class="btn ghost" data-back>رجوع</button></div>`);
       root.appendChild(el2); wireHome(el2); show(root, el2);
       el2.querySelector("[data-back]").onclick = () => { el2.remove(); show(root, el); };
@@ -502,6 +597,15 @@ window.Shalla = (() => {
     setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 300); }, 2200);
   }
 
+  const INVITE_URL = "https://eldoctara-lab.github.io/elshalla/download/";
+  window.karkabaInvite = function (roomCode) {
+    let msg = "يا شباب! نزّلت كركبة 🎲 ألعاب سهرة مصرية بموبايل واحد، من غير نت ولا تسجيل. حمّلوها من هنا 👇\n" + INVITE_URL;
+    if (roomCode) msg += "\nوبعدين ادخلوا «غرفة كركبة» واكتبوا كود الغرفة: " + roomCode + " (على نفس الواي فاي)";
+    try { if (window.KarkabaApp && window.KarkabaApp.shareInvite) { window.KarkabaApp.shareInvite(msg); return; } } catch (e) {}
+    try { window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank"); }
+    catch (e) { try { if (navigator.share) navigator.share({ text: msg }); } catch (x) {} }
+  };
+
   function renderHome() {
     app().innerHTML = "";
     const stats = store.get("stats", { plays: 0, last: "" });
@@ -515,10 +619,11 @@ window.Shalla = (() => {
         <div class="hero-logo">🎲</div>
         <h1>كركبة</h1>
         <p class="hero-tag">ألعاب سهرة مصرية… موبايل واحد ونس ما يتنساش</p>
-        <p class="hero-stats">${stats.plays ? `لعبتوا ${stats.plays} لعبة · آخر لعبة: ${esc(stats.last || "")}` : `${games.length} لعبة جاهزة · من غير تسجيل ولا نت`}</p>
+        <p class="hero-stats">${stats.plays ? `لعبتوا ${gamesWord(stats.plays)} · آخر لعبة: ${esc(stats.last || "")}` : `${gamesWord(games.length)} جاهزة · من غير تسجيل ولا نت`}</p>
         <div class="hero-ctas">
           <button class="cta-main" data-play>🎲 ابدأوا اللعب</button>
-          <a class="cta-apk" href="apk.html">📲 حمّل نسخة أندرويد</a>
+          <button class="cta-main" data-invite style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff">💚 ادعي صحابك على واتساب</button>
+          <a class="cta-apk" href="download/">📲 حمّل نسخة أندرويد</a>
         </div>
         <div class="hero-sub">
           <button class="mini" data-random>🎯 لعبة عشوائية</button>
@@ -529,13 +634,13 @@ window.Shalla = (() => {
       <section class="how">
         <h2>إزاي تلعب؟</h2>
         <div class="steps">
-          <div class="step"><span class="num">١</span><b>اختاروا لعبة</b><p>${games.length} لعبة سهرة: ألغاز وتمثيل وسرعة بديهة وكلام</p></div>
+          <div class="step"><span class="num">١</span><b>اختاروا لعبة</b><p>${ar(games.length)} لعبة سهرة: ألغاز وتمثيل وسرعة بديهة وكلام</p></div>
           <div class="step"><span class="num">٢</span><b>اكتبوا الأسماء</b><p>حددوا عدد اللاعبين… والموبايل يلف عليكم واحد واحد</p></div>
           <div class="step"><span class="num">٣</span><b>العبوا واضحكوا</b><p>نقط وجولات وتحديات… والفايز يتتوّج 👑</p></div>
         </div>
       </section>
       <section class="games-sec">
-        <h2>الألعاب <span class="cnt">${games.length} لعبة</span></h2>
+        <h2>الألعاب <span class="cnt">${ar(games.length)} لعبة</span></h2>
         <div class="cats"></div>
         <div class="games-grid"></div>
       </section>
@@ -543,9 +648,8 @@ window.Shalla = (() => {
       <footer class="foot">
         <div class="foot-brand">🎲 كركبة</div>
         <p>ألعاب سهرة مصرية · من غير تسجيل ولا حساب</p>
-        <div class="foot-links"><button data-share2>📤 ابعت اللينك</button><a href="apk.html">📲 نسخة أندرويد</a></div>
+        <div class="foot-links"><button data-share2>📤 ابعت اللينك</button><a href="download/">📲 نسخة أندرويد</a></div>
         <p class="credit">من تطوير Dr Mohamed Hamada</p>
-        <p class="ver" style="margin-top:6px;font-size:12px;color:#5f7c93;padding:8px;user-select:none"></p>
       </footer>
     </div>`);
     const catsBox = home.querySelector(".cats");
@@ -558,7 +662,7 @@ window.Shalla = (() => {
     games.filter(g => !activeCat || g.cat === activeCat).forEach((g, gi) => {
       const card = h(`<button class="gcard${g.soon ? " soon" : ""}" style="background:${g.bg}">
         ${g.soon ? '<span class="soon-tag">قريبًا</span>' : ""}
-        <div><div class="em">${g.emoji}</div><div class="nm">${g.name}</div></div>
+        <div><div class="em">${cardIcon(g)}</div><div class="nm">${g.name}</div></div>
         <div><div class="pl">👥 ${g.players}</div><div class="tg"><b style="font-weight:700;opacity:.62">إزاي تلعب: </b>${g.tag}</div></div>
       </button>`);
       card.style.setProperty("--i", gi);
@@ -574,7 +678,7 @@ window.Shalla = (() => {
       settings.sound = !settings.sound;
       store.set("sound", settings.sound);
       if (settings.sound) { tap(); musicStart(); } else { musicStop(); }
-      e.currentTarget.textContent = settings.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول";
+      e.currentTarget.innerHTML = settings.sound ? ico("soundOn") + " الصوت شغال" : ico("soundOff") + " الصوت مقفول";
     };
     home.querySelector("[data-share]").onclick = async () => {
       const url = "https://eldoctara-lab.github.io/elshalla/";
@@ -584,6 +688,7 @@ window.Shalla = (() => {
         else { await navigator.clipboard.writeText(url); toast("اللينك اتنسخ ✅"); }
       } catch (e) {}
     };
+    home.querySelector("[data-invite]").onclick = () => { tap(); window.karkabaInvite(); };
     home.querySelector("[data-play]").onclick = () => { tap(); home.querySelector(".games-sec").scrollIntoView({ behavior: "smooth" }); };
     home.querySelector("[data-share2]").onclick = home.querySelector("[data-share]").onclick;
     const inst = home.querySelector("[data-install]");
@@ -596,6 +701,7 @@ window.Shalla = (() => {
     };
     home.querySelectorAll(".step").forEach((s, si) => s.style.setProperty("--i", si));
     app().appendChild(home);
+    iconify(home);
   }
 
   function mount(id) {
@@ -609,7 +715,7 @@ window.Shalla = (() => {
     st.plays = (st.plays || 0) + 1; st.last = g.name;
     store.set("stats", st);
     const how = window.ShallaIntro && ShallaIntro.how[g.id];
-    const startNow = () => g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, modeChoice, goHome, settings, secs, packPool, sfx, musicStart, musicStop });
+    const startNow = () => g.start(root, { h, show, esc, shuffle, pick, pname, names, dealFlow, voteFlow, bigCountdown, discussScreen, scoreRows, celebrate, backbar, wireHome, playerCountScreen, modeChoice, goHome, settings, secs, packPool, sfx, musicStart, musicStop, num: ar, pts, gamesWord, rightFX, wrongFX, flash, tap });
     if (!how) { startNow(); return; }
     const goals = how.map(x => `<li style="margin:8px 0">${x}</li>`).join("");
     const intro = h(`<div class="scr on">
@@ -621,6 +727,7 @@ window.Shalla = (() => {
       <button class="btn">فهمت، يلا نلعب 🚀</button>
     </div>`);
     root.appendChild(intro); wireHome(intro);
+    iconify(intro);
     intro.querySelector(".btn").onclick = () => { intro.remove(); startNow(); };
   }
   function goHome() {
@@ -629,9 +736,10 @@ window.Shalla = (() => {
     renderHome();
   }
   function boot() {
+    watchIcons();
     document.addEventListener("click", e => { if (e.target.closest(".btn, .gcard, .opt, .chip, .vote-btn, .mini, .qcell, .stepper button")) tap(); }, true);
     document.addEventListener("click", () => musicStart(), { once: true });
-    if ("serviceWorker" in navigator && false) {
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
     window.addEventListener("hashchange", () => {
@@ -656,6 +764,7 @@ window.Shalla = (() => {
       <p class="sub" style="text-align:center;margin-top:14px;font-size:13px;opacity:.7">من تطوير Dr Mohamed Hamada</p>
     </div>`);
     document.body.appendChild(ov);
+    iconify(ov);
     ov.querySelector(".btn").onclick = () => { store.set("introSeen", true); ov.remove(); };
   }
 

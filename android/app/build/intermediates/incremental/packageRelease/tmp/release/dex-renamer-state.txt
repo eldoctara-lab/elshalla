@@ -1,0 +1,4 @@
+#Sat Dec 19 05:34:48 EET 2026
+base.0=/tmp/elshalla/android/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
+renamed.0=classes.dex
+path.0=classes.dex

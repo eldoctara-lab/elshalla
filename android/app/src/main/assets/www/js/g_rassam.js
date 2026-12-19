@@ -52,7 +52,7 @@ Shalla.register({
       const p = strokeCount % players;
       const scr = U.h(`<div class="scr">
         ${U.backbar("الرسّام")}
-        <div class="center"><span class="pill">الخط ${strokeCount + 1} من ${totalStrokes}</span></div>
+        <div class="center"><span class="pill">الخط ${U.num(strokeCount + 1)} من ${U.num(totalStrokes)}</span></div>
         <h2>${U.pname(p)} — ارسم خطك ✏️</h2>
         <canvas class="drawpad" width="640" height="480" style="width:100%;max-width:340px;border-radius:16px;background:#fff;touch-action:none"></canvas>
         <p class="sub">خط واحد بس! لو شلت صباعك خلاص. بعدها دوس «خلصت».</p>

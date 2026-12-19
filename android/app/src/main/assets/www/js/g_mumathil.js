@@ -37,7 +37,7 @@ Shalla.register({
       caught = false;
       U.dealFlow(root, {
         title: "مين الممثل؟", players,
-        roundLabel: `الجولة ${round} من ${ROUNDS}`,
+        roundLabel: `الجولة ${U.num(round)} من ${U.num(ROUNDS)}`,
         makeCard(i) {
           if (i === actorIdx) return {
             secret: true,
@@ -123,7 +123,7 @@ Shalla.register({
         const b = U.h(`<button class="vote-btn">${m}</button>`);
         b.onclick = () => {
           const right = m === mission;
-          if (right) { scores[actorIdx] += 2; b.textContent = m + " ✅ صح! +2 للممثل"; b.style.borderColor = "var(--green)"; }
+          if (right) { scores[actorIdx] += 2; b.textContent = m + " ✅ صح! +٢ للممثل"; b.style.borderColor = "var(--green)"; }
           else {
             b.textContent = m + " ❌ غلط!"; b.style.borderColor = "var(--red)";
             [...list.children].forEach(x => {
@@ -145,7 +145,7 @@ Shalla.register({
       const last = round >= ROUNDS;
       const scr = U.h(`<div class="scr">
         ${U.backbar("مين الممثل؟")}
-        <div class="center"><span class="pill">بعد الجولة ${round} من ${ROUNDS}</span></div>
+        <div class="center"><span class="pill">بعد الجولة ${U.num(round)} من ${U.num(ROUNDS)}</span></div>
         <h2>النتايج 📊</h2>
         <div>${U.scoreRows(scores)}</div>
         <button class="btn">${last ? "النتيجة النهائية 🏁" : "الجولة الجاية ▶️"}</button>

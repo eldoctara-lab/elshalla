@@ -24,7 +24,7 @@ Shalla.register({
         <div class="center"><span class="pill">الدور على</span></div>
         <h1 class="title">${U.pname(p)}</h1>
         <p class="sub">حط الموبايل على جبينك بحيث الكل يشوف الشاشة إلا إنت 🤦<br>صاحبك/صحابك يوصفوا… وإنت تحزر. دقيقة واحدة!</p>
-        <button class="btn">جاهز — حطيته على جبيني ▶️</button>
+        <button class="btn">الموبايل على جبيني — يلا ▶️</button>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
       scr.querySelector(".btn").onclick = () => { scr.remove(); play(p); };
@@ -34,7 +34,7 @@ Shalla.register({
       let got = 0, t = U.secs(60), finished = false;
       const scr = U.h(`<div class="scr">
         ${U.backbar("على جبينك")}
-        <div class="timer-pill" data-t>${t}</div>
+        <div class="timer-pill" data-t>${U.num(t)}</div>
         <div class="card"><div class="word" data-w></div></div>
         <div style="display:flex;gap:10px">
           <button class="btn good" data-ok>صح ✅</button>
@@ -45,7 +45,7 @@ Shalla.register({
       root.appendChild(scr); U.wireHome(scr);
       const wEl = scr.querySelector("[data-w]");
       wEl.textContent = nextWord();
-      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = t; if (t <= 0) done(); }, 1000);
+      const iv = setInterval(() => { t--; scr.querySelector("[data-t]").textContent = U.num(t); if (t <= 0) done(); }, 1000);
       function bump(ok) {
         if (finished) return;
         if (ok) got++;

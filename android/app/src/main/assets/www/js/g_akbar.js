@@ -28,8 +28,8 @@ Shalla.register({
         ${U.backbar("أكبر من")}
         <div class="center"><span class="pill">الدور على</span></div>
         <h1 class="title">${U.pname(p)}</h1>
-        <p class="sub">هتشوف دولتين وتختار الأكبر مساحة… أول غلطة تنهي سلسلتك.<br>مرّي الموبايل لـ ${U.pname(p)}</p>
-        <button class="btn">أنا جاهز ▶️</button>
+        <p class="sub">هتشوف دولتين وتختار الأكبر مساحة… أول غلطة تنهي سلسلتك.<br>الموبايل مع ${U.pname(p)}</p>
+        <button class="btn">يلا بينا ▶️</button>
       </div>`);
       root.appendChild(scr); U.wireHome(scr);
       scr.querySelector(".btn").onclick = () => { scr.remove(); play(p, 0); };

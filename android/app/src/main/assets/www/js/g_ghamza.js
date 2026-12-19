@@ -40,7 +40,7 @@ Shalla.register({
     function mainScreen(msg) {
       const scr = U.h(`<div class="scr">
         ${U.backbar("غمزة")}
-        <div class="center"><span class="pill">العايشين: ${alive.length} من ${players}</span></div>
+        <div class="center"><span class="pill">العايشين: ${U.num(alive.length)} من ${U.num(players)}</span></div>
         <h2>اللعبة شغالة 👁️</h2>
         ${msg ? `<p class="sub" style="color:var(--gold)">${msg}</p>` : `<p class="sub">القاتل بيغمز… لو اتغمزتلك اعلنها، ولو شاكين في حد اعملوا اتهام.</p>`}
         <button class="btn danger">اتغمزتلي 😵 — حد خرج</button>

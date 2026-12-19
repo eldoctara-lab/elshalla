@@ -147,7 +147,7 @@ Shalla.register({
     }
     function finish() {
       const msg = results.msgs.join(" ");
-      const rows = totals.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).map(([i, v]) => `<div class="score-row"><span>${esc(nm(i))}</span><span>${v} نقطة</span></div>`).join("");
+      const rows = totals.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).map(([i, v]) => `<div class="score-row"><span>${esc(nm(i))}</span><span>${U.pts(v)}</span></div>`).join("");
       const el = scr(`<div class="logo">🏁</div><h2>نتيجة الجولة ${round}</h2><div class="card"><div class="word" style="font-size:26px">الكلمة: ${esc(word)}</div></div><p class="sub">${esc(msg)}</p>${rows}
         <button class="btn" data-again>جولة تانية 🔁</button><button class="btn ghost" data-end>خلصنا، مين الفايز؟ 🏆</button>`);
       el.querySelector("[data-again]").onclick = () => { el.remove(); round++; deal(); };
@@ -156,7 +156,7 @@ Shalla.register({
     function final() {
       const mx = Math.max(...totals);
       const winners = totals.map((v, i) => v === mx ? nm(i) : null).filter(Boolean);
-      const rows = totals.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).map(([i, v]) => `<div class="score-row${v === mx ? " winner" : ""}"><span>${esc(nm(i))}</span><span>${v} نقطة</span></div>`).join("");
+      const rows = totals.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).map(([i, v]) => `<div class="score-row${v === mx ? " winner" : ""}"><span>${esc(nm(i))}</span><span>${U.pts(v)}</span></div>`).join("");
       const el = scr(`<div class="logo">🏆</div><h2>${esc(winners.join(" و "))} ${winners.length > 1 ? "كسبوا" : "كسب"}!</h2>${rows}<button class="btn" data-n>لعبة جديدة 🔁</button><button class="btn ghost" data-h>🏠 رجوع للشلة</button>`);
       el.querySelector("[data-n]").onclick = () => { U.goHome(); location.hash = "bakas"; };
       el.querySelector("[data-h]").onclick = () => U.goHome();
