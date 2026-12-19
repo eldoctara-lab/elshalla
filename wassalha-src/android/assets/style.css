@@ -1286,3 +1286,6 @@ body.light .secthead b,body.light h2,body.light b{color:#fff!important}
   display:flex!important;align-items:center!important;line-height:1}
 #waysSect .way.on .wtxt b{margin:0!important;padding:0!important;white-space:nowrap}
 #waysSect .way .wico{margin:0!important}
+/* الزر المعطّل: رمادي باهت من غير إطار */
+.sendbar:not(.has) #sbNext,.sendbar #sbNext[disabled]{background:#1A1D24!important;border-color:transparent!important;
+  color:#5B6270!important;box-shadow:none!important}
