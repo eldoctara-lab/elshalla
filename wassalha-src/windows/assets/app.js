@@ -81,7 +81,12 @@
       fetch(st.host.base + '/api/visible?t=' + st.host.token + '&on=' + on).catch(function () { });
       if (N && N.setVisible) { try { N.setVisible(id === 'send'); } catch (e) { } }
     }
-    if (id === 'send') sendStep(1);
+    if (id === 'send') {
+      sendStep(1);
+      try { paintMediaCounts(); } catch (e) { }   // الأرقام من غير ما يدوس حاجة
+      var onCat = document.querySelector('#catRow .cat.on') || document.querySelector('#catRow .cat[data-pick="image"]');
+      if (onCat && !mState.grid) { markCat(onCat.getAttribute('data-pick')); }
+    }
   }
 
   // ---------------- مسار الإرسال على ٣ خطوات: اختار ← اختار الجهاز ← ابعت ----------------
@@ -1561,17 +1566,17 @@
     loadMediaPage(false);
   }
 
+  // الأرقام بتتحط تحت اسم كل زر في صف الفئات الكبير
   function paintMediaCounts() {
     if (!N || !N.mediaCounts) return;
     var c;
     try { c = JSON.parse(N.mediaCounts() || '{}'); } catch (e) { return; }
     var map = { image: c.image, video: c.video, audio: c.audio };
-    document.querySelectorAll('.mtab').forEach(function (b) {
-      var k = b.getAttribute('data-kind') || b.getAttribute('data-sk');
-      if (k === 'files') { b.textContent = 'ملفات'; return; }
-      var base = mediaTitle(k);
+    document.querySelectorAll('#catRow .cnt').forEach(function (el) {
+      var k = el.getAttribute('data-cnt');
+      if (!k) { el.textContent = ''; return; }
       var n = map[k];
-      b.textContent = (typeof n === 'number' && n >= 0) ? base + ' · ' + n : base;
+      el.textContent = (typeof n === 'number' && n >= 0) ? String(n) : '';
     });
   }
 
@@ -1600,7 +1605,10 @@
   function initSendTabs() {
     var tabs = document.querySelectorAll('#sendTabs .mtab');
     Array.prototype.forEach.call(tabs, function (b) {
-      b.addEventListener('click', function () { sendTab(b.getAttribute('data-sk')); });
+      b.addEventListener('click', function () {
+        if (b.getAttribute('data-sk') === 'apps') { openApps(); return; }
+        sendTab(b.getAttribute('data-sk'));
+      });
     });
     var grid = document.getElementById('sendGrid');
     if (grid) grid.addEventListener('click', function (e) {
@@ -2167,16 +2175,22 @@
     if (N && N.shareApp) { try { N.shareApp(); return; } catch (e) { } }
     copyWhat(link, 'لينك');
   });
+  // صف واحد: الأزرار الكبيرة هي اللي بتفلتر الشبكة، و«تطبيقات» بيفتح قايمة التطبيقات
   var crow = $('#catRow');
   if (crow) crow.addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('.cat') : null;
-    if (!b || b.id) return;   // pickFolder / clipBtn عندهم معالجاتهم
+    if (!b || b.id) return;
     var k = b.getAttribute('data-pick');
     if (!k) return;
     if (k === 'apps') { openApps(); return; }
-    if (k === 'image' || k === 'video' || k === 'audio') { show('media'); loadMedia(k); return; }
-    pickKind(k);
+    markCat(k);
+    sendTab(k);
   });
+  function markCat(kind) {
+    document.querySelectorAll('#catRow .cat').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-pick') === kind);
+    });
+  }
   if (!isDesk()) {
     var lb0 = $('#linkBox'); if (lb0) lb0.classList.add('hidden');
     var ds0 = $('#dsend'); if (ds0) ds0.classList.add('hidden');

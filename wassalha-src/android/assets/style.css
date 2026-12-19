@@ -202,10 +202,14 @@ li.sel .chk{background:var(--acc);border-color:var(--acc)}
 .qrwrap.small{width:min(190px,52vw);padding:9px;margin:13px auto}
 .btn.small2{width:auto;display:block;margin:12px auto 0;padding:10px 20px;font-size:13px}
 
-.mtabs{display:flex;gap:8px;margin:0 0 12px}
+.mtabs{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtab{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 10px;font-size:12.5px}
 .mtab{flex:1;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:12px;
   padding:10px 0;font-family:inherit;font-size:13.5px;cursor:pointer}
 .mtab.on{background:rgba(57,215,247,.16);border-color:#39d7f7;color:#bfefff;font-weight:700}
+body.light .mtab.on{background:rgba(43,140,240,.14);border-color:#2b8cf0;color:#123a63}
+.mtab.appchip{font-weight:600}
 
 .receipt{margin:14px 0;border:1px solid #2b7a5b;background:linear-gradient(180deg,#123c30,#0f2f28);
   border-radius:18px;padding:14px}
@@ -919,3 +923,16 @@ h1,h2,h3,.brand h1,.prevhead b,.lockbox b{font-family:'KufiAr','Cairo',system-ui
 #settings .card > .btn.small2{width:100%;margin:8px 0 0;display:flex;align-items:center;justify-content:center}
 #settings .card > .btn.primary.small2{margin-top:10px}
 @media (min-width:900px){#settings .card > .btn.small2{max-width:360px}}
+
+/* صف واحد للفئات في شاشة الإرسال: كل شيب بعرض محتواه، والسطر يتسحب أفقي بدل ما يلتف */
+#sendTabs .mtab{flex:0 0 auto;white-space:nowrap;padding:9px 10px;font-size:12.5px;gap:5px}
+
+/* صف واحد بشكل الأزرار الكبيرة: خمس أزرار بأيقونات وأرقام، وتصغير بسيط على 360 بدل لفّ سطر */
+#catRow{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:0 0 8px;margin:0 0 6px}
+#catRow::-webkit-scrollbar{display:none}
+#catRow .cat{flex:1 1 0;min-width:0;padding:8px 2px;border-radius:14px;font-size:11px;gap:3px}
+#catRow .cat svg{width:19px;height:19px}
+#catRow .cat b{font-size:11.5px;font-weight:600}
+#catRow .cnt{color:var(--muted);font-size:10.5px;line-height:1.2;min-height:12px}
+#catRow .cat.on{border-color:var(--acc);background:rgba(45,212,150,.14)}
+body.light #catRow .cat.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
