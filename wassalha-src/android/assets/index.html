@@ -64,19 +64,19 @@
     </header>
 
     <div class="hero">
-      <button class="act recv" id="goRecv">
-        <span class="ring">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 9.5 5 5 5-5"/><path d="M5 20h14"/></svg>
-        </span>
-        <b>استلام</b>
-        <small>استلام الملفات من الموبايل</small>
-      </button>
       <button class="act send" id="goSend">
         <span class="ring">
           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-10"/><path d="m7 14.5 5-5 5 5"/><path d="M5 4h14"/></svg>
         </span>
         <b>إرسال</b>
         <small>إرسال الملفات للموبايل</small>
+      </button>
+      <button class="act recv" id="goRecv">
+        <span class="ring">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 9.5 5 5 5-5"/><path d="M5 20h14"/></svg>
+        </span>
+        <b>استلام</b>
+        <small>استلام الملفات من الموبايل</small>
       </button>
     </div>
 
@@ -95,12 +95,12 @@
         </li>
         <li class="way on" data-way="lan">
           <span class="wico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg></span>
-          <span class="wtxt"><b>نفس شبكة الواي فاي</b><small>انت واللي جنبك على نفس الشبكة</small></span>
+          <span class="wtxt"><b>نفس الشبكة</b><small>انت واللي جنبك على نفس الشبكة</small></span>
           <span class="wstate ok" id="wayLan">متاح</span>
         </li>
         <li class="way" data-way="hotspot">
           <span class="wico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 18h.01"/><path d="M4 7a11 11 0 0 0 0 10M20 7a11 11 0 0 1 0 10"/></svg></span>
-          <span class="wtxt"><b>هوت سبوت من التطبيق</b><small>لما مفيش راوتر خالص</small></span>
+          <span class="wtxt"><b>هوت سبوت</b><small>لما مفيش راوتر خالص</small></span>
           <span class="wstate" id="wayHot">—</span>
         </li>
         <li class="way" data-way="qr">
@@ -199,7 +199,7 @@
     <div id="stepDevice" class="hidden">
       <div class="flowhero">
         <div class="flowring"><span class="fring"></span><span class="fring d2"></span>
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><circle cx="12" cy="10" r="3.2"/><path d="M6.5 19.5a7.5 7.5 0 0 1 11 0"/></svg>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6.4-6.4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
         </div>
         <b>بيدور على أجهزة جنبك</b>
         <small id="radarHint">سيب الشاشة مفتوحة — لازم تكونوا على نفس الواي فاي</small>
@@ -278,7 +278,7 @@
         <b>تم الإرسال</b>
         <small id="doneSub">—</small>
       </div>
-      <button class="btn primary" id="doneBtn">تمم</button>
+      <button class="btn primary" id="doneBtn">تم</button>
     </div>
 
     <div id="qBox" class="qbox hidden">
@@ -417,7 +417,7 @@
         <b>تم الاستلام</b>
         <small id="rvDoneSub">—</small>
       </div>
-      <button class="btn primary" id="rvDoneBtn">تمم</button>
+      <button class="btn primary" id="rvDoneBtn">تم</button>
     </div>
 
     <div id="receipt" class="receipt hidden"></div>

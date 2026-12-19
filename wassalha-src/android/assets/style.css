@@ -1154,3 +1154,45 @@ body.light #catRow .cat.on{background:rgba(43,140,240,.12);border-color:#2b8cf0}
 #offerCard .ofbody b{color:var(--ink)}
 #offerCard .ofnames{margin:10px 0 4px;font-size:11px;color:var(--muted);line-height:1.8}
 #offerCard .ofacts .btn.primary{background:var(--blu)!important;border-color:var(--blu)!important;color:#fff!important}
+
+/* ---------- تظبيطات المراجعة: دايرة بيضا مليانة + طرق إرسال مضغوطة + أسماء LTR ---------- */
+.hero .act .ring{background:#fff!important;border:0!important;color:#2F6BF6!important;
+  box-shadow:0 6px 14px rgba(20,40,90,.16)!important}
+.hero .act.send .ring{color:#0FA594!important}
+.hero .act .ring svg{color:inherit!important;stroke:currentColor!important}
+
+/* طرق الإرسال: صف أفقي بيتزحلق بدل ٤ صفوف طويلة */
+#waysSect .ways{flex-direction:row!important;gap:8px!important;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 4px!important;margin:0 0 8px!important}
+#waysSect .ways::-webkit-scrollbar{display:none}
+#waysSect .way{flex:0 0 auto!important;width:104px;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start;gap:5px;padding:9px 7px 8px!important;border-radius:15px;text-align:center}
+#waysSect .way .wico{width:30px;height:30px;flex:0 0 30px;border-radius:10px}
+#waysSect .way .wtxt{flex:0 0 auto!important;align-items:center;width:100%}
+#waysSect .way .wtxt b{font-size:10.5px!important;font-weight:600;white-space:normal!important;
+  line-height:1.25;display:block;text-align:center}
+#waysSect .way .wtxt small{display:none!important}
+#waysSect .way .wstate{font-size:8px!important;padding:2px 6px!important}
+
+/* أسماء الملفات: اتجاه لاتيني للأسم كله عشان الامتداد مايتقلبش */
+.fname{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mname{direction:ltr;unicode-bidi:isolate}
+
+/* رادار الشاشة: نبض موجات */
+@keyframes radarPulse{0%{transform:scale(.55);opacity:.85}70%{opacity:.15}100%{transform:scale(1.45);opacity:0}}
+.flowring .fring{animation:radarPulse 2.1s ease-out infinite}
+.flowring .fring.d2{animation-delay:1.05s}
+
+#waysSect .way .wtxt b{max-height:26px;overflow:hidden}
+#waysSect .way{min-height:96px}
+#waysSect .way{min-height:104px!important;justify-content:flex-start!important;padding-top:8px!important}
+#waysSect .way .wstate{margin-top:auto}
+#waysSect .way .wtxt b{max-height:28px;overflow:hidden;display:block}
+/* أسماء الملفات لازم تكون معزولة باتجاه LTR — plaintext بيقلب الامتداد */
+.mname,.fname,#ofNames span,#ofNames bdi,#qNow,#sdNow{direction:ltr!important;unicode-bidi:isolate!important;text-align:right}
+/* اسم الملف: جزئين في سطر LTR — الاسم ثم الامتداد على اليمين */
+.mname,.fname{display:inline-flex!important;flex-direction:row!important;direction:ltr!important;
+  unicode-bidi:isolate!important;align-items:baseline;max-width:100%;min-width:0}
+.mname .fnbase,.mname .fnext,.fname .fnbase,.fname .fnext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mname .fnext,.fname .fnext{flex:0 0 auto}
+.mname .fnbase,.fname .fnbase{min-width:0}

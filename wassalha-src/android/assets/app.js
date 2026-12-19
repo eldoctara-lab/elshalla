@@ -1015,6 +1015,16 @@
   function hostBase() {
     return (st.host && st.host.base) ? st.host.base : 'http://127.0.0.1:' + ((st.host && st.host.port) || 8080);
   }
+  // اسم ملف عربي بامتداد لاتيني: نغلفه بعلامات LTR عشان الامتداد مايتقلبش
+  function ltrName(x) {
+    // نقسم الاسم عند آخر نقطة: الجزء العربي + الامتداد، في سطر اتجاهه LTR —
+    // كده الامتداد يقف على يمين الاسم مهما كان اتجاه الصفحة
+    var t = String(x == null ? '' : x), i = t.lastIndexOf('.');
+    if (i > 0 && /^[A-Za-z0-9]{1,6}$/.test(t.slice(i + 1))) {
+      return '<span class="fnbase">' + t.slice(0, i) + '</span><span class="fnext">' + t.slice(i) + '</span>';
+    }
+    return t;
+  }
   function iconUrl(pkg) {
     var t = (st.host && st.host.token) || '';
     return hostBase() + '/icon?pkg=' + encodeURIComponent(pkg) + '&t=' + encodeURIComponent(t);
@@ -1497,7 +1507,7 @@
       var pic = '<span class="mthumb"><img loading="lazy" src="' + (m.kind === 'app' ? iconUrl(m.pkg) : thumbUrl(m.id, m.kind)) +
         '" alt="" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\');this.parentNode.setAttribute(\'data-k\',\'' + esc(m.kind) + '\')"></span>' + num;
       return '<li class="mcard' + sel + '" data-mid="' + m.id + '" data-k="' + esc(m.kind) + '">' + pic +
-        '<span class="mname">' + esc(m.name) + '</span><small>' + fmtEn(m.size) + '</small></li>';
+        '<span class="mname" dir="ltr">' + ltrName(esc(m.name)) + '</span><small>' + fmtEn(m.size) + '</small></li>';
     }).join('');
     var moreId = gridId === 'sendGrid' ? 'sendMore' : 'mediaMore';
     if (mState.more) html += '<li class="morebox"><button class="btn ghost small2" id="' + moreId + '">هات كمان</button></li>';
@@ -3005,7 +3015,7 @@
     if (n) {
       var names = String(o.names || '').split(',').filter(Boolean);
       // bdi لكل اسم: أسماء زي «صورة.jpg» كانت بتتقلب في السطر بسبب الاتجاه
-      n.innerHTML = names.slice(0, 3).map(function (x) { return '<bdi>' + esc(x) + '</bdi>'; }).join('، ')
+      n.innerHTML = names.slice(0, 3).map(function (x) { return '<span class="fname" dir="ltr">' + ltrName(esc(x)) + '</span>'; }).join('، ')
         + (names.length > 3 ? '…' : '');
     }
     card.classList.remove('hidden');
@@ -3028,7 +3038,10 @@
     if (!st.rv) return;
     var sum = 0, tot = 0;
     for (var k in st.transfers) { sum += st.transfers[k].got || 0; tot += st.transfers[k].size || 0; }
-    var base = st.rv.bytes || tot || 1;
+    // الحجم الحقيقي للـtransfers هو الأساس؛ كلام المتصل مجرد احتياطي
+    var base = tot || st.rv.bytes || 1;
+    var sb2 = document.getElementById('rvSub');
+    if (sb2) sb2.innerHTML = arCount(st.rv.count || 1, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') + ' · <bdi>' + fmtEn(base) + '</bdi>';
     var pct = Math.min(100, sum / base * 100);
     var bar = document.getElementById('rvBar'); if (bar) bar.style.width = pct.toFixed(1) + '%';
     var pc = document.getElementById('rvPct'); if (pc) pc.textContent = pct.toFixed(0) + '%';
@@ -3047,7 +3060,11 @@
     if (d) {
       d.classList.remove('hidden');
       var sub = document.getElementById('rvDoneSub');
-      if (sub) sub.innerHTML = arCount(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') +
+      // الرقم من اللي اتحوّل فعلًا، مش من اللي المتصل قاله
+      var got = 0;
+      for (var k in st.transfers) got += Number(st.transfers[k].size) || 0;
+      if (!got) got = st.rv.bytes || 0;
+      if (sub) sub.innerHTML = arCount(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') + ' · <bdi>' + fmtEn(got) + '</bdi>' +
         (st.saveDir ? ' اتحفظوا في <bdi>' + esc(st.saveDir) + '</bdi>' : ' اتحفظوا في التنزيلات');
     }
     playSnd('recv');
