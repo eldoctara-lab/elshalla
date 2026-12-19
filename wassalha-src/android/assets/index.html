@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EDE4">
+<title>ناولني</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lockScreen" class="hidden">
+  <div class="lockbox">
+    <img src="icon.png" alt="" class="locklogo">
+    <b id="lockTitle">ناولني مقفول</b>
+    <p id="lockSub">افتح بالبصمة أو بالPIN اللي حددته</p>
+    <button class="btn primary" id="lockBio">افتح بالبصمة</button>
+    <input id="lockPin" class="input" type="password" inputmode="numeric" maxlength="8" placeholder="الرقم السري" dir="ltr" autocomplete="off">
+    <input id="lockPin2" class="input hidden" type="password" inputmode="numeric" maxlength="8" placeholder="اكتب الرقم السري تاني" dir="ltr" autocomplete="off">
+    <button class="btn ghost small2" id="lockGo">فتح</button>
+    <small id="lockMsg"></small>
+  </div>
+</div>
+<div id="prevModal" class="hidden">
+  <div class="prevbox">
+    <div class="prevhead">
+      <b id="prevName">معاينة</b>
+      <button class="xbtn" id="prevClose" aria-label="قفل">✕</button>
+    </div>
+    <div class="prevbody" id="prevBody"></div>
+    <div class="prevfoot" id="prevFoot">
+      <button class="btn ghost small2" id="prevText">النص</button>
+      <button class="btn ghost small2" id="prevPrev">اللي قبل</button>
+      <span id="prevPage" class="dim"></span>
+      <button class="btn ghost small2" id="prevNext">اللي بعد</button>
+    </div>
+  </div>
+</div>
+<div id="splash"><img src="splash.jpg" alt="ناولني"></div>
+<div id="app">
+
+  <section id="home" class="screen on">
+    <div id="updateBar" class="upbar hidden">
+      <span id="updateText">في تحديث جديد</span>
+      <div class="upbar-prog hidden" id="updateProgWrap"><i id="updateProg"></i></div>
+      <button class="btn small primary" id="updateBtn">افتح</button>
+    </div>
+
+    <header class="topbar">
+      <div class="tb-brand">
+        <span class="tb-mark"><svg class="tb-logo lo-dark" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(198.30 153.60) scale(0.78425)"><path d="M384 914Q295 914 227 886Q148 848 106.5 772.5Q65 697 65 603Q65 548 81.0 487.5Q97 427 123 382H287Q272 442 262.5 504.5Q253 567 253 609Q253 676 291.5 718.5Q330 761 388 761H406Q477 761 511.5 718.0Q546 675 546 602V167H735V613Q735 764 652.5 839.0Q570 914 410 914Z" fill="#EDE4D3"/><rect x="288.0" y="4.5" width="160.9" height="160.9" rx="35.4" fill="#B4622D" transform="rotate(-7 368.5 85.0)"/></g></svg><svg class="tb-logo lo-light" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(198.30 153.60) scale(0.78425)"><path d="M384 914Q295 914 227 886Q148 848 106.5 772.5Q65 697 65 603Q65 548 81.0 487.5Q97 427 123 382H287Q272 442 262.5 504.5Q253 567 253 609Q253 676 291.5 718.5Q330 761 388 761H406Q477 761 511.5 718.0Q546 675 546 602V167H735V613Q735 764 652.5 839.0Q570 914 410 914Z" fill="#1C1A17"/><rect x="288.0" y="4.5" width="160.9" height="160.9" rx="35.4" fill="#B4622D" transform="rotate(-7 368.5 85.0)"/></g></svg></span>
+        <b id="appName">ناولني</b>
+      </div>
+      <div class="tb-right">
+        <div class="tb-state" id="tbState"><span class="dot"></span><span id="tbStateText">جاهز</span></div>
+        <button class="tb-gear" id="goHelp" aria-label="مساعدة">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></svg>
+        </button>
+        <button class="tb-gear" id="goSettings" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero">
+      <button class="act" id="goSend">
+        <span class="ring">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12 20 4l-6 16-3-7-7-1Z"/>
+          </svg>
+        </span>
+        <b>إرسال</b>
+        <small>ابعت ملفات</small>
+      </button>
+      <button class="act recv" id="goRecv">
+        <span class="ring">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </span>
+        <b>استقبال</b>
+        <small>هات ملفات</small>
+      </button>
+    </div>
+
+    <div class="upd hidden" id="updStrip">
+      <span class="updtxt">في نسخة جديدة <b id="updVer">—</b> من ناولني</span>
+      <button class="btn small primary" id="updBtn">نزّلها</button>
+    </div>
+
+    <div class="card near" id="connCard">
+      <div class="nearhead">
+        <div class="nh-txt">
+          <b>طريقة الاتصال</b>
+          <small id="nearSub">نفس الواي فاي — من غير نت</small>
+        </div>
+      </div>
+      <div class="visrow">
+        <div class="vistxt">
+          <b>خلّي غيرك يشوفك</b>
+          <small>لما يكون مقفول محدش يلاقيك لوحده — بس تقدر تدوّر انت عليهم وتوصل.</small>
+        </div>
+        <button class="toggle on" id="visBtn" aria-label="خلّي غيرك يشوفك"><i></i></button>
+      </div>
+      <ul class="nearlist" id="nearbyHome"></ul>
+      <button class="btn ghost" id="findBtn">دوّر على اللي جنبك</button>
+      <button class="linkbtn wide" id="noRouterBtn">مفيش راوتر؟ شغّل شبكة من التطبيق</button>
+    </div>
+
+    <div class="sect">
+      <div class="secthead"><b>آخر النقلات</b><button class="linkbtn" id="clearHist">مسح</button></div>
+      <ul class="hist" id="histList"></ul>
+    </div>
+
+    <div class="ad" data-ad="home">مساحة إعلان</div>
+    <p class="about" id="aboutLine">ناولني · من تطوير Dr Mohamed Hamada</p>
+  </section>
+
+  <section id="send" class="screen">
+    <button class="back" data-go="home">‹ رجوع</button>
+    <h2 id="sendTitle">ابعت ملفات</h2>
+    <p class="sub" id="sendSub">اختار الملفات اللي عايز تبعتها</p>
+    <div id="waitBar" class="waitbar hidden">
+      <span id="waitTxt">مستني موافقة الطرف التاني…</span>
+      <button class="btn ghost small2 hidden" id="pauseBtn">إيقاف مؤقت</button>
+      <button class="btn ghost small2" id="waitCancel">إلغاء</button>
+    </div>
+
+    <div id="stepPick">
+      <div class="cats" id="catRow">
+        <button class="cat" data-pick="apps">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <b>تطبيقات</b>
+        </button>
+        <button class="cat" data-pick="image">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+          <b>صور</b>
+        </button>
+        <button class="cat" data-pick="video">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>
+          <b>فيديو</b>
+        </button>
+        <button class="cat" data-pick="audio">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+          <b>موسيقى</b>
+        </button>
+        <button class="cat" data-pick="*/*">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+          <b>ملفات</b>
+        </button>
+      </div>
+
+      <div class="mtabs" id="sendTabs">
+        <button class="mtab on" data-sk="image">صور</button>
+        <button class="mtab" data-sk="video">فيديوهات</button>
+        <button class="mtab" data-sk="audio">موسيقى</button>
+        <button class="mtab" data-sk="files">ملفات</button>
+      </div>
+      <ul class="files appslist" id="sendGrid"></ul>
+      <div class="pickbar hidden" id="sendPickBar">
+        <span id="sendPickCount">—</span>
+        <button class="btn primary small2" id="sendAdd">ضيف المختار للقايمة</button>
+      </div>
+      <p class="pickempty" id="pickEmpty">لسه ماختارتش حاجة — دوس على أي فئة فوق وهات اللي عايزه</p>
+      <ul class="files" id="hostFiles"></ul>
+      <div class="pickmore">
+        <button class="btn ghost small2" id="pick">+ من كل الملفات</button>
+        <button class="btn ghost small2" id="pickFolder">+ مجلد</button>
+        <button class="btn ghost small2" id="clipBtn">+ نص من الحافظة</button>
+        <button class="btn ghost small2" id="pickApps">+ تطبيقات</button>
+      </div>
+    </div>
+
+    <div id="stepDevice" class="hidden">
+      <div class="radar">
+        <span class="rring"></span><span class="rring"></span><span class="rring"></span>
+        <span class="rcore">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19.5a7.5 7.5 0 0 1 11 0"/></svg>
+        </span>
+      </div>
+      <p class="radarhint" id="radarHint">بندوّر على الأجهزة اللي جنبك…</p>
+      <ul class="nearlist devcards" id="deviceCards"></ul>
+      <button class="btn primary hidden" id="sendAllBtn">ابعت للكل</button>
+      <ul class="devprog" id="devProgress"></ul>
+      <button class="btn primary" id="scanBtn2">امسح رمز QR</button>
+      <div class="or">أو</div>
+      <button class="advtoggle" id="advToggle">طرق تانية: لينك أو كود</button>
+      <div id="advBody" class="hidden">
+        <div id="linkBox" class="hidden">
+          <div class="qrwrap"><div id="qr"></div></div>
+          <div class="codebox">
+            <span>العنوان</span>
+            <b id="codeText">—</b>
+          </div>
+          <div class="codebox" style="margin-top:8px">
+            <span>الكود</span>
+            <b id="sendPin">—</b>
+          </div>
+          <p class="hint">صاحبك يفتح التطبيق ← استقبل ملفات ← يمسح الكود ده بكاميرا موبايله، أو يكتب العنوان والكود بإيده</p>
+        </div>
+        <div class="webcard" id="webCard">
+          <div class="wchead">
+            <span class="wcbadge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+            </span>
+            <div><b>افتح من المتصفح</b><small>الطرف التاني ينزّل من غير ما يثبّت التطبيق</small></div>
+          </div>
+          <div class="qrwrap small" id="webQr"></div>
+          <div class="codebox"><span>اللينك</span><b id="webLink">—</b></div>
+          <button class="btn ghost small2" id="webCopy">انسخ اللينك</button>
+          <p class="hint">اللينك ده شغال على الشبكة المحلية من غير تشفير، ومحتاج نت أو واي فاي مشترك. استخدمه على شبكة تثق فيها بس.</p>
+        </div>
+        <div class="card dsend hidden" id="dsend">
+          <div class="dsh"><b>ابعت لموبايل</b><small>على الموبايل: ناولني ← استقبل ملفات ← اكتب العنوان والرقم السري اللي قدامه هنا</small></div>
+          <input id="dcode" class="input" placeholder="192.168.1.5:8080/abc123" dir="ltr" autocomplete="off" spellcheck="false">
+          <input id="dpin" class="input" placeholder="الرقم السري ٦ أرقام" inputmode="numeric" maxlength="8" dir="ltr" autocomplete="off" spellcheck="false">
+          <button class="btn primary small2" id="dsendBtn">ابعت للموبايل</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qBox" class="qbox hidden">
+      <div class="qhead"><b>الطابور</b><span id="qCount">—</span></div>
+      <div class="bar big"><i id="qBar" style="width:0%"></i></div>
+      <div class="fmeta qmeta"><span id="qNow">—</span><span id="qPct">0%</span></div>
+    </div>
+    <div id="devices"></div>
+    <ul class="files" id="upList"></ul>
+
+    <div class="sendbar" id="sendBar">
+      <div class="sbinfo">
+        <b id="sbCount">مفيش ملفات</b>
+        <small id="sbHint">اختار من الفئات اللي فوق</small>
+      </div>
+      <button class="btn primary" id="sbNext">اختار الجهاز</button>
+    </div>
+  </section>
+
+  <section id="apps" class="screen">
+    <button class="back" data-go="home">‹ رجوع</button>
+    <h2>ابعت تطبيقات</h2>
+    <p class="sub">اختار اللي عايز تبعته — التطبيق بيتبعت بكل أجزائه زي ما هو</p>
+    <input id="appSearch" class="input" placeholder="دوّر على تطبيق" autocomplete="off" spellcheck="false">
+    <ul class="files appslist" id="appList"></ul>
+    <button class="btn primary" id="addAppsBtn">ضيف المختار</button>
+  </section>
+
+  <section id="media" class="screen">
+    <button class="back" data-go="home">‹ رجوع</button>
+    <h2 id="mediaTitle">صور</h2>
+    <p class="sub">اختار اللي عايز تبعته من موبايلك</p>
+    <div class="mtabs">
+      <button class="mtab on" data-kind="image">صور</button>
+      <button class="mtab" data-kind="video">فيديو</button>
+      <button class="mtab" data-kind="audio">موسيقى</button>
+    </div>
+    <div class="pickbar hidden" id="pickBar">
+      <span id="pickCount">—</span>
+      <span class="pickacts">
+        <button class="btn ghost small2" id="pickAll">حدد الكل</button>
+        <button class="btn ghost small2" id="pickClear">إلغاء التحديد</button>
+      </span>
+    </div>
+    <ul class="files appslist" id="mediaList"></ul>
+    <button class="btn primary" id="addMediaBtn">ضيف المختار</button>
+  </section>
+
+  <section id="recv" class="screen">
+    <button class="back" data-go="home">‹ رجوع</button>
+
+    <div id="offerCard" class="card offer hidden">
+      <div class="ofhead"><b id="ofFrom">—</b><span class="ofdot"></span></div>
+      <div class="ofbody">عايز يبعتلك <b id="ofCount">—</b> · <span id="ofSize">—</span></div>
+      <div class="ofnames" id="ofNames"></div>
+      <div class="ofacts">
+        <button class="btn primary small2" id="ofAccept">استلام</button>
+        <button class="btn ghost small2" id="ofReject">رفض</button>
+      </div>
+    </div>
+
+    <div class="waithero">
+      <div class="wh-ring">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+      </div>
+      <b>في انتظار الاتصال…</b>
+      <small id="waitSub">سيب الشاشة دي مفتوحة، وصاحبك يدوّر عليك أو يمسح الكود</small>
+    </div>
+
+    <div class="card near" id="myCodeCard">
+      <div class="qrwrap big" id="myQr"></div>
+      <div class="devchip"><span class="dot"></span><b id="myDevName">—</b></div>
+      <div class="codebox"><span>الكود</span><b id="myPin">—</b></div>
+      <div class="codebox" style="margin-top:8px"><span>اللينك</span><b id="myLink">—</b></div>
+      <div class="qract">
+        <button class="btn ghost small2" id="copyPin">انسخ الكود</button>
+        <button class="btn ghost small2" id="copyLink">انسخ اللينك</button>
+      </div>
+    </div>
+
+    <div id="scanBox">
+      <button class="btn primary" id="scanBtn">امسح كود اللي بيبعت</button>
+      <div class="or">أو</div>
+      <input id="codeInput" class="input" placeholder="اكتب الكود اللي عند صاحبك" autocomplete="off" spellcheck="false">
+      <button class="btn ghost" id="connectBtn">اتوصل</button>
+    </div>
+
+    <div id="receipt" class="receipt hidden"></div>
+
+    <div id="remoteBox" class="hidden">
+      <div class="devrow">
+        <span class="dot"></span>
+        <div>متوصل بـ <b id="devName">—</b></div>
+      </div>
+      <ul class="files" id="remoteFiles"></ul>
+      <button class="btn primary" id="dlAll">نزّل الكل</button>
+      <p class="hint" id="recvHint">الملفات بتتحفظ في التنزيلات ← Wassalha</p>
+    </div>
+
+    <div class="card near" id="partyCard">
+      <div class="nearhead">
+        <div class="nh-txt">
+          <b>وضع الشلة</b>
+          <small>كود واحد والأوضة كلها ترفع — بتشوف كل ملف وهو بيوصل باسم صاحبه</small>
+        </div>
+        <button class="toggle" id="partyBtn" aria-label="وضع الشلة"><i></i></button>
+      </div>
+      <ul class="nearlist" id="partyList"></ul>
+    </div>
+    <div class="card near" id="hsCard">
+      <div class="nearhead">
+        <div class="nh-txt">
+          <b>شبكة من التطبيق</b>
+          <small>مفيش راوتر؟ شغّل شبكة من هنا والتاني يختارها من الواي فاي بتاعه</small>
+        </div>
+      </div>
+      <div id="hsBody">
+        <button class="btn primary small2" id="hsStart">شغّل الشبكة</button>
+      </div>
+      <p class="hint" id="hsHint">الشبكة دي بتشتغل من غير نت ومن غير راوتر. لو جهازك مش بيدعمها، استخدم واي فاي عادي.</p>
+    </div>
+
+    <div class="camwrap hidden" id="camWrap">
+      <video id="cam" playsinline muted></video>
+      <div class="camframe"></div>
+      <button class="camx" id="camClose" aria-label="إلغاء">×</button>
+    </div>
+  </section>
+
+<section id="help" class="screen">
+    <button class="back" data-go="home">‹ رجوع</button>
+    <h2>إزاي تستخدم ناولني</h2>
+    <p class="sub">كل حاجة في التطبيق مشروحة بالصور — من أول ما تختار الملفات لحد ما يوصلوا</p>
+
+    <div class="helpcard">
+      <b>١) ابعت ملفات</b>
+      <p>دوس «إرسال» — تابات فوق (صور / فيديوهات / موسيقى / ملفات) والمحتوى بيظهر على طول بأعداد كل قسم. دوس على اللي عايزه، وعلامة ✓ ورقم الاختيار بيظهروا على كل ملف.</p>
+      <img src="help/1-send.png" alt="">
+    </div>
+
+    <div class="helpcard">
+      <b>٢) اختيار بالسحب</b>
+      <p>اسحب بإصبعك على الصور يتحددوا ورا بعض. و«حدد الكل» بياخد القسم كله، و«إلغاء التحديد» بيفضّي الاختيار.</p>
+      <img src="help/2-pick.png" alt="">
+    </div>
+
+    <div class="helpcard">
+      <b>٣) أكتر من جهاز مرة واحدة</b>
+      <p>في شاشة «اختار الجهاز» دوس على أكتر من جهاز، وهتلاقي زر «ابعت للكل». كل جهاز بياخد الملفات بنفسه، ولكل واحد سطر حالة بيوريك وصل لفين.</p>
+      <img src="help/3-devices.png" alt="">
+    </div>
+
+    <div class="helpcard">
+      <b>٤) شوف الملف قبل ما تبعته أو بعد ما توصلك</b>
+      <p>من السجل دوس «معاينة» على أي ملف: الـPDF بيتفتح صفحة صفحة، وWord بيظهر كنص منسّق، وExcel كجدول، والفيديو والصوت بيتشغلوا جوّه التطبيق.</p>
+      <img src="help/4-word.png" alt="">
+      <img src="help/5-excel.png" alt="">
+    </div>
+
+    <div class="helpcard">
+      <b>٥) السجل</b>
+      <p>كل نقلة بتتسجل: مين بعت، الحجم، السرعة، والوقت. تقدر تفتح الملف، تعيد إرساله، أو تمسح السجل.</p>
+      <img src="help/6-history.png" alt="">
+    </div>
+
+    <div class="helpcard">
+      <b>٦) قفل التطبيق</b>
+      <p>من الإعدادات ← الأمان: شغّل «قفل التطبيق» وحدد رقم سري. بعد كده كل ما تفتح ناولني هيسألك بصمة أو الرقم السري.</p>
+      <img src="help/7-lock.png" alt="">
+    </div>
+
+    <div class="helpcard">
+      <b>٧) توصيل جهاز تاني بالكود</b>
+      <p>صاحبك يفتح التطبيق ← «استقبل ملفات» ← يمسح كود الـQR بكاميرا موبايله، أو يكتب العنوان والكود اللي على شاشتك بإيده.</p>
+    </div>
+
+    <div class="helpcard">
+      <b>٨) من غير راوتر</b>
+      <p>لو الشبكة مش موجودة، ناولني بيشغّل شبكة واي فاي من نفسه (واي فاي دايركت) والتاني يوصل عليها. ولو الجهاز مش بيدعمها، بيستخدم الواي فاي العادي.</p>
+      <img src="help/8-p2p.png" alt="">
+    </div>
+  </section>
+
+  <section id="settings" class="screen">
+    <button class="back" data-go="home">‹ رجوع</button>
+    <h2>الإعدادات</h2>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>اسم الجهاز</b><small>اسمك واسم جهازك اللي بيظهر لصاحبك</small></div></div>
+      <div class="prof">
+        <div class="avatar" id="profPhoto">؟</div>
+        <button class="btn ghost small2" id="profPhotoBtn">صورة</button>
+      </div>
+      <input id="profName" class="input" placeholder="اسمك" autocomplete="off">
+      <input id="profDevice" class="input" placeholder="اسم الجهاز" autocomplete="off" style="margin-top:8px">
+      <button class="btn primary small2" id="profSave">حفظ</button>
+    </div>
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>دعوة صديق</b><small>ابعتله لينك التطبيق يثبّته من عنده</small></div></div>
+      <button class="btn primary small2" id="inviteBtn">ابعته لصاحبك</button>
+    </div>
+
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>مكان الحفظ</b><small id="saveDir">التنزيلات / Wassalha</small></div></div>
+      <button class="btn ghost small2" id="pickSaveDir">اختار مجلد</button>
+      <button class="btn ghost small2" id="resetSaveDir">رجّع الافتراضي</button>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>الصلاحيات</b><small>كل صلاحية وحالتها</small></div></div>
+      <ul class="plist" id="permList"></ul>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>الشبكة</b><small>شبكة التطبيق والاتصالات</small></div></div>
+      <div class="setrow"><span>اسم الشبكة</span><span class="dim" id="hsSsid">مقفولة</span></div>
+      <div class="setrow"><span>باسورد الشبكة</span><span class="dim" id="hsPass">—</span></div>
+      <div class="setrow"><span>المنفذ</span><span class="dim" id="netPort">—</span></div>
+      <div class="setrow"><span>عدد الاتصالات</span>
+        <span class="seg" id="segWorkers">
+          <button data-w="4">4</button><button data-w="8">8</button><button data-w="12">12</button><button data-w="16">16</button>
+        </span>
+      </div>
+      <div class="setrow"><span>حد السرعة (م.ب/ث، 0 = مفتوح)</span>
+        <input id="limitInput" class="input small" type="number" min="0" max="100" inputmode="numeric">
+      </div>
+      <div class="setrow" id="rowImgQ"><span>ضغط الصور قبل الإرسال<small class="setnote">بيصغّر الصورة ويقلل حجمها قبل ما تتبعت</small></span>
+        <span class="seg" id="segImgQ">
+          <button data-q="0">من غير</button><button data-q="90">عالي</button><button data-q="75">متوسط</button><button data-q="60">صغير</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>النقل</b><small>التحقق والملفات المؤقتة</small></div></div>
+      <div class="setrow"><span>استكمال تلقائي</span><span class="dim">شغال دايمًا</span></div>
+      <div class="setrow"><span>فحص البصمة md5</span><span class="dim">شغال دايمًا</span></div>
+      <div class="setrow"><span>حجم البلوك</span><span class="dim" id="chunkInfo">4 م.ب</span></div>
+      <button class="btn ghost small2" id="clearTemp">امسح الملفات المؤقتة</button>
+      <button class="btn ghost small2" id="clearParts">امسح الملفات الناقصة</button>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>الأمان</b><small>الكود والأجهزة الموثوقة</small></div></div>
+      <div class="setrow"><span>تأكيد قبل الاستلام<small class="setnote">محدش يبعتلك غير لما توافق</small></span>
+        <button class="toggle on" id="confirmBtn" aria-label="تأكيد قبل الاستلام"><i></i></button>
+      </div>
+      <div class="setrow"><span>قفل التطبيق<small class="setnote">بصمة أو PIN كل ما تفتح ناولني</small></span>
+        <button class="toggle" id="lockBtn" aria-label="قفل التطبيق"><i></i></button>
+      </div>
+      <div class="setrow"><span>صلاحية الكود</span>
+        <span class="seg" id="segTtl">
+          <button data-t="1">1</button><button data-t="5">5</button><button data-t="10">10</button>
+        </span>
+      </div>
+      <button class="btn ghost small2" id="rotatePin">غيّر الكود دلوقتي</button>
+      <ul class="trusted" id="trustedList"></ul>
+      <button class="btn ghost small2" id="clearTrusted">امسح كل الأجهزة الموثوقة</button>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>المظهر</b><small>الألوان وحجم الخط</small></div></div>
+      <div class="setrow palrow"><span>شكل البرنامج</span><b class="palnow" id="palName">—</b></div>
+      <div class="palgrid" id="palRow">
+        <button class="pcard" data-pal="a"><span class="sw"><i style="background:#8B5E3C"></i><i style="background:#33281F"></i><i style="background:#F4EDE4"></i><i style="background:#FFFFFF"></i></span><small>بيج وبنّي</small></button>
+        <button class="pcard" data-pal="b"><span class="sw"><i style="background:#C08B5C"></i><i style="background:#F3E9DD"></i><i style="background:#1E1712"></i><i style="background:#2A211A"></i></span><small>بنّي غامق</small></button>
+        <button class="pcard" data-pal="c"><span class="sw"><i style="background:#9B2C3F"></i><i style="background:#F4E7E9"></i><i style="background:#120C0E"></i><i style="background:#1D1316"></i></span><small>برجاندي وأسود</small></button>
+        <button class="pcard" data-pal="d"><span class="sw"><i style="background:#9B2C3F"></i><i style="background:#2B161B"></i><i style="background:#F6EDEE"></i><i style="background:#FFFFFF"></i></span><small>برجاندي فاتح</small></button>
+        <button class="pcard" data-pal="e"><span class="sw"><i style="background:#6B7A46"></i><i style="background:#2C2E1F"></i><i style="background:#F2EFE4"></i><i style="background:#FFFFFF"></i></span><small>زيتوني وكريمي</small></button>
+        <button class="pcard" data-pal="f"><span class="sw"><i style="background:#7C6F5F"></i><i style="background:#2A2723"></i><i style="background:#EDEAE5"></i><i style="background:#FFFFFF"></i></span><small>رمادي دافئ</small></button>
+        <button class="pcard" data-pal="g"><span class="sw"><i style="background:#5B87A8"></i><i style="background:#EAF0F6"></i><i style="background:#0F141A"></i><i style="background:#171E26"></i></span><small>أزرق ليلي</small></button>
+        <button class="pcard" data-pal="h"><span class="sw"><i style="background:#4EC9A8"></i><i style="background:#EEF1F5"></i><i style="background:#15171C"></i><i style="background:#1D2027"></i></span><small>تركواز</small></button>
+        <button class="pcard" data-pal="i"><span class="sw"><i style="background:#C9A227"></i><i style="background:#F2ECDD"></i><i style="background:#17150F"></i><i style="background:#221F16"></i></span><small>فحمي وذهبي</small></button>
+        <button class="pcard" data-pal="j"><span class="sw"><i style="background:#B5675C"></i><i style="background:#2F2220"></i><i style="background:#F7EDEA"></i><i style="background:#FFFFFF"></i></span><small>وردي مطفي</small></button>
+        <button class="pcard" data-pal="k"><span class="sw"><i style="background:#7FA05A"></i><i style="background:#E9F0E1"></i><i style="background:#12160F"></i><i style="background:#1B2117"></i></span><small>زيتوني غامق</small></button>
+        <button class="pcard" data-pal="l"><span class="sw"><i style="background:#4E7A9B"></i><i style="background:#1C2429"></i><i style="background:#EEF2F5"></i><i style="background:#FFFFFF"></i></span><small>أزرق فاتح هادي</small></button>
+      </div>
+      <div class="setrow"><span>حجم الخط</span>
+        <span class="seg" id="segFont">
+          <button data-f="0.92">صغير</button><button data-f="1">عادي</button><button data-f="1.12">كبير</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>الإشعارات</b><small>إشعار النقل</small></div></div>
+      <div class="setrow"><span>إشعار النقل</span>
+        <button class="toggle on" id="notifBtn" aria-label="إشعار النقل"><i></i></button>
+      </div>
+      <div class="setrow"><span>صوت الإشعار</span>
+        <button class="toggle on" id="soundBtn" aria-label="صوت الإشعار"><i></i></button>
+      </div>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>إحصاءات</b><small>من أول ما ثبّتت التطبيق</small></div></div>
+      <div class="setrow"><span>عدد النقلات</span><span class="dim" id="stFiles">0</span></div>
+      <div class="setrow"><span>إجمالي البيانات</span><span class="dim" id="stBytes">0</span></div>
+      <div class="setrow"><span>متوسط السرعة</span><span class="dim" id="stSpeed">—</span></div>
+      <div class="setrow"><span>اتبعت / استقبلت</span><span class="dim" id="stSplit">—</span></div>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>سجل النقلات</b><small>آخر 20 عملية</small></div></div>
+      <ul class="hist" id="setHist"></ul>
+      <button class="btn ghost small2" id="clearHist2">امسح السجل</button>
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>نسخة احتياطية</b><small>الإعدادات والأجهزة الموثوقة</small></div></div>
+      <button class="btn ghost small2" id="backupOut">صدّر ملف</button>
+      <button class="btn ghost small2" id="backupIn">استورد ملف</button>
+      <input type="file" id="backupFile" accept="application/json,.json" style="display:none">
+    </div>
+
+    <div class="card near">
+      <div class="nearhead"><div class="nh-txt"><b>عن التطبيق</b><small id="aboutVer">—</small></div></div>
+      <button class="btn ghost small2" id="checkUpd">اتأكد من التحديث</button>
+      <button class="btn ghost small2" id="showPrivacy">سياسة الخصوصية</button>
+      <button class="btn ghost small2" id="showTerms">شروط الاستخدام</button>
+      <p class="hint">من تطوير Dr Mohamed Hamada</p>
+    </div>
+
+    <div class="card near danger">
+      <div class="nearhead"><div class="nh-txt"><b>إعادة ضبط</b><small>بيمسح الإعدادات والأجهزة الموثوقة</small></div></div>
+      <button class="btn ghost small2" id="resetApp">إعادة ضبط التطبيق</button>
+    </div>
+  </section>
+
+</div>
+<div id="updModal" class="updwrap hidden" role="dialog" aria-modal="true" aria-labelledby="updTitle">
+  <div class="updbox">
+    <div class="updico" aria-hidden="true">ن</div>
+    <b class="updtitle" id="updTitle">تحديث ناولني</b>
+    <p class="updver" id="updVname">النسخة الحالية —</p>
+    <p class="updmsg" id="updMsg">في نسخة جديدة جاهزة. التحديث هينزل جوّه التطبيق، وبعدها تدوس «ثبّت التحديث».</p>
+    <div class="updprog hidden" id="updProgWrap"><i id="updProg"></i></div>
+    <div class="updstats hidden" id="updStats">
+      <b id="updPct">0%</b>
+      <span id="updMb">0.0 / — م.ب</span>
+    </div>
+    <div class="updbtns">
+      <button class="btn primary" id="updGo">حدّث دلوقتي</button>
+      <button class="btn primary hidden" id="updInstall">ثبّت التحديث</button>
+      <button class="btn ghost hidden" id="updSettings">افتح الإعدادات</button>
+      <button class="btn ghost" id="updLater">بعدين</button>
+    </div>
+    <small class="updfoot">سيب التطبيق مفتوح لحد ما التحديث ينزل ويتثبت</small>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="qrcode.js"></script>
+<script src="brand.js"></script>
+<script src="app.js"></script>
+
+
+</body>
+</html>
