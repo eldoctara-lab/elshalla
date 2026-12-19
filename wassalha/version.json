@@ -1,13 +1,13 @@
 {
-"versionCode": 68,
-"versionName": "6.1.1",
-"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.1/wassalha/Wassalha.apk",
-"md5": "dcfeafd3d98818b2210edb290b714ed3",
+"versionCode": 69,
+"versionName": "6.1.2",
+"apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.2/wassalha/Wassalha.apk",
+"md5": "8ea54023f3686a4cd1efba4356ff3bf7",
 "size": 9237898,
-"notes": "6.1.1: صف واحد بأزرار كبيرة — تطبيقات · صور 1727 · فيديو 147 · موسيقى 17 · ملفات — والأرقام بتظهر لوحدها والضغط بيفلتر · المُحدِّث من jsDelivr الأول بثلاث مرايا",
+"notes": "6.1.2: شاشة الإرسال بترتيب ShareMax — تبويبات (الصور · الفيديوهات · الموسيقى · التطبيقات · كل الملفات) · شريط المكان وعدد الملفات · شبكة 3 أعمدة بصور مصغّرة والحجم تحت كل ملف · تبويب «كل الملفات» بيعرض كل الأنواع مع بعض",
 "mirrors": [
-"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.1/wassalha/Wassalha.apk",
-"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.1/Wassalha.apk",
+"https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.2/wassalha/Wassalha.apk",
+"https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.2/Wassalha.apk",
 "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
 ],
 "winVersion": "6.1.1",
