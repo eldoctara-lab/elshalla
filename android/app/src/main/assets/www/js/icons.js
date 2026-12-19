@@ -70,7 +70,7 @@ window.KarkabaIcons = (function () {
     pencil: '<path d="m5 19 1-4 9.6-9.6a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L9 18z"/><path d="M14.4 6.4 17.6 9.6"/>',
     key: '<circle cx="8" cy="8.4" r="4.2"/><path d="m11 11.4 8 8M16 16.4l1.8-1.8M18.6 19l1.8-1.8"/>',
     lock: '<rect x="4.6" y="10.4" width="14.8" height="9.6" rx="2"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/>',
-    phone: '<rect x="6.4" y="2.8" width="11.2" height="18.4" rx="2.4"/><path d="M10.4 18.6h3.2"/>',
+    phone: '<rect x="6.4" y="2.6" width="11.2" height="18.8" rx="2.6"/><rect x="8.6" y="5" width="6.8" height="10.8" rx="1.2"/><path d="M10.4 18.4h3.2"/>',
     bolt: '<path d="M13.4 3 6 13.4h5.2L10.6 21l7.4-10.4h-5.2z"/>',
     medal: '<circle cx="12" cy="14.6" r="5"/><path d="m8.6 9.6-2.4-6h4.2l1.6 4 1.6-4h4.2l-2.4 6"/>',
     chess: '<path d="M9 3.8h6l-.8 3.4c1.6 1 2.4 2.6 2.4 4.4H7.4c0-1.8.8-3.4 2.4-4.4z"/><path d="M6.6 11.6h10.8l-.8 5.2H7.4z"/><path d="M5.4 16.8h13.2v3.4H5.4z"/>',
