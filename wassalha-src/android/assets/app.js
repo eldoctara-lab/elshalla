@@ -313,29 +313,63 @@
     if (hint && text) hint.textContent = text;
   };
 
+  // البورت بييجي من الكود اللي اتصوّر — ولو مش موجود بندوّر على المدى كله (8080–8090)
+  function p2pPorts() {
+    var list = [];
+    if (st.joinPort) list.push(String(st.joinPort));
+    for (var p = 8080; p <= 8090; p++) { if (list.indexOf(String(p)) < 0) list.push(String(p)); }
+    return list;
+  }
+
+  function p2pHello(ip, files, cb) {
+    var ports = p2pPorts(), i = 0;
+    var bytes = 0;
+    files.forEach(function (f) { bytes += Number(f.size) || 0; });
+    var names = files.slice(0, 6).map(function (f) { return f.name; }).join(',');
+    var qs = '?from=' + encodeURIComponent('جهاز') + '&dev=' + encodeURIComponent('') +
+      '&count=' + files.length + '&bytes=' + bytes + '&names=' + encodeURIComponent(names);
+    function next() {
+      if (i >= ports.length) { cb(null, null); return; }
+      var port = ports[i++], settled = false;
+      var ctl = window.AbortController ? new AbortController() : null;
+      var to = setTimeout(function () {
+        if (settled) return; settled = true;
+        if (ctl) { try { ctl.abort(); } catch (e) { } }
+        next();
+      }, 1100);
+      fetch('http://' + ip + ':' + port + '/api/p2p-hello' + qs, ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (settled) return; settled = true; clearTimeout(to);
+          cb(port, res);
+        })
+        .catch(function () {
+          if (settled) return; settled = true; clearTimeout(to);
+          next();
+        });
+    }
+    next();
+  }
+
   window.onP2pConnected = function (o) {
     if (!o || !o.ip) return;
     if (o.owner) { toast('الاتصال جاهز — خلي الطرف التاني يبعت'); return; }
     var files = st.hostFiles || [];
     if (!files.length) { toast('اختار الملفات الأول'); return; }
-    var bytes = 0;
-    files.forEach(function (f) { bytes += Number(f.size) || 0; });
-    var names = files.slice(0, 6).map(function (f) { return f.name; }).join(',');
-    var q = 'http://' + o.ip + ':8080/api/p2p-hello?from=' + encodeURIComponent('جهاز') +
-      '&dev=' + encodeURIComponent('') + '&count=' + files.length + '&bytes=' + bytes +
-      '&names=' + encodeURIComponent(names);
     toast('بنسأل الجهاز التاني…');
-    fetch(q).then(function (r) { return r.json(); }).then(function (res) {
+    p2pHello(o.ip, files, function (port, res) {
+      if (!port) {
+        toast('مقدرناش نوصل للجهاز التاني على Wi-Fi Direct — بنرجع للواي فاي العادي');
+        return;
+      }
       if (!res || !res.ok) {
         toast(res && res.state === 'rejected' ? 'الطرف التاني رفض الاستقبال'
           : 'الطرف التاني مردّش — جرب تاني');
         return;
       }
-      var url = 'http://' + o.ip + ':' + (res.port || 8080) + '/api/send?t=' + encodeURIComponent(res.t || '');
+      var url = 'http://' + o.ip + ':' + (res.port || port) + '/api/send?t=' + encodeURIComponent(res.t || '');
       if (N && N.p2pSend) N.p2pSend(url, res.oid || '');
       else toast('الإرسال من التطبيق بس');
-    }).catch(function () {
-      toast('مقدرناش نوصل للجهاز التاني — بنرجع للواي فاي العادي');
     });
   };
 
@@ -576,6 +610,7 @@
       } else connect(base);
     };
     st.joinCode = c;
+    st.joinPort = c.po || '';
     if (c.m === 'hotspot' && c.s && N && N.joinHotspot) {
       toast('بندخل على شبكة صاحبك…');
       try { N.joinHotspot(c.s, c.p || ''); } catch (e) { }
