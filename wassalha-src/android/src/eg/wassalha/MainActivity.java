@@ -49,6 +49,7 @@ import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private P2p p2p;
+    private Join join;
     private boolean p2pPendingDiscover = false;
     private static final int REQ_P2P = 107;
     private static final int REQ_PICK = 101;
@@ -251,6 +252,11 @@ public class MainActivity extends Activity {
                 public void connected(String json) { js("window.onP2pConnected&&window.onP2pConnected(" + json + ")"); }
                 public void state(String text) { js("window.onP2pState&&window.onP2pState('" + esc(text) + "')"); }
                 public void failed(String msg) { js("window.onP2pState&&window.onP2pState('" + esc(msg) + "')"); }
+            });
+        } catch (Throwable ignore) { }
+        try {
+            join = new Join(this, new Join.Ui() {
+                public void done(boolean ok, String msg) { js("window.onJoin&&window.onJoin(" + ok + ",'" + esc(msg) + "')"); }
             });
         } catch (Throwable ignore) { }
         try {
@@ -3003,6 +3009,43 @@ public class MainActivity extends Activity {
         public void p2pStop() {
             if (p2p == null) return;
             runOnUiThread(new Runnable() { public void run() { p2p.stop(); } });
+        }
+
+        /** عنوان Wi-Fi Direct بتاعنا — بيتحط في الكود عشان الطرف التاني يتصل على طول. */
+        @JavascriptInterface
+        public String p2pSelf() {
+            if (p2p == null) return "";
+            try { return p2p.selfAddr(); } catch (Throwable t) { return ""; }
+        }
+
+        /** الانضمام لشبكة الطرف التاني من الكود — النظام بيسأل تأكيد واحد بس. */
+        @JavascriptInterface
+        public void joinHotspot(String ssid, String pass) {
+            final String s1 = ssid == null ? "" : ssid;
+            final String p1 = pass == null ? "" : pass;
+            final String need = Build.VERSION.SDK_INT >= 33
+                    ? "android.permission.NEARBY_WIFI_DEVICES" : Manifest.permission.ACCESS_FINE_LOCATION;
+            if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT < 33
+                    && checkSelfPermission(need) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{need}, REQ_P2P);
+                js("window.onJoin&&window.onJoin(false,'لازم إذن الشبكة — اقبله وامسح الكود تاني')");
+                return;
+            }
+            if (join == null) { js("window.onJoin&&window.onJoin(false,'مش متاح')"); return; }
+            join.join(s1, p1);
+        }
+
+        @JavascriptInterface
+        public void leaveHotspot() {
+            if (join != null) join.leave();
+        }
+
+        @JavascriptInterface
+        public void openWifiPanel() {
+            if (join != null) { join.openPanel(); return; }
+            runOnUiThread(new Runnable() { public void run() {
+                try { startActivity(new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)); } catch (Throwable ignore) { }
+            }});
         }
 
         @JavascriptInterface

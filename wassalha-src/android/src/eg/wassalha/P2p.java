@@ -33,6 +33,7 @@ public class P2p {
     private Channel ch;
     private boolean started = false;
     private boolean discovering = false;
+    private String self = "";
 
     private final BroadcastReceiver rx = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
@@ -43,6 +44,9 @@ public class P2p {
                 if (st != WifiP2pManager.WIFI_P2P_STATE_ENABLED) ui.failed("الواي فاي مقفول — افتحه وجرب تاني");
             } else if (WifiP2pManager.WIFI_P2P_PEERS_CHANGED_ACTION.equals(a)) {
                 requestPeers();
+            } else if (WifiP2pManager.WIFI_P2P_THIS_DEVICE_CHANGED_ACTION.equals(a)) {
+                WifiP2pDevice d = (WifiP2pDevice) i.getParcelableExtra(WifiP2pManager.EXTRA_WIFI_P2P_DEVICE);
+                if (d != null && d.deviceAddress != null) self = d.deviceAddress;
             } else if (WifiP2pManager.WIFI_P2P_CONNECTION_CHANGED_ACTION.equals(a)) {
                 NetworkInfo ni = (NetworkInfo) i.getParcelableExtra(WifiP2pManager.EXTRA_NETWORK_INFO);
                 if (ni != null && ni.isConnected()) requestInfo();
@@ -83,6 +87,22 @@ public class P2p {
         try { mgr.removeGroup(ch, null); } catch (Throwable ignore) { }
         started = false;
         discovering = false;
+    }
+
+    /** عنوان Wi-Fi Direct بتاع الجهاز ده — بيتحط في الكود عشان الطرف التاني يتصل عليه على طول. */
+    public String selfAddr() {
+        if (!started) start();
+        if (mgr == null || ch == null) return self;
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            try {
+                mgr.requestDeviceInfo(ch, new WifiP2pManager.DeviceInfoListener() {
+                    public void onDeviceInfoAvailable(WifiP2pDevice d) {
+                        if (d != null && d.deviceAddress != null) self = d.deviceAddress;
+                    }
+                });
+            } catch (Throwable ignore) { }
+        }
+        return self;
     }
 
     public void discover() {

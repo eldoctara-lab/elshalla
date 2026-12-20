@@ -208,15 +208,14 @@
         <div class="flowring"><span class="fring"></span><span class="fring d2"></span>
           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6.4-6.4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
         </div>
-        <b>بيدور على أجهزة جنبك</b>
-        <small id="radarHint">سيب الشاشة مفتوحة — لازم تكونوا على نفس الواي فاي</small>
+        <b>صوّر كود الـQR</b>
+        <small id="radarHint">افتح كاميرا التاني وصوّر الكود اللي على شاشته</small>
       </div>
-      <ul class="nearlist devcards" id="deviceCards"></ul>
+      <ul class="nearlist devcards hidden" id="deviceCards"></ul>
       <button class="btn primary hidden" id="sendAllBtn">ابعت للكل</button>
       <ul class="devprog" id="devProgress"></ul>
-      <button class="btn primary" id="scanBtn2">امسح رمز QR</button>
-      <div class="or">أو</div>
-      <button class="advtoggle" id="advToggle">طرق تانية: لينك أو كود</button>
+      <button class="btn primary" id="scanBtn2">افتح الكاميرا وصوّر الكود</button>
+      <button class="advtoggle" id="advToggle">مش عارف تصوّر؟ اكتب الكود بدل الكاميرا</button>
       <div id="advBody" class="hidden">
         <div id="linkBox" class="hidden">
           <div class="qrwrap"><div id="qr"></div></div>
@@ -269,9 +268,12 @@
         <b id="sdName">الجهاز</b>
         <small id="sdSub">—</small>
       </div>
-      <div class="progwrap">
-        <div class="progbar"><i id="sdBar"></i></div>
-        <span class="progpct" id="sdPct">0%</span>
+      <div class="ringprog">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="rbg" cx="60" cy="60" r="52"></circle>
+          <circle class="rfg" id="sdRing" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="rnum"><b id="sdPct">0%</b><small id="sdEta">—</small></div>
       </div>
       <div class="progmeta"><span id="sdSpeed">—</span><span id="sdNow">—</span></div>
       <button class="btn ghost" id="sdCancel">إلغاء</button>
@@ -343,22 +345,22 @@
           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 9.5 5 5 5-5"/><path d="M5 20h14"/></svg>
         </div>
         <b>مستني حد يبعتلك</b>
-        <small id="waitSub">سيب الشاشة دي مفتوحة، وصاحبك يدوّر عليك أو يمسح الكود</small>
+        <small id="waitSub">صاحبك يفتح التطبيق ويصوّر الكود ده</small>
       </div>
 
       <div class="card near" id="myCodeCard">
       <div class="qrwrap big" id="myQr"></div>
       <div class="devchip"><span class="dot"></span><b id="myDevName">—</b></div>
-      <div class="codebox"><span>الكود</span><b id="myPin">—</b></div>
-      <div class="codebox" style="margin-top:8px"><span>اللينك</span><b id="myLink">—</b></div>
-      <div class="qract">
+      <div class="codebox hidden"><span>الكود</span><b id="myPin">—</b></div>
+      <div class="codebox hidden" style="margin-top:8px"><span>اللينك</span><b id="myLink">—</b></div>
+      <div class="qract hidden">
         <button class="btn ghost small2" id="copyPin">انسخ الكود</button>
         <button class="btn ghost small2" id="copyLink">انسخ اللينك</button>
       </div>
     </div>
 
-      <button class="btn primary" id="scanBtn0" style="margin:10px 0 0">امسح كود اللي بيبعت</button>
-      <button class="advtoggle" id="recvTools">طرق تانية: مسح كود أو شبكة من التطبيق</button>
+      <button class="btn primary hidden" id="scanBtn0" style="margin:10px 0 0">امسح كود اللي بيبعت</button>
+      <button class="advtoggle hidden" id="recvTools">طرق تانية: مسح كود أو شبكة من التطبيق</button>
       <div id="recvToolsBody" class="hidden">
         <div id="scanBox">
       <button class="btn primary" id="scanBtn">امسح كود اللي بيبعت</button>
@@ -437,11 +439,6 @@
       <ul class="files" id="remoteFiles"></ul>
       <button class="btn primary" id="dlAll">نزّل الكل</button>
       <p class="hint" id="recvHint">الملفات بتتحفظ في التنزيلات ← Wassalha</p>
-    </div>
-    <div class="camwrap hidden" id="camWrap">
-      <video id="cam" playsinline muted></video>
-      <div class="camframe"></div>
-      <button class="camx" id="camClose" aria-label="إلغاء">×</button>
     </div>
   </section>
 
@@ -668,6 +665,13 @@
   </div>
 </div>
 <div id="toast" class="toast hidden"></div>
+
+    <div class="camwrap hidden" id="camWrap">
+      <video id="cam" playsinline muted></video>
+      <div class="camframe"></div>
+      <div class="camhint">صوّر كود الـQR اللي على شاشة التاني</div>
+      <button class="camx" id="camClose" aria-label="إلغاء">×</button>
+    </div>
 
 <script src="qrcode.js"></script>
 <script src="brand.js"></script>

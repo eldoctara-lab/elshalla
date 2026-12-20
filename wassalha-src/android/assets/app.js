@@ -107,8 +107,11 @@
     });
     var bar = $('#sendBar');
     if (bar) bar.classList.toggle('hidden', n !== 1);
+    var sb1 = $('#sendSearchBtn'), vb1 = $('#sendViewBtn');
+    if (sb1) sb1.classList.toggle('hidden', n !== 1);
+    if (vb1) vb1.classList.toggle('hidden', n !== 1);
     var t = $('#sendTitle');
-    if (t) t.textContent = n === 1 ? 'اختيار الملفات' : (n === 2 ? 'اختار الجهاز' : (n === 5 ? 'تم الإرسال' : 'بنبعت…'));
+    if (t) t.textContent = n === 1 ? 'اختيار الملفات' : (n === 2 ? 'امسح الكود' : (n === 5 ? 'تم الإرسال' : 'بنبعت…'));
     var pbtn = $('#pauseBtn');
     if (pbtn) {
       pbtn.classList.toggle('hidden', true);
@@ -122,7 +125,12 @@
       var cur = document.querySelector('#sendTabs .mtab.on');
       sendTab(cur ? cur.getAttribute('data-sk') : 'all');
     }
-    if (n === 2) { startRadar(); if (N && N.p2pSupported && N.p2pSupported()) { try { N.p2pDiscover(); } catch (e) { } } }
+    if (n === 2) {
+      startRadar();
+      if (N && N.p2pSupported && N.p2pSupported()) { try { N.p2pDiscover(); } catch (e) { } }
+      // الكاميرا تفتح لوحدها — مفيش خطوة زيادة بين الاختيار والمسح
+      setTimeout(function () { if (st.step === 2) { try { startScan(); } catch (e) { } } }, 320);
+    }
     else { stopRadar(); if (N && N.p2pStop) { try { N.p2pStop(); } catch (e) { } } }
   }
 
@@ -285,6 +293,18 @@
 
   window.onP2pPeers = function (list) {
     p2pPeers = list || [];
+    if (st.wantP2p) {
+      var want = String(st.wantP2p).toLowerCase();
+      for (var i = 0; i < p2pPeers.length; i++) {
+        if (String(p2pPeers[i].addr || '').toLowerCase() === want) {
+          st.wantP2p = null;
+          if (st.wantP2pT) { clearTimeout(st.wantP2pT); st.wantP2pT = null; }
+          toast('لقيته — بنتوصل…');
+          if (N && N.p2pConnect) { try { N.p2pConnect(p2pPeers[i].addr); } catch (e) { } }
+          break;
+        }
+      }
+    }
     renderAllDevices(null);
   };
 
@@ -332,7 +352,7 @@
       var ab = $('#advBody'); if (ab) ab.classList.remove('hidden');
       return;
     }
-    if (hint) hint.textContent = 'بندوّر على الأجهزة اللي جنبك…';
+    if (hint) hint.textContent = 'صوّر كود الـQR اللي على شاشة التاني';
     var tick = function () {
       if (st.step !== 2) { stopRadar(); return; }
       try { N.discover(); } catch (e) { }
@@ -352,16 +372,48 @@
   }
 
   // ---------------- host ----------------
+  // الكود اللي بين الموبايلين بيحمل بيانات الاتصال كلها: الطريقة + الشبكة + الباسورد + العنوان + التوكن
+  function buildJoinUri(url) {
+    var h = '', po = '8080', t = '';
+    try {
+      var u = new URL(url);
+      h = u.hostname; po = u.port || '8080';
+      t = u.searchParams.get('t') || '';
+    } catch (e) { return url; }
+    var m = 'lan', ss = '', pw = '';
+    try {
+      if (N && N.hotspotState) {
+        var v = JSON.parse(N.hotspotState() || '{}') || {};
+        if (v.on && v.ssid) { m = 'hotspot'; ss = v.ssid; pw = v.pass || ''; if (v.ip) h = v.ip; }
+      }
+    } catch (e) { }
+    var mac = '';
+    try {
+      var p2pOk = true;
+      if (N && N.p2pSupported) { try { p2pOk = !!N.p2pSupported(); } catch (e) { p2pOk = false; } }
+      if (p2pOk && N && N.p2pSelf) mac = N.p2pSelf() || '';
+    } catch (e) { }
+    if (m === 'lan' && !h) m = 'p2p';
+    var q = 'wassalha://j?m=' + m + '&h=' + encodeURIComponent(h) + '&po=' + encodeURIComponent(po) + '&t=' + encodeURIComponent(t);
+    if (ss) q += '&s=' + encodeURIComponent(ss) + '&p=' + encodeURIComponent(pw);
+    if (mac) q += '&a=' + encodeURIComponent(mac);
+    return q;
+  }
+
   function renderQR(url, sel) {
     var el = document.querySelector(sel || '#qr');
     if (!el) return;
+    var data = (sel === '#webQr') ? url : buildJoinUri(url);
     try {
       var qr = qrcode(0, 'M');
-      qr.addData(url);
+      qr.addData(data);
       qr.make();
+      var n = qr.getModuleCount ? qr.getModuleCount() : 0;
       var cell = (sel === '#myQr') ? 8 : 6;
+      if (n > 45) cell = (sel === '#myQr') ? 6 : 4;
+      else if (n > 37) cell = (sel === '#myQr') ? 7 : 5;
       el.innerHTML = qr.createSvgTag(cell, 5);
-    } catch (e) { el.textContent = url; }
+    } catch (e) { el.textContent = data; }
   }
 
   function initHost() {
@@ -485,6 +537,71 @@
   }
 
   // ---------------- guest ----------------
+  function parseJoin(text) {
+    if (!/^wassalha:\/\//i.test(text)) return null;
+    var out = { join: 1, m: 'lan', h: '', po: '8080', t: '', s: '', p: '', a: '' };
+    var q = text.replace(/^wassalha:\/\/[^?]*\??/i, '');
+    q.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i < 1) return;
+      var k = kv.slice(0, i);
+      if (!(k in out)) return;
+      var v = kv.slice(i + 1).replace(/\+/g, ' ');
+      try { out[k] = decodeURIComponent(v); } catch (e) { out[k] = v; }
+    });
+    return out.h ? out : null;
+  }
+
+  // بنستنى جهاز Wi-Fi Direct معيّن يظهر، وأول ما يظهر بنتوصل بيه لوحدنا
+  function wantP2p(addr) {
+    st.wantP2p = addr;
+    st.wantP2pT = setTimeout(function () {
+      if (!st.wantP2p) return;
+      st.wantP2p = null;
+      toast('الجهاز مش ظهر على Wi-Fi Direct — جرّب تاني أو استخدم الشبكة');
+    }, 25000);
+    toast('بندوّر على الجهاز على Wi-Fi Direct…');
+    if (N && N.p2pDiscover) { try { N.p2pDiscover(); } catch (e) { } }
+  }
+
+  function joinPeer(c) {
+    var port = c.po || '8080';
+    var base = 'http://' + c.h + ':' + port + '/?t=' + encodeURIComponent(c.t || '');
+    var onNow = document.querySelector('.screen.on');
+    var sending = onNow && onNow.id === 'send' && st.hostFiles && st.hostFiles.length;
+    st.joinGo = function () {
+      st.joined = true;
+      if (sending && st.hostFiles && st.hostFiles.length) {
+        startSendTo('http://' + c.h + ':' + port + '/api/send?t=' + encodeURIComponent(c.t || ''));
+      } else connect(base);
+    };
+    st.joinCode = c;
+    if (c.m === 'hotspot' && c.s && N && N.joinHotspot) {
+      toast('بندخل على شبكة صاحبك…');
+      try { N.joinHotspot(c.s, c.p || ''); } catch (e) { }
+      return;
+    }
+    if (c.m === 'p2p' && c.a && N && N.p2pConnect) { wantP2p(c.a); return; }
+    st.joinGo();
+  }
+
+  window.onJoin = function (ok, err) {
+    if (ok) {
+      var g = st.joinGo; st.joinGo = null; st.joinCode = null;
+      toast('اتوصلنا بالشبكة ✓');
+      if (g) setTimeout(g, 400);
+      return;
+    }
+    var c = st.joinCode;
+    if (c && c.a && N && N.p2pConnect) {
+      toast('الشبكة مفتحتش — بجرب Wi-Fi Direct');
+      wantP2p(c.a);
+      return;
+    }
+    toast('مقدرناش ندخل الشبكة' + (err ? (' (' + err + ')') : '') + ' — بنفتحلك إعدادات الواي فاي');
+    if (N && N.openWifiPanel) { try { N.openWifiPanel(); } catch (e) { } }
+  };
+
   function parseCode(text) {
     text = (text || '').trim();
     if (/^https?:\/\//i.test(text)) return text;
@@ -813,6 +930,8 @@
     $('#camWrap').classList.add('hidden');
   }
   function onScanned(text) {
+    var j = parseJoin(text);
+    if (j) { stopScan(); joinPeer(j); return; }
     var url = parseCode(text);
     if (!url) { toast('الكود مش مفهوم — صوّر كود الطرف التاني تاني، أو اكتبه بإيدك'); return; }
     stopScan();
@@ -975,8 +1094,11 @@
     if (p) p.textContent = qPct().toFixed(0) + '%';
     // نفس الأرقام في شاشة الإرسال الجديدة
     var sb = document.getElementById('sdBar'), sp = document.getElementById('sdPct');
-    if (sb) sb.style.width = qPct().toFixed(1) + '%';
-    if (sp) sp.textContent = qPct().toFixed(0) + '%';
+    var pc0 = qPct();
+    if (sb) sb.style.width = pc0.toFixed(1) + '%';
+    if (sp) sp.textContent = pc0.toFixed(0) + '%';
+    var rg = document.getElementById('sdRing');
+    if (rg) rg.style.strokeDashoffset = String(326.7 * (1 - Math.min(100, pc0) / 100));
     var ss = document.getElementById('sdSub');
     if (ss && q.total) ss.innerHTML = arCount(q.total, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') + ' · <bdi>' + fmtEn(q.totalBytes || q.doneBytes || 0) + '</bdi>';
     var sn = document.getElementById('sdNow');
@@ -986,6 +1108,15 @@
       var bps = 0;
       if (q.cur && q.cur.start && q.cur.got) bps = q.cur.got / Math.max(0.2, (Date.now() - q.cur.start) / 1000);
       sv.textContent = bps > 20000 ? (bps / 1048576).toFixed(1) + ' MB/s' : '—';
+      var eta = document.getElementById('sdEta');
+      if (eta) {
+        var left = (q.totalBytes || 0) - (q.doneBytes || 0) - (q.cur ? (q.cur.got || 0) : 0);
+        if (bps > 20000 && left > 0) {
+          var s2 = Math.round(left / bps);
+          eta.textContent = s2 < 1 ? 'باقي لحظات'
+            : (s2 >= 60 ? ('باقي ' + Math.floor(s2 / 60) + ' د ' + (s2 % 60) + ' ث') : ('باقي ' + s2 + ' ث'));
+        } else eta.textContent = 'باقي لحظات';
+      }
     }
     if (q.total && st.step !== 5 && document.getElementById('stepSending')) sendStep(4);
   }
@@ -1034,6 +1165,8 @@
     }
     if (document.getElementById('stepDone')) sendStep(5);
     else toast('خلص الإرسال');
+    // لو كنا دخلنا شبكة صاحبنا، نرجّع التطبيق على شبكته الأصلية بعد ما خلصنا
+    if (st.joined && N && N.leaveHotspot) { st.joined = false; try { setTimeout(function () { N.leaveHotspot(); }, 1200); } catch (e) { } }
     if (st.allQueue) { setTimeout(startNextAll, 900); }
   };
   window.onUpDone = function (name, where, from, md5ok) {
@@ -2332,7 +2465,14 @@
     if (N && N.startHotspot) N.startHotspot(); else toast('من التطبيق بس');
   });
 
-    $('#goRecv').addEventListener('click', function () { show('recv'); renderMyCode(); refreshHotspot(); autoDiscover(); });
+    $('#goRecv').addEventListener('click', function () {
+      show('recv'); renderMyCode(); refreshHotspot(); autoDiscover();
+      // لو مفيش شبكة شغالة، بنشغّل نقطة الاتصال لوحدنا عشان اللي بيصوّر الكود يدخل على طول
+      try {
+        var hv = (N && N.hotspotState) ? JSON.parse(N.hotspotState() || '{}') : null;
+        if (hv && !hv.on && N.startHotspot && !st.hsAsked) { st.hsAsked = 1; N.startHotspot(); }
+      } catch (e) { }
+    });
   var goApps = $('#goApps'); if (goApps) goApps.addEventListener('click', function () { show('send'); sendTab('apps'); });
   var goSet = $('#goSettings'); if (goSet) goSet.addEventListener('click', openSettings);
   var goHp = $('#goHelp'); if (goHp) goHp.addEventListener('click', function () { show('help'); });

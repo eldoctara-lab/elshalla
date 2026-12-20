@@ -1286,3 +1286,28 @@ body.light .secthead b,body.light h2,body.light b{color:#fff!important}
   display:flex!important;align-items:center!important;line-height:1}
 #waysSect .way.on .wtxt b{margin:0!important;padding:0!important;white-space:nowrap}
 #waysSect .way .wico{margin:0!important}
+/* الزر المعطّل: رمادي باهت من غير إطار */
+.sendbar:not(.has) #sbNext,.sendbar #sbNext[disabled]{background:#1A1D24!important;border-color:transparent!important;
+  color:#5B6270!important;box-shadow:none!important}
+
+/* دايرة النقل زي ShareMax */
+.ringprog{position:relative;width:190px;height:190px;margin:6px auto 10px}
+.ringprog svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringprog .rbg{fill:none;stroke:#1E222B;stroke-width:9}
+.ringprog .rfg{fill:none;stroke:#2FD4BF;stroke-width:9;stroke-linecap:round;
+  stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .3s linear}
+.ringprog .rnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px}
+.ringprog .rnum b{font-size:34px;font-weight:700;color:#fff;line-height:1}
+.ringprog .rnum small{font-size:11.5px;color:#98A2B3}
+
+/* شاشة الاستلام: الكود لوحده في وسط الشاشة */
+#recv #recvWait{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 190px)}
+#recv #myCodeCard{margin:0 auto}
+#recv .qrwrap.big{width:min(300px,80vw)}
+/* شاشة المسح: مفيش زحمة — الكاميرا والكلام وبس */
+#send #stepDevice{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 190px)}
+#send #stepDevice .advtoggle{margin-top:10px;opacity:.72}
+
+.camhint{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#fff;font-size:14px;
+  text-shadow:0 2px 8px rgba(0,0,0,.75);opacity:.95;pointer-events:none}
