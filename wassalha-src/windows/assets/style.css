@@ -1311,3 +1311,6 @@ body.light .secthead b,body.light h2,body.light b{color:#fff!important}
 
 .camhint{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#fff;font-size:14px;
   text-shadow:0 2px 8px rgba(0,0,0,.75);opacity:.95;pointer-events:none}
+
+.prevhead b .fnbase,.prevhead b .fnext{white-space:nowrap}
+.prevhead b{direction:ltr;text-align:right}

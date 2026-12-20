@@ -1359,7 +1359,7 @@
     var m = $('#prevModal'), body = $('#prevBody'), foot = $('#prevFoot');
     if (!m) return;
     PV.name = name; PV.kind = kind; PV.page = 0; PV.pages = 1;
-    $('#prevName').textContent = name;
+    $('#prevName').innerHTML = ltrName(name);
     m.classList.remove('hidden');
     if (foot) foot.classList.toggle('hidden', kind !== 'pdf');
     if (kind === 'pdf') renderPdfPage(0);

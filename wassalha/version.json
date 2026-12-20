@@ -1,15 +1,15 @@
 {
- "versionCode": 79,
- "versionName": "6.2.1",
- "apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.2.1/wassalha/Wassalha.apk",
- "md5": "d21fc27e53e62b84165cc334b0ac7bf6",
+ "versionCode": 80,
+ "versionName": "6.2.2",
+ "apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.2.2/wassalha/Wassalha.apk",
+ "md5": "b76194833c1ddb93c120b3b856e9c248",
  "size": 9254282,
- "notes": "6.2.1: إصلاح بورت Wi-Fi Direct (بياخد البورت من الكود ولو مش موجود بيدوّر على 8080–8090) · شاشة استلام QR كبير لوحده · الكاميرا بتفتح لوحدها في الإرسال · الكود بيحمل بيانات الاتصال كاملة والانضمام بيحصل أوتوماتيك",
+ "notes": "6.2.2: معاينة PDF و Word جوه التطبيق (صفحات PDF بعرض حقيقي + نص قابل للبحث، وملفات Word بتظهر كنص منسق) · اسم الملف في المعاينة بقى صح بالامتداد · إصلاح بورت Wi-Fi Direct · شاشة استلام QR لوحده · الكاميرا بتفتح لوحدها في الإرسال",
  "mirrors": [
-  "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.2.1/wassalha/Wassalha.apk",
-  "https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.2.1/Wassalha.apk",
+  "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.2.2/wassalha/Wassalha.apk",
+  "https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.2.2/Wassalha.apk",
   "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
  ],
- "winVersion": "6.2.1",
- "winUrl": "https://github.com/eldoctara-lab/elshalla/releases/tag/wassalha-win-6.2.1"
+ "winVersion": "6.2.2",
+ "winUrl": "https://github.com/eldoctara-lab/elshalla/releases/tag/wassalha-win-6.2.2"
 }
