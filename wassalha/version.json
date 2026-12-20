@@ -1,13 +1,13 @@
 {
- "versionCode": 75,
- "versionName": "6.1.7",
- "apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.7/wassalha/Wassalha.apk",
- "md5": "8004cb6c8625493e55f397efe2e0fc46",
+ "versionCode": 76,
+ "versionName": "6.1.8",
+ "apk": "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.8/wassalha/Wassalha.apk",
+ "md5": "7484340d616c2d393434b61670a2330d",
  "size": 9250186,
- "notes": "6.1.7: زر الإرسال بيفضل مفعّل بعد الاختيار والشاشة بتتقدّم للبحث عن الأجهزة على طول · دخول شاشة الإرسال بيبدأ من الاختيار دايمًا · رقم النسخة من الـAPK · أيقونات طرق الاتصال · الثيم الغامق",
+ "notes": "6.1.8: مسح QR بقى شغال — بيستنى إذن الكاميرا قبل ما يفتح، ولو الكاميرا مش متاحة بيفتح كتابة الكود بدل ما الزرار يبقى ميّت · زر مسح واضح في شاشة الاستلام · زر الإرسال بيقدّم الشاشة · الثيم الغامق",
  "mirrors": [
-  "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.7/wassalha/Wassalha.apk",
-  "https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.7/Wassalha.apk",
+  "https://cdn.jsdelivr.net/gh/eldoctara-lab/elshalla@wassalha-6.1.8/wassalha/Wassalha.apk",
+  "https://github.com/eldoctara-lab/elshalla/releases/download/wassalha-6.1.8/Wassalha.apk",
   "https://eldoctara-lab.github.io/elshalla/wassalha/Wassalha.apk"
  ],
  "winVersion": "6.1.7",

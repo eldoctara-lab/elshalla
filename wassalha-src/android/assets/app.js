@@ -747,9 +747,33 @@
     document.head.appendChild(sc);
   }
 
+  var scanTries = 0;
   function startScan() {
-    if (N && N.askCamera) N.askCamera();
-    ensureJsQR(function () { realStartScan(); });
+    // الإذن بياخد لحظة — بنحاول بعد ما المستخدم يقبل، مش قبلها
+    if (N && N.askCamera) { try { N.askCamera(); } catch (e) { } }
+    scanTries = 0;
+    ensureJsQR(function () { tryScan(0); });
+  }
+  function tryScan(n) {
+    if (n > 0 && (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)) {
+      if (n >= 4) { scanManual('الكاميرا مش متاحة في المتصفح ده — اكتب الكود'); return; }
+      setTimeout(function () { tryScan(n + 1); }, 500);
+      return;
+    }
+    realStartScan();
+  }
+  window.onCamReady = function (ok) {
+    if (ok) { tryScan(0); return; }
+    scanManual('مرفوض إذن الكاميرا — افتح إعدادات التطبيق واقبل الكاميرا، أو اكتب الكود');
+  };
+  // لو الكاميرا مش راضية تشتغل، بنفتح خانة كتابة الكود بدل ما الزرار يبقى ميّت
+  function scanManual(msg) {
+    toast(msg);
+    try { stopScan(); } catch (e) { }
+    var box = document.getElementById('scanBox');
+    if (box) { box.classList.remove('hidden'); try { box.scrollIntoView({ block: 'center' }); } catch (e) { } }
+    var inp = document.getElementById('codeInput');
+    if (inp) { try { inp.focus(); } catch (e) { } }
   }
 
   function realStartScan() {
@@ -760,7 +784,12 @@
         st.stream = s; st.scanning = true;
         var v = $('#cam'); v.srcObject = s; v.play();
         requestAnimationFrame(tick);
-      }).catch(function () { toast('مش قادر أفتح الكاميرا — سمّح للموبايل بالكاميرا من الإعدادات، أو اكتب الكود بإيدك'); });
+      }).catch(function (e) {
+        var nm = (e && e.name) ? e.name : '';
+        if (nm === 'NotAllowedError' || nm === 'SecurityError') scanManual('لازم إذن الكاميرا — اقبله أو اكتب الكود');
+        else if (scanTries++ < 3) setTimeout(function () { realStartScan(); }, 700);
+        else scanManual('مش قادر أفتح الكاميرا — اكتب الكود بإيدك');
+      });
   }
   var cv = document.createElement('canvas'), cx = cv.getContext('2d');
   function tick() {
@@ -2402,6 +2431,8 @@
   $('#scanBtn').addEventListener('click', startScan);
   var sb2 = $('#scanBtn2');
   if (sb2) sb2.addEventListener('click', startScan);
+  var sb0 = $('#scanBtn0');
+  if (sb0) sb0.addEventListener('click', startScan);
   var cc = $('#camClose');
   if (cc) cc.addEventListener('click', function () { stopScan(); });
   var sbn = $('#sbNext');

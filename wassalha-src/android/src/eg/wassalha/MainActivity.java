@@ -308,10 +308,15 @@ public class MainActivity extends Activity {
             for (int r : res) if (r == PackageManager.PERMISSION_GRANTED) ok = true;
             js("window.onMediaPerm&&window.onMediaPerm(" + (ok ? "true" : "false") + ")");
         }
-        if (code == REQ_CAM && pendingCamRequest != null) {
-            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) pendingCamRequest.grant(pendingCamRequest.getResources());
-            else pendingCamRequest.deny();
-            pendingCamRequest = null;
+        if (code == REQ_CAM) {
+            boolean camOk = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+            if (pendingCamRequest != null) {
+                if (camOk) pendingCamRequest.grant(pendingCamRequest.getResources());
+                else pendingCamRequest.deny();
+                pendingCamRequest = null;
+            }
+            // بلّغ الواجهة إن إذن الكاميرا اتحدد — عشان المسح يبدأ بعد الإذن مش قبله
+            js("window.onCamReady&&window.onCamReady(" + (camOk ? "true" : "false") + ")");
         }
     }
 
